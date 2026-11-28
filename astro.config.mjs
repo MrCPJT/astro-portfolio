@@ -6,6 +6,7 @@ import sitemap from "@astrojs/sitemap";
 import solidJs from "@astrojs/solid-js";
 import pagefind from "astro-pagefind";
 import { rehypeProjectSections } from "./src/app/utils/rehypeProjectSections.mjs";
+import inlineEdit from "./src/app/inline-edit/integration.mjs";
 
 // https://astro.build/config
 export default defineConfig({
@@ -20,7 +21,7 @@ export default defineConfig({
 
   compressHTML: true,
 
-  integrations: [mdx(), sitemap(), solidJs(), pagefind()],
+  integrations: [mdx(), sitemap(), solidJs(), pagefind(), inlineEdit()],
   markdown: {
     processor: unified({
       rehypePlugins: [rehypeProjectSections],

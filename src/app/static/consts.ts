@@ -6,5 +6,5 @@ export const SITE_DESCRIPTION =
 export const FEATURED_PROJECTS = [
   "literature-review-pipeline",
   "sandbagging-eval",
-  "sms-spam-detection",
+  "kintel",
 ];

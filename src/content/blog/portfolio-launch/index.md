@@ -1,154 +1,73 @@
 ---
 title: "How I Built This Site"
-summary: "A step-by-step walkthrough of turning the Astro Fox theme into a data science portfolio: setup, structure, colour, content, search, comments and deployment."
+summary: "Why I wanted a site of my own, where its warm, pixel-art look comes from, and how building it with Claude Code let taste lead where front-end skill would have held me back."
 date: 2026-05-31
 tags: ["portfolio", "astro", "web design"]
 categories: "meta"
 draft: false
 ---
 
-This site is a static Astro build that started life as the [Astro Fox](https://astro.build/themes/details/astro-fox/) theme by ChaeJune Lim. This post walks through how I got from the template to what you see now, in the order I did it. If you want a similar portfolio, you can follow along step by step.
+This site is a static Astro build that started life as the [Astro Fox](https://astro.build/themes/details/astro-fox/) theme by ChaeJune Lim. This post talks a little about my motivations and taste with building things into what you see now!
 
-## What you start with
+## Why build one at all
 
-Astro Fox is a clean, dark, developer blog. It ships with a home page, a blog, a short-form log, an about page, Pagefind search and Korean-first typography.
+I have always loved the idea of having a personal website, all the way back to 2007 where a friend had his own, but never lacked the activation energy to get started. Then, from a desire to have somewhere to share my projects and writings, first attempts at a personal site were born. Each attempt taught me a little JavaScript, HTML and CSS, which I enjoyed, but I never had the time to learn front-end and UX design well enough to make a site that looked and felt how I wanted it to.
+
+Working with agents has been instrumental in getting the site to where it is now and taught me a lot about the importance of taste along the way.
+
+## Where it started
+
+Astro Fox is a clean, dark developer blog. It ships with a home page, a blog, a short-form log, an about page, Pagefind search and Korean-first typography.
 
 ![The original Astro Fox theme home page, with a dark navy background, a fox logo and Home, Blog, Log and About links](./astrofox.jpg)
 
 _The original theme, as shown on the [live demo](https://jtfox.dev/)._
 
-And this is where it ended up:
+This is how the site looked when it launched:
 
-![The home page of this site, with a crane logo, an orange accent rule beside the name, and a career timeline](./current.jpg)
+![The home page of this site at launch, with a crane logo, an orange accent rule beside the name, and a career timeline](./current.jpg)
 
-The bones are the same. The fixed header, the narrow reading column and the search button all come from the theme. Most of the work went into deciding what each page is for, then recolouring and reshaping the template around that.
+_The site at launch in May 2026._
 
-## 1. Set up the project
+And this is how it looks now:
 
-Clone the theme and install its dependencies. The project uses `pnpm`, which Corepack provides without a global install.
+![The home page of this site in November 2026, with a pixel-art fox logo, an orange accent rule beside the name, and a career timeline that groups roles by organisation](./now.jpg)
 
-```bash
-git clone https://github.com/LimChaeJune/astro-fox.git astro-portfolio
-cd astro-portfolio
-corepack pnpm install
-corepack pnpm run dev
-```
+_The site in November 2026, captured at tablet width._
 
-The site runs at `http://localhost:4321`. Then set your own domain in `astro.config.mjs`, because the sitemap, RSS feed and social cards all build absolute URLs from it.
+The bones are the same in all three, since the fixed header, the narrow reading column and the search button come from the theme. Almost everything on top of them changed, and it changed in small steps. The crane logo became a pixel-art fox, and the timeline now groups each role under its organisation. I expect the version you are reading to keep moving too.
 
-```js
-export default defineConfig({
-  site: "https://cpjt.dev",
-  build: { format: "directory" },
-  integrations: [mdx(), sitemap(), solidJs(), tailwind(), pagefind()],
-});
-```
+## Comfy and cosy
 
-`format: "directory"` writes each page as `page/index.html`, so URLs stay clean on Vercel without rewrite rules.
+The look I wanted was comfortable and cosy. That is where the warm orange accent comes from, because I love warm lighting, and it sits on a dark brown-grey rather than the cool navy the theme started with.
 
-## 2. Decide what each page is for
+The pixel art comes from two places. I've always loved nature, and I've always loved the pixel art in games like Terraria. The fox in the header, the animals that walk along the footer and the little thumbnail on each project card are all drawn pixel by pixel in that spirit.
 
-The first version had Home, Blog, Log, About, Projects and Resume. Several of these overlapped. About and Resume both listed skills and experience, and the Log duplicated the Blog with shorter posts. I cut it back to four pages, each with one job:
+Against that, the project pages are plain on purpose. Each one opens with what the project does and what came of it, and the figures sit near the top, so the warmth stays in the frame and out of the way of the work.
 
-| Page     | Job                                                                  |
-| -------- | -------------------------------------------------------------------- |
-| Home     | Who I am, a career timeline, skills, featured projects, latest posts |
-| Projects | Case studies with results, figures and technical notes               |
-| Blog     | Longer writing, including posts converted from notebooks             |
-| Resume   | A single PDF download                                                |
+## Taste first, code second
 
-Deleting pages turned out to be the most useful design change. Every page that remains has a reason a visitor would open it.
+Most of this site was built in sessions with Claude Code, Anthropic's coding agent. I'm not a front-end developer by nature, and on my earlier attempts the programming was always the bottleneck. I would know what I wanted a page to feel like long before I could make it do that.
 
-## 3. Recolour with CSS variables
+With an agent doing most of the typing, that order flipped. I could describe a palette, a layout or the walk of a footer animal, look at the result and push it closer to what I had in mind, without first spending a weekend learning how CSS grid behaves. It let me spend my time on the creative side, which is the part I was missing.
 
-The theme's Tailwind classes point at a small set of CSS custom properties, so a full recolour means editing one file, `src/app/styles/global.css`. I swapped the navy palette for off-white, warm grey and a burnt orange accent.
+It is also one example of how much I now lean on agentic tools in general. Two of the projects on this site, Mina and Kintel, are agent pipelines of their own. Even the way I edit the site has changed. In development I can click any piece of text to rewrite it in place, or leave a comment on part of a page for Claude to pick up in its next session.
 
-```css
-:root {
-  --color-background: #faf8f4;
-  --color-surface: #ffffff;
-  --color-text: #1f1d1a;
-  --color-primary: #bc3f0b;
-}
+## Writing in a new register
 
-html.dark {
-  --color-background: #1a1816;
-  --color-surface: #23201d;
-  --color-text: #f5f2ec;
-  --color-primary: #fb923c;
-}
-```
+Most of my writing at work goes into internal reports and the occasional paper, and those have firm conventions about structure and tone. Informal technical writing is newer to me, so this site is where I practise it.
 
-Dark mode redefines the same names, so no component needs to know which theme is active. A small script in `src/app/scripts/theme.ts` reads the saved choice, or falls back to the system setting, and toggles the `dark` class on `<html>`.
+What I want to get better at is being intentional, so that each explanation is clear and as short as it can be without losing a step. That goes for how I speak about my work too, not only for how I write about it.
 
-The buttons are the one exception. They use their own tokens that stay the same in both modes, white on `#bc3f0b`, which keeps a 5.45:1 contrast ratio either way.
+## The build, briefly
 
-## 4. Keep content in collections
+For anyone who wants to do something similar, these are the changes that mattered most.
 
-Blog posts and projects are Astro content collections. Each entry is a folder with an `index.md` and its own images, and `src/content/config.ts` validates the frontmatter with Zod. A typo in a date or a missing summary fails the build instead of shipping a broken card.
+- **Fewer pages.** The theme came with Home, Blog, Log and About, and I briefly added Projects and Resume. Several overlapped, so I cut back to Home, Projects, Blog and Resume, and each one now has a single job.
+- **Colour in one file.** The theme's Tailwind classes point at a handful of CSS custom properties, so recolouring the whole site meant editing `src/app/styles/global.css`. Dark mode redefines the same names, which means no component needs to know which theme is active.
+- **Content as data.** Posts, projects, the homepage text and the career timeline are Astro content collections, and each one checks its fields against a schema when the site builds. A typo in a date fails the build before it can ship a broken card.
+- **Notebooks become posts.** A small script runs `nbconvert` on a Jupyter notebook and turns it into a draft post with its figures, which I then edit down.
+- **Search and comments without a server.** Pagefind indexes the built pages so search works on a static site, and Giscus stores comment threads as GitHub Discussions.
+- **Previews before merging.** The site deploys on Vercel, and every pull request gets a preview link, so I can check a change on my phone before it goes live.
 
-```text
-src/content/blog/my-post/index.md
-src/content/projects/sms-spam-detection/index.md
-src/content/projects/sms-spam-detection/highlights/model-comparison.svg
-```
-
-Projects carry more structured fields than posts, including a one-line `outcome`, up to four `highlights` figures and a list of `technologies`. The project page renders these as a callout, a row of figures and a sidebar, so each case study reads the same way. A small rehype plugin wraps every `##` section on project pages in its own `<section>` for styling.
-
-Posts with `draft: true` show up in local development but are filtered out of production pages and the RSS feed.
-
-## 5. Put the data in one place
-
-Roles, education and skills live in `src/app/static/experience.ts` as typed arrays. The home page timeline reads from that file, so updating a job title means editing one object.
-
-```ts
-{
-  title: "Higher Scientist (Data Science)",
-  organisation: "National Physical Laboratory (NPL)",
-  start: new Date("2025-06-01"),
-  description: "...",
-}
-```
-
-Featured projects work the same way. `FEATURED_PROJECTS` in `src/app/static/consts.ts` holds a list of project slugs, and the home page pulls those entries from the collection.
-
-## 6. Publish notebooks as posts
-
-Much of my work starts in Jupyter, so the repo has a converter script. It runs `nbconvert`, moves the output into a content folder, copies generated figures into `public/notebooks/` and adds draft frontmatter.
-
-```bash
-corepack pnpm run notebook:convert -- notebooks/source/analysis.ipynb blog analysis
-```
-
-The result is a draft post I can edit down before publishing, rather than a raw notebook dump.
-
-## 7. Add search and comments
-
-Pagefind indexes the built HTML, so search works on a fully static site with no server. The theme's default Pagefind UI cleared and rebuilt its results on every keystroke, so I replaced it with a small dialog that calls the Pagefind API directly and keeps the old results on screen until the new ones are ready. The index only exists after `pnpm run build`, so search is empty in dev mode.
-
-Comments use [Giscus](https://giscus.app/), which stores each thread as a GitHub Discussion on the site's repository. There is no database to run, and readers sign in with GitHub.
-
-## 8. Finish the details
-
-A handful of small jobs made the site feel finished:
-
-- a custom social card (`public/og-card.png`) for link previews
-- a crane logo and favicons in place of the fox
-- a custom 404 page
-- `robots.txt` served from a route, so it always points at the real sitemap URL
-- RSS items with dates and summaries
-
-## 9. Deploy
-
-The site builds to static files in `dist/` and deploys on Vercel. Every pull request gets a preview URL, so I can check a change on a real phone before merging. Before each merge I run the same checks the build does:
-
-```bash
-corepack pnpm run lint
-corepack pnpm run build
-```
-
-`build` runs `astro check` first, which type-checks the components and validates every content file against its schema.
-
-## What I would do again
-
-Starting from a theme was the right call. Astro Fox gave me a working layout, search and dark mode on day one, so my time went into content and structure instead of plumbing. If you try this yourself, decide what each page is for before you touch the colours. Most of my early changes were undone once I cut the page list down.
+Starting from a theme was the right call, because it gave me a working layout, search and dark mode on the first day. If you try this yourself, decide what each page is for before you touch the colours, since most of my early colour changes were undone once I cut the page list down.
