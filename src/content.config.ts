@@ -12,6 +12,10 @@ const blog = defineCollection({
     image: z.string().optional(),
     draft: z.boolean().optional(),
     date: z.coerce.date(),
+    /** A quote shown under the title, before the post begins. */
+    epigraph: z
+      .object({ text: z.string(), source: z.string().optional() })
+      .optional(),
   }),
 });
 
