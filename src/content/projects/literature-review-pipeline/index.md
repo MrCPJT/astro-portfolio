@@ -4,8 +4,8 @@ company: "Independent research"
 startDate: "2026-10-16"
 domain: "LLM agents and evaluation"
 pinned: true
-summary: "A pipeline of Claude agents that searches, screens, reads and writes a literature review in rounds, with a benchmark for each stage and a rule fixed before every experiment."
-outcome: "Rules registered before each run rejected 20 of 54 ideas and adopted three. On 16,242 expert-labelled abstracts the Haiku screener matched the best published model's macro F1 of 0.77."
+summary: "A pipeline of Claude agents that searches, screens, reads and writes a literature review in rounds, with a benchmark for each stage and rules fixed before the later experiments."
+outcome: "Of 54 ideas in the ledger, 20 were rejected and three were adopted. On 16,242 expert-labelled abstracts the Haiku screener matched the best published model's macro F1 of 0.77."
 thumbnail: "/sprites/projects/literature-review-pipeline.png"
 highlights:
   - src: "./highlights/pipeline.svg"
@@ -35,7 +35,7 @@ technologies:
 
 ## Project Overview
 
-A literature review answers a research question by finding the papers that bear on it, reading them, and writing up where they agree and where they conflict. This project is a pipeline of Claude agents that does that work in rounds inside Claude Code, which is Anthropic's coding agent. Each round searches Semantic Scholar, OpenAlex, arXiv, PubMed and the web, screens the abstracts against a written rubric, and follows citations outwards from the strongest papers. It then extracts claims from the full texts and writes a draft, and the questions the draft cannot answer become the next round's search queries.
+A literature review answers a research question by finding the papers that bear on it, reading them, and writing up where they agree and where they conflict. This project is a pipeline of Claude agents that does that work in rounds inside Claude Code, which is Anthropic's coding agent. Each round searches Semantic Scholar, OpenAlex, arXiv and the web, screens the abstracts against a written rubric, and follows citations outwards from the strongest papers. It then extracts claims from the full texts and writes a draft, and the questions the draft cannot answer become the next round's search queries.
 
 Most of the work went into finding out how far the result can be trusted. An agent pipeline returns a fluent review whether or not its search was wide enough, so the review is no evidence of its own quality. I built a benchmark for each stage, and I set rules that decide when a change to the pipeline has earned its place.
 
@@ -56,7 +56,7 @@ A fourth problem sits under the other three. A language model gives a different 
 - Gated the draft in code. A claim reaches the writer only if its supporting quote is found in the paper's text, and a review passes only when every citation resolves to a claim that passed.
 - Built four checks into each round that need no domain expert. They are recall against a held-out survey's reference list, a capture-recapture estimate of the papers still missing, a blind recheck of sampled exclusions by a stronger model, and an adversarial search against every claimed gap.
 - Froze the inputs for a benchmark of each stage, and logged every run with its commit, agent file hash, model, data split and cost.
-- Registered a rule in a commit before the first run of each idea. A rule names the measure, the data split, the number of passes and the threshold, and the test split is scored once.
+- For the later experiments, registered a rule in a commit before the first run. A rule names the measure, the data split, the number of passes and the threshold, and the test split is scored once.
 - Separated deciding measures from diagnostic ones. A measure became diagnostic once I had seen a change move it without improving the review.
 - Scored the screener and the extractor against human decisions from the AgentSLR dataset (Padarha et al., arXiv 2603.22327), which holds 16,242 abstracts on seven pathogens with an epidemiologist's include or exclude decision for each. For extraction I ported the paper's scoring code and checked the port against the original.
 
@@ -64,7 +64,7 @@ A held-out survey is a recent published review of the same topic, set aside so t
 
 ## Results
 
-The rules rejected most of what I tried. Of the 54 ideas in the ledger, 20 carry a verdict of rejected, not adopted or not supported, and three are marked adopted, all of them in the step that fetches full texts. The remainder are benchmarks, baselines and open questions. The log holds 403 runs between 9 and 20 November 2026, at a logged cost of $399 (about £300).
+Most of what I tried did not earn a place. Of the 54 ideas in the ledger, 20 carry a verdict of rejected, not adopted or not supported, and three are marked adopted, all of them in the step that fetches full texts. Eight experiments had a rule registered before their first run, and the earlier verdicts were reached without one. The remainder are benchmarks, baselines and open questions. The log holds 403 runs between 9 and 20 November 2026, at a logged cost of $399 (about £300).
 
 Some numbers improved while the review did not. A stricter screening prompt cut the share of papers marked unclear by 11.7 percentage points, yet it passed 228.4 papers of 300 to the reading stage against 227.0 for the stock prompt. The prompt had relabelled unclear papers as includes while the reading load stayed where it was, so the unclear rate can no longer decide an adoption.
 
