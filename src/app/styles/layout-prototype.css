@@ -18,18 +18,6 @@ html[data-layout="centred"] {
   max-width: var(--shell-width);
 }
 
-/* Three cards do not fit the column, so the grid stops at two. */
-
-html:not([data-layout="wide"]) [data-card-grid] {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-@media (max-width: 639px) {
-  html:not([data-layout="wide"]) [data-card-grid] {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
 /*
  * Project pages: the text keeps the full column and the sidebar hangs in
  * the right margin, where its sticky block still follows the scroll.

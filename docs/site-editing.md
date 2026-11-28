@@ -4,11 +4,11 @@ Use this when you want to make small manual updates without hunting through the 
 
 ## Common Details
 
-- Home page intro: edit `src/pages/index.astro`.
-- Roles and education on the home page: edit `src/app/static/experience.ts`.
-- Home page bio ("About me"): edit `src/pages/index.astro`.
-- Organisation logos on the timeline: add a square PNG to `public/logos/` and set `logo` on the entry in `experience.ts`.
-- Resume page copy: edit `src/pages/resume.astro`. It links to the PDF below.
+- Home page name, tagline and intro: edit the frontmatter of `src/content/site/home.md`.
+- About page bio: edit the body of `src/content/site/home.md`.
+- Roles and education on the About page: edit `src/content/timeline.yaml`.
+- Organisation logos on the timeline: add a square PNG to `public/logos/` and set `logo` on the entry in `timeline.yaml`.
+- About page layout and resume card: edit `src/pages/about.astro`. The card links to the PDF below, and `/resume` redirects to `/about`.
 - Uploaded resume PDF: replace `public/resume/connor-tynan-resume.pdf`.
 - Header logo: edit `src/app/components/FoxLogo.astro` and its sprite strip `public/sprites/fox-logo.png`.
 - Header keys: edit `src/app/layouts/Header.astro`. The keycap look is `.keycap` in `src/app/styles/global.css`, and the search and menu icons are grids in `src/app/components/PixelIcon.astro`.

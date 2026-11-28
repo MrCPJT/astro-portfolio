@@ -12,6 +12,10 @@ import inlineEdit from "./src/app/inline-edit/integration.mjs";
 export default defineConfig({
   site: "https://cpjt.dev",
 
+  redirects: {
+    "/resume": "/about",
+  },
+
   build: {
     format: "directory",
     inlineStylesheets: "auto",

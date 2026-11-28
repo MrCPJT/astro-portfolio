@@ -7,4 +7,7 @@ export const FEATURED_PROJECTS = [
   "literature-review-pipeline",
   "sandbagging-eval",
   "kintel",
+  "sms-spam-detection",
+  "student-success-predictor",
+  "mathematically-modelling-microbial-interactions",
 ];
