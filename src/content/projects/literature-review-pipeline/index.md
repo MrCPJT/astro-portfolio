@@ -4,7 +4,7 @@ company: "Independent research"
 startDate: "2026-10-16"
 domain: "LLM agents and evaluation"
 pinned: true
-summary: "A pipeline of Claude agents that searches, screens, reads and writes a literature review in rounds, with a benchmark for each stage and a rule fixed before every experiment."
+summary: "Mina runs a systematic literature review end to end with Claude agents, from search and screening to a checked draft, in rounds. Each stage is measured against expert-labelled benchmarks, and a rule fixed in advance decides whether a change is kept."
 thumbnail: "/sprites/projects/literature-review-pipeline.png"
 highlights:
   - src: "./highlights/pipeline.svg"
