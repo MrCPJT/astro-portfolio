@@ -5,6 +5,7 @@ import Animation from "@/app/components/Animation.astro";
 import Footer from "@/app/components/Footer.astro";
 import ProjectHighlights from "@/components/project/ProjectHighlights.astro";
 import ProjectSidebar from "@/components/project/ProjectSidebar.astro";
+import { editBody, editField } from "@/app/inline-edit/editable";
 
 export async function getStaticPaths() {
   const projects = await getCollection("projects");
@@ -49,12 +50,18 @@ const contents = headings.filter((heading) => heading.depth === 2);
   <div>
     <Animation>
       <header class="mb-8">
-        <h1 class="text-3xl font-bold text-[var(--color-text)]">
+        <h1
+          class="text-3xl font-bold text-[var(--color-text)]"
+          {...editField(project.filePath, "title")}
+        >
           {project.data.title}
         </h1>
         {
           project.data.summary && (
-            <p class="mt-3 text-lg text-[var(--color-text-muted)]">
+            <p
+              class="mt-3 text-lg text-[var(--color-text-muted)]"
+              {...editField(project.filePath, "summary")}
+            >
               {project.data.summary}
             </p>
           )
@@ -65,7 +72,9 @@ const contents = headings.filter((heading) => heading.depth === 2);
               <p class="text-xs uppercase tracking-wide text-[var(--color-text-muted)]">
                 Outcome
               </p>
-              <p class="mt-1">{project.data.outcome}</p>
+              <p class="mt-1" {...editField(project.filePath, "outcome")}>
+                {project.data.outcome}
+              </p>
             </div>
           )
         }
@@ -87,7 +96,10 @@ const contents = headings.filter((heading) => heading.depth === 2);
               <ProjectHighlights highlights={project.data.highlights} />
             )
           }
-          <article class="project-body [&_h2]:scroll-mt-24">
+          <article
+            class="project-body [&_h2]:scroll-mt-24"
+            {...editBody(project.filePath)}
+          >
             <Content />
           </article>
         </div>

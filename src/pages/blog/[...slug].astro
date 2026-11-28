@@ -7,6 +7,7 @@ import Footer from "@/app/components/Footer.astro";
 import readingTime from "@/app/utils/readingTime";
 import { Tag } from "@components/common/Tag";
 import PostComments from "@/app/components/PostComments.astro";
+import { editBody, editField } from "@/app/inline-edit/editable";
 
 type Props = CollectionEntry<"blog"> & {
   prev: { slug: string; title: string } | undefined;
@@ -64,7 +65,10 @@ const tags = post.data.tags || [];
             </h1>
           </div>
         ) : (
-          <h1 class="mb-8 text-2xl font-bold text-[var(--color-text)]">
+          <h1
+            class="mb-8 text-2xl font-bold text-[var(--color-text)]"
+            {...editField(post.filePath, "title")}
+          >
             {post.data.title}
           </h1>
         )
@@ -77,9 +81,29 @@ const tags = post.data.tags || [];
           {tags.map((tag) => <Tag>{tag}</Tag>)}
         </div>
       </div>
+      {
+        post.data.epigraph && (
+          <figure class="mb-10 mt-8 border-l-[3px] border-[var(--color-primary)] pl-5">
+            <blockquote
+              class="text-xl italic leading-relaxed text-[var(--color-text)]"
+              {...editField(post.filePath, "epigraph", "text")}
+            >
+              {post.data.epigraph.text}
+            </blockquote>
+            {post.data.epigraph.source && (
+              <figcaption
+                class="mt-2 text-sm text-[var(--color-text-muted)]"
+                {...editField(post.filePath, "epigraph", "source")}
+              >
+                {post.data.epigraph.source}
+              </figcaption>
+            )}
+          </figure>
+        )
+      }
     </Animation>
     <Animation delay={0.2}>
-      <article>
+      <article {...editBody(post.filePath)}>
         <Content />
       </article>
     </Animation>
