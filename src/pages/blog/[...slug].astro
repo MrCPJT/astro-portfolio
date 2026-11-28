@@ -7,6 +7,7 @@ import Footer from "@/app/components/Footer.astro";
 import readingTime from "@/app/utils/readingTime";
 import { Tag } from "@components/common/Tag";
 import PostComments from "@/app/components/PostComments.astro";
+import { editBody, editField } from "@/app/inline-edit/editable";
 
 type Props = CollectionEntry<"blog"> & {
   prev: { slug: string; title: string } | undefined;
@@ -64,7 +65,10 @@ const tags = post.data.tags || [];
             </h1>
           </div>
         ) : (
-          <h1 class="mb-8 text-2xl font-bold text-[var(--color-text)]">
+          <h1
+            class="mb-8 text-2xl font-bold text-[var(--color-text)]"
+            {...editField(post.filePath, "title")}
+          >
             {post.data.title}
           </h1>
         )
@@ -79,7 +83,7 @@ const tags = post.data.tags || [];
       </div>
     </Animation>
     <Animation delay={0.2}>
-      <article>
+      <article {...editBody(post.filePath)}>
         <Content />
       </article>
     </Animation>

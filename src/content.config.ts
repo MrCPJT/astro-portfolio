@@ -1,5 +1,5 @@
 import { defineCollection } from "astro:content";
-import { glob } from "astro/loaders";
+import { file, glob } from "astro/loaders";
 import { z } from "astro/zod";
 
 const blog = defineCollection({
@@ -50,7 +50,36 @@ const projects = defineCollection({
     }),
 });
 
+/** Homepage copy. The body of home.md is the About section. */
+const site = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./src/content/site" }),
+  schema: z.object({
+    name: z.string(),
+    tagline: z.string(),
+    intro: z.string(),
+  }),
+});
+
+/** Roles and education on the homepage timeline. */
+const timeline = defineCollection({
+  loader: file("./src/content/timeline.yaml"),
+  schema: z.object({
+    title: z.string(),
+    organisation: z.string(),
+    /** Path under public/, e.g. "/logos/npl.png". */
+    logo: z.string().optional(),
+    location: z.string(),
+    start: z.coerce.date(),
+    /** Omit for a current role. */
+    end: z.coerce.date().optional(),
+    description: z.string(),
+    award: z.string().optional(),
+  }),
+});
+
 export const collections = {
   blog,
   projects,
+  site,
+  timeline,
 };
