@@ -1,5 +1,5 @@
 ---
-title: "Mina: An end-to-end agentic SLR pipeline"
+title: "Mina: An End-to-End Agentic SLR Pipeline"
 company: "Independent research"
 startDate: "2026-10-16"
 domain: "LLM agents and evaluation"
@@ -34,7 +34,7 @@ technologies:
 
 ## Project Overview
 
-A literature review answers a research question by finding the papers that bear on it, reading them, and writing up where they agree and where they conflict. This project is a pipeline of Claude agents that does that work in rounds inside Claude Code, which is Anthropic's coding agent. Each round searches Semantic Scholar, OpenAlex, arXiv, PubMed and the web, screens the abstracts against a written rubric, and follows citations outwards from the strongest papers. It then extracts claims from the full texts and writes a draft, and the questions the draft cannot answer become the next round's search queries.
+A literature review answers a research question by finding the papers that bear on it, reading them, and writing up where they agree and where they conflict. Mina is a pipeline of Claude agents that does that work in rounds inside Claude Code, which is Anthropic's coding agent. Each round searches Semantic Scholar, OpenAlex, arXiv, PubMed and the web, screens the abstracts against a written rubric, and follows citations outwards from the strongest papers. It then extracts claims from the full texts and writes a draft, and the questions the draft cannot answer become the next round's search queries.
 
 Most of the work went into finding out how far the result can be trusted. An agent pipeline returns a fluent review whether or not its search was wide enough, so the review is no evidence of its own quality. I built a benchmark for each stage, and I set rules that decide when a change to the pipeline has earned its place.
 
