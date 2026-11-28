@@ -1,5 +1,5 @@
 type Link = {
-  title: "Home" | "Blog" | "Projects" | "Resume";
+  title: "Home" | "Blog" | "Projects" | "About";
   href: string;
 };
 
@@ -17,7 +17,7 @@ export const LINKS: Link[] = [
     href: "/projects",
   },
   {
-    title: "Resume",
-    href: "/resume",
+    title: "About",
+    href: "/about",
   },
 ];

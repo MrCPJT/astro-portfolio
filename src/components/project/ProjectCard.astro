@@ -6,8 +6,11 @@ import { formatPeriod } from "@/app/utils/formatPeriod";
 
 interface Props {
   project: CollectionEntry<"projects">;
-  /** "compact" adds a small thumbnail. "full" adds a large one and the outcome. */
-  variant?: "compact" | "full";
+  /**
+   * "tile" shows the thumbnail, title and period only. "compact" adds the
+   * summary and tags. "full" adds a large thumbnail and the outcome.
+   */
+  variant?: "tile" | "compact" | "full";
   /** Heading level, so the card fits the page outline. */
   level?: 2 | 3;
 }
@@ -27,6 +30,7 @@ const {
 const Heading = `h${level}` as "h2" | "h3";
 const cover = project.data.highlights?.[0];
 const full = variant === "full";
+const tile = variant === "tile";
 
 // Thumbnails are 32×24 pixel art, scaled by whole numbers so pixels stay square.
 
@@ -38,7 +42,7 @@ const thumbScale = full ? 6 : 4;
   href={`/projects/${project.id}`}
   class:list={[
     "surface-card group block h-full rounded-lg border shadow-sm transition-transform duration-200 hover:-translate-y-1 hover:border-[var(--color-primary)] dark:shadow-none",
-    full ? "p-4 tablet:flex tablet:gap-5" : "p-5",
+    full ? "p-4 tablet:flex tablet:gap-5" : tile ? "p-4" : "p-5",
   ]}
 >
   {
@@ -57,7 +61,7 @@ const thumbScale = full ? 6 : 4;
           width={THUMB.width * thumbScale}
           height={THUMB.height * thumbScale}
           decoding="async"
-          class="[image-rendering:pixelated]"
+          class="h-auto max-w-full [image-rendering:pixelated]"
         />
       </span>
     )
@@ -77,14 +81,20 @@ const thumbScale = full ? 6 : 4;
     )
   }
   <div class="min-w-0">
-    <Heading class="text-lg font-semibold">{title}</Heading>
+    <Heading class:list={["font-semibold", tile ? "text-base" : "text-lg"]}>
+      {title}
+    </Heading>
     <span class="mt-1 block text-sm text-[var(--color-text-muted)]">
       {formatPeriod(startDate, endDate)}
       {domain && full && ` · ${domain}`}
     </span>
-    <span class="mt-2 block text-sm text-[var(--color-text-muted)]">
-      {summary}
-    </span>
+    {
+      !tile && (
+        <span class="mt-2 block text-sm text-[var(--color-text-muted)]">
+          {summary}
+        </span>
+      )
+    }
     {
       full && outcome && (
         <span class="mt-3 block border-l-[3px] border-[var(--color-primary)] pl-3 text-sm">
@@ -95,16 +105,20 @@ const thumbScale = full ? 6 : 4;
         </span>
       )
     }
-    <span class="mt-4 flex flex-wrap gap-2">
-      {technologies.slice(0, 4).map((tech) => <Tag>{tech}</Tag>)}
-      {
-        technologies.length > 4 && (
-          <span class="self-center text-xs text-[var(--color-text-muted)]">
-            +{technologies.length - 4} more
-          </span>
-        )
-      }
-    </span>
+    {
+      !tile && (
+        <span class="mt-4 flex flex-wrap gap-2">
+          {technologies.slice(0, 4).map((tech) => (
+            <Tag>{tech}</Tag>
+          ))}
+          {technologies.length > 4 && (
+            <span class="self-center text-xs text-[var(--color-text-muted)]">
+              +{technologies.length - 4} more
+            </span>
+          )}
+        </span>
+      )
+    }
     {
       full && (
         <span class="mt-4 inline-block text-sm font-medium text-[var(--color-primary)] group-hover:underline">

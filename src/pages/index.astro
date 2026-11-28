@@ -1,29 +1,22 @@
 ---
 import Layout from "@/app/layouts/Layout.astro";
 import Animation from "@/app/components/Animation.astro";
-import CareerTimeline from "@/components/home/CareerTimeline.astro";
 import ProjectCard from "@/components/project/ProjectCard.astro";
 import { getAllBlogPosts } from "@/app/api/blog";
 import { getAllProjects } from "@/app/api/projects";
 import { FEATURED_PROJECTS } from "@/app/static/consts";
-import { editBody, editField } from "@/app/inline-edit/editable";
-import { getCollection, getEntry, render } from "astro:content";
+import { editField } from "@/app/inline-edit/editable";
+import { getEntry } from "astro:content";
 
 const home = (await getEntry("site", "home"))!;
-const { Content: About } = await render(home);
-
-const timeline = (await getCollection("timeline")).sort(
-  (a, b) => b.data.start.getTime() - a.data.start.getTime(),
-);
-
 const projects = await getAllProjects();
 const featuredProjects = FEATURED_PROJECTS.flatMap((id) =>
   projects.filter((project) => project.id === id),
 );
 
-const recentPosts = (await getAllBlogPosts())
-  .filter((post) => !post.data.draft)
-  .slice(0, 3);
+// getAllBlogPosts drops drafts in production builds, so drafts show in dev only.
+
+const recentPosts = (await getAllBlogPosts()).slice(0, 5);
 
 const formatDate = (date: Date) =>
   new Intl.DateTimeFormat("en-GB", {
@@ -62,11 +55,11 @@ const formatDate = (date: Date) =>
 
       <div class="flex flex-wrap items-center gap-3">
         <a
-          href="/resume"
+          href="/about"
           class="button-primary inline-flex items-center rounded-md px-4 py-2 text-sm font-medium transition-colors"
-          aria-label="View resume"
+          aria-label="About Connor"
         >
-          Resume
+          About
         </a>
         <a
           href="/projects"
@@ -96,44 +89,6 @@ const formatDate = (date: Date) =>
 
     <section class="mt-12">
       <Animation delay={0.2}>
-        <h2 class="mb-4 text-2xl text-[var(--color-text-muted)]">Experience</h2>
-        <CareerTimeline entries={timeline} />
-      </Animation>
-    </section>
-
-    <section class="mt-12">
-      <Animation delay={0.25}>
-        <h2 class="mb-4 text-2xl text-[var(--color-text-muted)]">About me</h2>
-
-        <div
-          class="max-w-3xl space-y-4 text-[var(--color-text)]"
-          {...editBody(home.filePath)}
-        >
-          <About />
-        </div>
-      </Animation>
-    </section>
-
-    <section class="mt-12">
-      <Animation delay={0.3}>
-        <div class="mb-4 flex items-baseline justify-between">
-          <h2 class="text-2xl text-[var(--color-text-muted)]">
-            Selected projects
-          </h2>
-          <a href="/projects" class="link-accent text-sm hover:underline">
-            All projects
-          </a>
-        </div>
-        <div
-          class="grid grid-cols-1 gap-4 tablet:grid-cols-2 laptop:grid-cols-3"
-        >
-          {featuredProjects.map((project) => <ProjectCard project={project} />)}
-        </div>
-      </Animation>
-    </section>
-
-    <section class="mt-12">
-      <Animation delay={0.4}>
         <div class="mb-4 flex items-baseline justify-between">
           <h2 class="text-2xl text-[var(--color-text-muted)]">
             Latest writing
@@ -164,6 +119,25 @@ const formatDate = (date: Date) =>
             ))
           }
         </ul>
+      </Animation>
+    </section>
+    <section class="mt-12">
+      <Animation delay={0.3}>
+        <div class="mb-4 flex items-baseline justify-between">
+          <h2 class="text-2xl text-[var(--color-text-muted)]">
+            Selected projects
+          </h2>
+          <a href="/projects" class="link-accent text-sm hover:underline">
+            All projects
+          </a>
+        </div>
+        <div class="grid grid-cols-2 gap-4 tablet:grid-cols-3">
+          {
+            featuredProjects.map((project) => (
+              <ProjectCard project={project} variant="tile" />
+            ))
+          }
+        </div>
       </Animation>
     </section>
   </Animation>
