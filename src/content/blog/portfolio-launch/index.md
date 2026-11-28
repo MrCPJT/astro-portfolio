@@ -7,7 +7,7 @@ categories: "meta"
 draft: false
 ---
 
-This site is a static Astro build that started life as the [Astro Fox](https://astro.build/themes/details/astro-fox/) theme by ChaeJune Lim. This post walks through how I got from the template to what you see now, in the order I did it. If you want a similar portfolio, you can follow along step by step.
+This site is a static Astro build that started life as the [Astro Fox](https://astro.build/themes/details/astro-fox/) theme by ChaeJune Lim. This post talks a little about my motivations and taste with building things into what you see now!
 
 ## What you start with
 
@@ -99,7 +99,7 @@ Posts with `draft: true` show up in local development but are filtered out of pr
 
 ## 5. Put the data in one place
 
-Roles, education and skills live in `src/app/static/experience.ts` as typed arrays. The home page timeline reads from that file, so updating a job title means editing one object.
+Roles and education live in `src/content/timeline.yaml`, a content collection. The home page timeline reads from that file, so updating a job title means editing one entry.
 
 ```ts
 {

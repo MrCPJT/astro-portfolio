@@ -1,11 +1,10 @@
 ---
-title: "A Literature Review Pipeline That Checks Its Own Work"
+title: "Mina: An end-to-end agentic SLR pipeline"
 company: "Independent research"
 startDate: "2026-10-16"
 domain: "LLM agents and evaluation"
 pinned: true
 summary: "A pipeline of Claude agents that searches, screens, reads and writes a literature review in rounds, with a benchmark for each stage and a rule fixed before every experiment."
-outcome: "Rules registered before each run rejected 20 of 54 ideas and adopted three. On 16,242 expert-labelled abstracts the Haiku screener matched the best published model's macro F1 of 0.77."
 thumbnail: "/sprites/projects/literature-review-pipeline.png"
 highlights:
   - src: "./highlights/pipeline.svg"
