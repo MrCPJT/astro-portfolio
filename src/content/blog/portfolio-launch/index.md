@@ -7,11 +7,11 @@ categories: "meta"
 draft: false
 ---
 
-This site is a static Astro build that started life as the [Astro Fox](https://astro.build/themes/details/astro-fox/) theme by ChaeJune Lim. This post talks a little about my motivations and taste with building things into what you see now!
+This site is a static Astro build that started life as the [Astro Fox](https://astro.build/themes/details/astro-fox/) theme by ChaeJune Lim. This post talks a little about my motivations and taste in building it into what you see now!
 
 ## Why build one at all
 
-I have always loved the idea of having a personal website, all the way back to 2007 where a friend had his own, but never lacked the activation energy to get started. Then, from a desire to have somewhere to share my projects and writings, first attempts at a personal site were born. Each attempt taught me a little JavaScript, HTML and CSS, which I enjoyed, but I never had the time to learn front-end and UX design well enough to make a site that looked and felt how I wanted it to.
+I have always loved the idea of having a personal website, all the way back to 2007 when a friend had his own, but always lacked the activation energy to get started. Then, from a desire to have somewhere to share my projects and writings, first attempts at a personal site were born. Each attempt taught me a little JavaScript, HTML and CSS, which I enjoyed, but I never had the time to learn front-end and UX design well enough to make a site that looked and felt how I wanted it to.
 
 Working with agents has been instrumental in getting the site to where it is now and taught me a lot about the importance of taste along the way.
 

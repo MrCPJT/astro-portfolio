@@ -7,7 +7,7 @@ npl-higher-scientist:
   logo: "/logos/npl.png"
   location: "London"
   start: 2025-06-01
-  description: "Led customer-facing data science work on statistical testing of quantum RNG pipelines with uncertainty-aware analysis. Ensembled GBDTs for long-term photovoltaic degradation forecasting. Generated synthetic measurement-data in ultra-low-data settings."
+  description: "Led customer-facing data science work on statistical testing of quantum RNG pipelines with uncertainty-aware analysis. Ensembled GBDTs for long-term photovoltaic degradation forecasting. Generated synthetic measurement data in ultra-low-data settings."
 
 npl-scientist:
   title: "Scientist (Data Science)"

@@ -8,4 +8,4 @@ Welcome! My name is Connor and I am a data scientist working at the UK's Nationa
 
 My day job sees me work with measurement data across a variety of domains, including medical imaging (MRI), photovoltaics, quantum RNG, and cell biology, and has reinforced my passion for interdisciplinary science.
 
-Otherwise, I am interested in how agents can be used to synthesise information, form hypotheses, and progress towards an "AI Scientist". Currently, I am working on Mina, an open-source agentic SLR tool, and Kintel, an open-source tool for collecting a Kaggle competition's forum, notebooks, and leaderboard into a database and enable users to inference.
+Otherwise, I am interested in how agents can be used to synthesise information, form hypotheses, and progress towards an "AI Scientist". Currently, I am working on Mina, an open-source agentic SLR tool, and Kintel, an open-source tool for collecting a Kaggle competition's forum, notebooks, and leaderboard into a database that users can query.
