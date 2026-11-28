@@ -25,6 +25,10 @@ const recentPosts = (await getAllBlogPosts())
   .filter((post) => !post.data.draft)
   .slice(0, 3);
 
+// Experience and About me are hidden for now.
+
+const SHOW_PROFILE = false;
+
 const formatDate = (date: Date) =>
   new Intl.DateTimeFormat("en-GB", {
     day: "numeric",
@@ -38,7 +42,7 @@ const formatDate = (date: Date) =>
   description="Data Scientist working on uncertainty quantification in the Data Science and AI department at the National Physical Laboratory."
 >
   <Animation>
-    <header class="space-y-5">
+    <header class="space-y-5" data-hero>
       <div class="border-l-[3px] border-[var(--color-primary)] pl-4">
         <h1
           class="text-3xl font-bold text-[var(--color-text)]"
@@ -59,81 +63,10 @@ const formatDate = (date: Date) =>
           {home.data.intro}
         </p>
       </div>
-
-      <div class="flex flex-wrap items-center gap-3">
-        <a
-          href="/resume"
-          class="button-primary inline-flex items-center rounded-md px-4 py-2 text-sm font-medium transition-colors"
-          aria-label="View resume"
-        >
-          Resume
-        </a>
-        <a
-          href="/projects"
-          class="button-secondary inline-flex items-center rounded-md border px-4 py-2 text-sm font-medium transition-colors"
-          aria-label="View data science projects"
-        >
-          Projects
-        </a>
-        <a
-          href="https://github.com/MrCPJT"
-          class="ml-1 text-sm text-[var(--color-text-muted)] underline transition-colors hover:text-[var(--color-primary)]"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          GitHub
-        </a>
-        <a
-          href="https://www.linkedin.com/in/cpjt"
-          class="text-sm text-[var(--color-text-muted)] underline transition-colors hover:text-[var(--color-primary)]"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          LinkedIn
-        </a>
-      </div>
     </header>
 
     <section class="mt-12">
       <Animation delay={0.2}>
-        <h2 class="mb-4 text-2xl text-[var(--color-text-muted)]">Experience</h2>
-        <CareerTimeline entries={timeline} />
-      </Animation>
-    </section>
-
-    <section class="mt-12">
-      <Animation delay={0.25}>
-        <h2 class="mb-4 text-2xl text-[var(--color-text-muted)]">About me</h2>
-
-        <div
-          class="max-w-3xl space-y-4 text-[var(--color-text)]"
-          {...editBody(home.filePath)}
-        >
-          <About />
-        </div>
-      </Animation>
-    </section>
-
-    <section class="mt-12">
-      <Animation delay={0.3}>
-        <div class="mb-4 flex items-baseline justify-between">
-          <h2 class="text-2xl text-[var(--color-text-muted)]">
-            Selected projects
-          </h2>
-          <a href="/projects" class="link-accent text-sm hover:underline">
-            All projects
-          </a>
-        </div>
-        <div
-          class="grid grid-cols-1 gap-4 tablet:grid-cols-2 laptop:grid-cols-3"
-        >
-          {featuredProjects.map((project) => <ProjectCard project={project} />)}
-        </div>
-      </Animation>
-    </section>
-
-    <section class="mt-12">
-      <Animation delay={0.4}>
         <div class="mb-4 flex items-baseline justify-between">
           <h2 class="text-2xl text-[var(--color-text-muted)]">
             Latest writing
@@ -164,6 +97,57 @@ const formatDate = (date: Date) =>
             ))
           }
         </ul>
+      </Animation>
+    </section>
+
+    {
+      SHOW_PROFILE && (
+        <section class="mt-12">
+          <Animation delay={0.2}>
+            <h2 class="mb-4 text-2xl text-[var(--color-text-muted)]">
+              Experience
+            </h2>
+            <CareerTimeline entries={timeline} />
+          </Animation>
+        </section>
+      )
+    }
+
+    {
+      SHOW_PROFILE && (
+        <section class="mt-12">
+          <Animation delay={0.25}>
+            <h2 class="mb-4 text-2xl text-[var(--color-text-muted)]">
+              About me
+            </h2>
+
+            <div
+              class="max-w-3xl space-y-4 text-[var(--color-text)]"
+              {...editBody(home.filePath)}
+            >
+              <About />
+            </div>
+          </Animation>
+        </section>
+      )
+    }
+
+    <section class="mt-12">
+      <Animation delay={0.3}>
+        <div class="mb-4 flex items-baseline justify-between">
+          <h2 class="text-2xl text-[var(--color-text-muted)]">
+            Selected projects
+          </h2>
+          <a href="/projects" class="link-accent text-sm hover:underline">
+            All projects
+          </a>
+        </div>
+        <div
+          class="grid grid-cols-1 gap-4 tablet:grid-cols-2 laptop:grid-cols-3"
+          data-card-grid
+        >
+          {featuredProjects.map((project) => <ProjectCard project={project} />)}
+        </div>
       </Animation>
     </section>
   </Animation>

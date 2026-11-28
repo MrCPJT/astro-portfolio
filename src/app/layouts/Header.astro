@@ -98,13 +98,52 @@ const isCurrent = (href: string) =>
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
-    max-width: 72rem;
+    max-width: var(--shell-width);
     margin: 0 auto;
     padding: 14px 1rem 0;
   }
 
   .site-header-row > * {
     pointer-events: auto;
+  }
+
+  /*
+   * Centred layout: the row spans the page column. The fox sits at its left
+   * edge, the tools at its right, and the page keys on the middle axis. The
+   * equal outer tracks keep the keys centred whatever the fox and tools
+   * measure.
+   */
+
+  @media (min-width: 768px) {
+    :global(html[data-layout="centred"]) .site-header-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+    }
+
+    :global(html[data-layout="centred"]) .header-keys {
+      display: contents;
+    }
+
+    :global(html[data-layout="centred"]) .fox-key {
+      justify-self: start;
+    }
+
+    :global(html[data-layout="centred"]) .key-tools {
+      justify-self: end;
+      margin-left: 0;
+    }
+
+    /* Search is an icon key here, the same size as the theme key. */
+
+    :global(html[data-layout="centred"] site-search .keycap-face) {
+      min-width: 34px;
+      justify-content: center;
+      padding: 0 6px;
+    }
+
+    :global(html[data-layout="centred"] site-search .keycap-face > span) {
+      display: none;
+    }
   }
 
   /*

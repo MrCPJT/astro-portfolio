@@ -1,0 +1,53 @@
+---
+// Dev-only control for the layout prototype. It sets <html data-layout>.
+
+const LAYOUTS = ["wide", "column", "centred"];
+---
+
+<div class="layout-switcher" data-layout-switcher>
+  {
+    LAYOUTS.map((layout) => (
+      <button type="button" data-layout-option={layout}>
+        {layout}
+      </button>
+    ))
+  }
+</div>
+
+<style>
+  .layout-switcher {
+    position: fixed;
+    bottom: 56px;
+    left: 12px;
+    z-index: 50;
+    display: flex;
+    border: 2px solid var(--color-key-ink);
+    background-color: var(--color-key-face);
+    font-size: 0.75rem;
+  }
+
+  .layout-switcher button {
+    padding: 4px 10px;
+    color: var(--color-text);
+  }
+
+  :global(html[data-layout="wide"]) [data-layout-option="wide"],
+  :global(html[data-layout="column"]) [data-layout-option="column"],
+  :global(html[data-layout="centred"]) [data-layout-option="centred"] {
+    color: var(--color-primary-contrast);
+    background-color: var(--color-primary);
+  }
+</style>
+
+<script>
+  document.addEventListener("click", (event) => {
+    if (!(event.target instanceof Element)) return;
+
+    const option = event.target.closest<HTMLElement>("[data-layout-option]");
+    if (!option) return;
+
+    const layout = option.dataset.layoutOption!;
+    localStorage.setItem("layout", layout);
+    document.documentElement.dataset.layout = layout;
+  });
+</script>
