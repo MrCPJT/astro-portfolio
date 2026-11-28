@@ -23,19 +23,25 @@ Astro Fox is a clean, dark developer blog. It ships with a home page, a blog, a 
 
 _The original theme, as shown on the [live demo](https://jtfox.dev/)._
 
-And this is where it ended up:
+This is how the site looked when it launched:
 
 ![The home page of this site at launch, with a crane logo, an orange accent rule beside the name, and a career timeline](./current.jpg)
 
-_The site at launch in May 2026. The crane in the header has since become a pixel-art fox._
+_The site at launch in May 2026._
 
-The bones are the same, since the fixed header, the narrow reading column and the search button all come from the theme. Almost everything you can see on top of them changed.
+And this is how it looks now:
+
+![The home page of this site in November 2026, with a pixel-art fox logo, an orange accent rule beside the name, and a career timeline that groups roles by organisation](./now.jpg)
+
+_The site in November 2026, captured at tablet width._
+
+The bones are the same in all three, since the fixed header, the narrow reading column and the search button come from the theme. Almost everything on top of them changed, and it changed in small steps. The crane logo became a pixel-art fox, and the timeline now groups each role under its organisation. I expect the version you are reading to keep moving too.
 
 ## Comfy and cosy
 
-The look I wanted was comfortable and cosy, the feeling of a room lit by lamps in the evening. That is where the warm orange accent comes from, because I love warm lighting, and it sits on a dark brown-grey rather than the cool navy the theme started with.
+The look I wanted was comfortable and cosy. That is where the warm orange accent comes from, because I love warm lighting, and it sits on a dark brown-grey rather than the cool navy the theme started with.
 
-The pixel art comes from two places. I've always loved nature, and I grew up on games like Terraria, whose small hand-placed sprites make a world feel lived in. The fox in the header, the animals that walk along the footer and the little thumbnail on each project card are all drawn pixel by pixel in that spirit. They don't help you read a project, but they make the site feel like somewhere a person lives.
+The pixel art comes from two places. I've always loved nature, and I've always loved the pixel art in games like Terraria. The fox in the header, the animals that walk along the footer and the little thumbnail on each project card are all drawn pixel by pixel in that spirit.
 
 Against that, the project pages are plain on purpose. Each one opens with what the project does and what came of it, and the figures sit near the top, so the warmth stays in the frame and out of the way of the work.
 
@@ -43,7 +49,7 @@ Against that, the project pages are plain on purpose. Each one opens with what t
 
 Most of this site was built in sessions with Claude Code, Anthropic's coding agent. I'm not a front-end developer by nature, and on my earlier attempts the programming was always the bottleneck. I would know what I wanted a page to feel like long before I could make it do that.
 
-With an agent doing most of the typing, that order flipped. I could describe a palette, a layout or a walk cycle for a pixel duck, look at the result and push it closer to what I had in mind, without first spending a weekend learning how CSS grid behaves. It let me spend my time on the creative side, which is the part I was missing.
+With an agent doing most of the typing, that order flipped. I could describe a palette, a layout or the walk of a footer animal, look at the result and push it closer to what I had in mind, without first spending a weekend learning how CSS grid behaves. It let me spend my time on the creative side, which is the part I was missing.
 
 It is also one example of how much I now lean on agentic tools in general. Two of the projects on this site, Mina and Kintel, are agent pipelines of their own. Even the way I edit the site has changed. In development I can click any piece of text to rewrite it in place, or leave a comment on part of a page for Claude to pick up in its next session.
 
