@@ -6,8 +6,8 @@ tags: ["llms", "data collection"]
 categories: "data science"
 draft: true
 epigraph:
-  text: "There is gold in the streets just waiting for someone to come and scoop it up"
-  source: "Walter White, Breaking Bad"
+  text: "The real voyage of discovery consists not in seeking new landscapes, but in having new eyes."
+  source: "Marcel Proust"
 ---
 
 [Opening paragraph]
