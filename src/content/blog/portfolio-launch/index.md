@@ -11,9 +11,9 @@ This site is a static Astro build that started life as the [Astro Fox](https://a
 
 ## Why build one at all
 
-I wanted somewhere to show my projects and a reason to practise technical writing, and a personal site does both. I have tried to build one a few times before. Each attempt taught me a little JavaScript, HTML and CSS, which I enjoyed, but I never had the time to learn front-end and UX design well enough to make a site that felt like mine.
+I have always loved the idea of having a personal website, all the way back to 2007 where a friend had his own, but never lacked the activation energy to get started. Then, from a desire to have somewhere to share my projects and writings, first attempts at a personal site were born. Each attempt taught me a little JavaScript, HTML and CSS, which I enjoyed, but I never had the time to learn front-end and UX design well enough to make a site that looked and felt how I wanted it to.
 
-The people I picture reading it are other data scientists, friends, people I've met through Kaggle competitions and possibly the odd recruiter. I want each of them to find the projects easily and come away with a sense of how I think about a problem, not just which tools I used.
+Working with agents has been instrumental in getting the site to where it is now and taught me a lot about the importance of taste along the way.
 
 ## Where it started
 
