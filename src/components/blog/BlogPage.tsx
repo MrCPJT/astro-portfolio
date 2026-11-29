@@ -31,23 +31,28 @@ export default function BlogPage(props: BlogPageProps) {
     );
   };
 
+  // Counts follow the selection: each tag shows how many of the posts on
+  // screen carry it, which is what selecting it next would leave.
+
+  const tagCounts = createMemo(() => {
+    const counts: Record<string, number> = {};
+    for (const post of filteredPosts()) {
+      for (const tag of post.tags) counts[tag] = (counts[tag] ?? 0) + 1;
+    }
+    return counts;
+  });
+
   return (
-    <div class="flex flex-col md:flex-row gap-6">
-      <aside class="hidden md:block w-64 shrink-0">
-        <FilterTagList
-          tags={props.allTags}
-          selectedTagsSignal={selectedTags}
-          onTagToggle={handleTagToggle}
-        />
-      </aside>
-      <main class="flex-1">
-        <BlogList
-          posts={filteredPosts()}
-          allTags={props.allTags}
-          selectedTagsSignal={selectedTags}
-          onTagToggle={handleTagToggle}
-        />
-      </main>
+    <div class="space-y-6">
+      <FilterTagList
+        tags={props.allTags}
+        counts={tagCounts()}
+        selectedTagsSignal={selectedTags}
+        onTagToggle={handleTagToggle}
+        onClear={() => setSelectedTags([])}
+      />
+      <hr class="border-[var(--color-border)]" />
+      <BlogList posts={filteredPosts()} />
     </div>
   );
 }

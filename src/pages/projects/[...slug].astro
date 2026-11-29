@@ -2,7 +2,8 @@
 import { getCollection, render } from "astro:content";
 import Layout from "@/app/layouts/Layout.astro";
 import Animation from "@/app/components/Animation.astro";
-import Footer from "@/app/components/Footer.astro";
+import MoreEntries from "@/components/common/MoreEntries.astro";
+import { pickRelated } from "@/app/utils/pickRelated";
 import ProjectHighlights from "@/components/project/ProjectHighlights.astro";
 import ProjectSidebar from "@/components/project/ProjectSidebar.astro";
 import { editBody, editField } from "@/app/inline-edit/editable";
@@ -10,30 +11,15 @@ import { editBody, editField } from "@/app/inline-edit/editable";
 export async function getStaticPaths() {
   const projects = await getCollection("projects");
 
-  const sortedProjects = projects.sort(
-    (a, b) =>
-      new Date(b.data.startDate).getTime() -
-      new Date(a.data.startDate).getTime(),
-  );
-
-  return sortedProjects.map((project, index) => ({
+  return projects.map((project) => ({
     params: { slug: project.id },
     props: {
       ...project,
-      prev:
-        index + 1 < sortedProjects.length
-          ? {
-              slug: sortedProjects[index + 1].id,
-              title: sortedProjects[index + 1].data.title,
-            }
-          : undefined,
-      next:
-        index > 0
-          ? {
-              slug: sortedProjects[index - 1].id,
-              title: sortedProjects[index - 1].data.title,
-            }
-          : undefined,
+      moreProjects: pickRelated(
+        project,
+        projects,
+        (entry) => entry.data.technologies,
+      ),
     },
   }));
 }
@@ -81,7 +67,7 @@ const contents = headings.filter((heading) => heading.depth === 2);
       </header>
     </Animation>
     <Animation delay={0.2}>
-      <div class="desktop:flex desktop:gap-8">
+      <div class="desktop:flex desktop:gap-8" data-project-columns>
         <ProjectSidebar
           startDate={project.data.startDate}
           endDate={project.data.endDate}
@@ -107,10 +93,12 @@ const contents = headings.filter((heading) => heading.depth === 2);
     </Animation>
   </div>
   <Animation delay={0.3}>
-    <Footer
-      prevPost={project.prev}
-      nextPost={project.next}
-      postType="projects"
+    <MoreEntries
+      heading="More projects"
+      entries={project.moreProjects.map((entry) => ({
+        href: `/projects/${entry.id}`,
+        title: entry.data.title,
+      }))}
     />
   </Animation>
 </Layout>

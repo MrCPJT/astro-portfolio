@@ -1,0 +1,106 @@
+/*
+ * Page layout. Everything sits in one 48rem reading column: the header row,
+ * the page and the footer share its edges.
+ */
+
+:root {
+  --shell-width: 48rem;
+}
+
+.shell {
+  max-width: var(--shell-width);
+}
+
+/*
+ * Project pages: the text keeps the full column and the sidebar hangs in
+ * the right margin, where its sticky block still follows the scroll.
+ */
+
+@media (min-width: 1280px) {
+  [data-project-columns] {
+    position: relative;
+    display: block;
+  }
+
+  [data-project-aside] {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(100% + 2rem);
+  }
+}
+
+/* Home hero: the text sits on the middle axis. */
+
+[data-hero] {
+  text-align: center;
+}
+
+/* Balanced lines stop the intro ending on a single stray word. */
+
+[data-hero] > div:first-child > p {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 40rem;
+  text-wrap: balance;
+}
+
+/* An orange pixel corner marks each corner of the intro. */
+
+[data-hero] > div {
+  --corner: linear-gradient(var(--color-primary), var(--color-primary));
+
+  padding: 1.75rem 1.5rem;
+  background:
+    var(--corner) top left / 20px 3px,
+    var(--corner) top left / 3px 20px,
+    var(--corner) top right / 20px 3px,
+    var(--corner) top right / 3px 20px,
+    var(--corner) bottom left / 20px 3px,
+    var(--corner) bottom left / 3px 20px,
+    var(--corner) bottom right / 20px 3px,
+    var(--corner) bottom right / 3px 20px;
+  background-repeat: no-repeat;
+}
+
+/*
+ * About page: the headshot floats at the top left of the bio. The first two
+ * paragraphs each keep to the column beside it and never run under it. The
+ * rest start below the photo at full width. Below 640px the photo sits above
+ * the text.
+ */
+
+[data-about-intro] {
+  display: flow-root;
+}
+
+[data-about-intro] p:nth-of-type(-n + 2) {
+  display: flow-root;
+}
+
+[data-about-intro] p:nth-of-type(3) {
+  clear: left;
+}
+
+/* Placeholder for the photo, shown in development only. */
+
+[data-about-photo] {
+  display: grid;
+  float: left;
+  margin: 0.25rem 2rem 1rem 0;
+  place-items: center;
+  width: 14rem;
+  aspect-ratio: 1;
+  border: 2px dashed var(--color-border);
+  border-radius: 0.5rem;
+  background-color: var(--color-surface-muted);
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 639px) {
+  [data-about-photo] {
+    float: none;
+    margin: 0 0 1.5rem;
+  }
+}

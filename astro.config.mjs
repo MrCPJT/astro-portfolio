@@ -5,6 +5,9 @@ import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
 import solidJs from "@astrojs/solid-js";
 import pagefind from "astro-pagefind";
+import remarkMath from "remark-math";
+import rehypeKatex from "rehype-katex";
+import { rehypeCallouts } from "./src/app/utils/rehypeCallouts.mjs";
 import { rehypeProjectSections } from "./src/app/utils/rehypeProjectSections.mjs";
 import inlineEdit from "./src/app/inline-edit/integration.mjs";
 
@@ -28,10 +31,19 @@ export default defineConfig({
   integrations: [mdx(), sitemap(), solidJs(), pagefind(), inlineEdit()],
   markdown: {
     processor: unified({
-      rehypePlugins: [rehypeProjectSections],
+      remarkPlugins: [remarkMath],
+      rehypePlugins: [rehypeKatex, rehypeCallouts, rehypeProjectSections],
     }),
+
+    // Both themes are emitted as CSS variables. global.css picks one by the
+    // site theme and sets the block's background.
+
     shikiConfig: {
-      theme: "github-dark",
+      themes: {
+        light: "gruvbox-light-medium",
+        dark: "gruvbox-dark-medium",
+      },
+      defaultColor: false,
       wrap: true,
     },
   },

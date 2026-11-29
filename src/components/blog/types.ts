@@ -1,9 +1,7 @@
-/** The fields the blog index needs for one post. Dates arrive preformatted. */
+/** The fields the blog index needs for one post. Tags drive the filter. */
 export interface BlogPostSummary {
   slug: string;
   title: string;
   summary: string;
   tags: string[];
-  dateIso: string;
-  dateLabel: string;
 }

@@ -47,6 +47,15 @@ Give readers a sense of your working style: careful analysis, reproducibility, c
 Point readers toward projects, your resume, and future posts.
 ```
 
+## Formatting
+
+`src/content/blog/dummy-style-showcase/index.md` is a draft post that uses every piece of formatting a post supports. Beyond standard Markdown:
+
+- **Callouts.** Open a blockquote with `[!NOTE]`, `[!TIP]` or `[!WARNING]` on its first line.
+- **Questions.** Open a blockquote with `[!QUESTION]`. The first paragraph is the question and the rest is the answer.
+- **Maths.** Use `$...$` inline and `$$` on its own lines around a display equation.
+- **Code.** Fenced blocks are highlighted in the site's colours, in both themes.
+
 ## Writing tips
 
 - Start with the reader: hiring managers, technical reviewers, and future collaborators should understand the point quickly.
