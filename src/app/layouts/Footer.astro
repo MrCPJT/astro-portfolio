@@ -1,7 +1,10 @@
 ---
-import FooterPets from "../components/FooterPets.astro";
+import FooterScene from "../components/FooterScene.astro";
 
 const today = new Date();
+
+// The top margin leaves room for the 112 px scene above the footer's rule,
+// with clear space between it and the page content.
 
 const LINKS = [
   { title: "RSS", href: "/rss.xml" },
@@ -11,10 +14,10 @@ const LINKS = [
 ];
 ---
 
-<footer class="relative mt-24 pb-8">
+<footer class="relative mt-40 pb-8">
   <div class="pointer-events-none absolute inset-x-0 bottom-full">
     <div class="shell mx-auto px-4">
-      <FooterPets />
+      <FooterScene />
     </div>
   </div>
   <div class="shell mx-auto px-4">
