@@ -373,6 +373,19 @@ article p:has(> img):has(+ p > em:only-child) > img {
   margin-bottom: 0;
 }
 
+/* Footnotes carry no return arrows. */
+
+article [data-footnote-backref] {
+  display: none;
+}
+
+/* A thin frame gives a dark image an edge on the dark page. */
+
+article img {
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+}
+
 /*
  * Links in post and project text are orange and semibold. The weight marks
  * them for readers who cannot tell the orange from the text colour. The

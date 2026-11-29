@@ -8,3 +8,9 @@ Use Markdown or MDX for most site content.
 - Converted notebook posts should be reviewed before publishing.
 
 Keep project pages outcome-oriented: problem, data, method, result, limitations, and next steps.
+
+## Changelog
+
+- Entries live in `src/content/changelog/<name>.md`, one per era of the site, and show on `/changelog` newest first.
+- Each has a `title`, a `period` (the dates as shown), a `date` (the last day, used for sorting) and `draft`.
+- A draft entry shows in development only. The footer's Changelog link appears once one entry is published.

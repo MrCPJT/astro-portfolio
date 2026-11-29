@@ -1,7 +1,12 @@
 ---
 import FooterScene from "../components/FooterScene.astro";
+import { getChangelog } from "@/app/api/changelog";
 
 const today = new Date();
+
+// The link appears once the changelog has an entry to show.
+
+const hasChangelog = (await getChangelog()).length > 0;
 
 // The top margin leaves room for the 112 px scene above the footer's rule,
 // with clear space between it and the page content.
@@ -26,6 +31,16 @@ const LINKS = [
     >
       <p class="text-sm text-[var(--color-text-muted)]">
         &copy; {today.getFullYear()} Connor Tynan
+        {
+          hasChangelog && (
+            <>
+              <span aria-hidden="true"> · </span>
+              <a href="/changelog" class="link-accent hover:underline">
+                Changelog
+              </a>
+            </>
+          )
+        }
       </p>
       <nav class="flex gap-5 text-sm" aria-label="Elsewhere">
         {
