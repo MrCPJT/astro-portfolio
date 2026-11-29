@@ -54,7 +54,7 @@ const projects = defineCollection({
     }),
 });
 
-/** Homepage copy. The body of home.md is the About section. */
+/** Homepage copy. The body of home.md is the bio on the About page. */
 const site = defineCollection({
   loader: glob({ pattern: "*.md", base: "./src/content/site" }),
   schema: z.object({
@@ -64,7 +64,7 @@ const site = defineCollection({
   }),
 });
 
-/** Roles and education on the homepage timeline. */
+/** Roles and education on the About page timeline. */
 const timeline = defineCollection({
   loader: file("./src/content/timeline.yaml"),
   schema: z.object({

@@ -1,0 +1,70 @@
+---
+import fs from "node:fs";
+import Layout from "@/app/layouts/Layout.astro";
+import Animation from "@/app/components/Animation.astro";
+import CareerTimeline from "@/components/about/CareerTimeline.astro";
+import { editBody } from "@/app/inline-edit/editable";
+import { getCollection, getEntry, render } from "astro:content";
+
+const PDF_PATH = "/resume/connor-tynan-resume.pdf";
+const sizeKb = Math.round(fs.statSync(`public${PDF_PATH}`).size / 1024);
+
+const home = (await getEntry("site", "home"))!;
+const { Content: Bio } = await render(home);
+
+const timeline = (await getCollection("timeline")).sort(
+  (a, b) => b.data.start.getTime() - a.data.start.getTime(),
+);
+---
+
+<Layout
+  title="About | Connor Tynan"
+  description="Background, experience and resume of Connor Tynan."
+>
+  <Animation>
+    <section>
+      <h1 class="text-3xl font-bold text-[var(--color-text)]">About</h1>
+
+      <div
+        class="mt-4 max-w-3xl space-y-4 text-[var(--color-text)]"
+        {...editBody(home.filePath)}
+      >
+        <Bio />
+      </div>
+    </section>
+
+    <section class="mt-12">
+      <Animation delay={0.2}>
+        <h2 class="mb-4 text-2xl text-[var(--color-text-muted)]">Experience</h2>
+        <CareerTimeline entries={timeline} />
+      </Animation>
+    </section>
+
+    <section id="resume" class="mt-12">
+      <Animation delay={0.25}>
+        <h2 class="mb-4 text-2xl text-[var(--color-text-muted)]">Resume</h2>
+
+        <div
+          class="surface-card flex flex-col gap-4 rounded-lg border p-5 tablet:flex-row tablet:items-center tablet:justify-between"
+        >
+          <div>
+            <p class="font-semibold">Connor Tynan, resume</p>
+            <p class="text-sm text-[var(--color-text-muted)]">
+              My experience, education and skills in a single document. PDF, {
+                sizeKb
+              } KB
+            </p>
+          </div>
+          <a
+            href={PDF_PATH}
+            download
+            type="application/pdf"
+            class="button-primary inline-flex shrink-0 items-center justify-center rounded-md px-5 py-2.5 text-sm font-medium transition-colors"
+          >
+            Download resume
+          </a>
+        </div>
+      </Animation>
+    </section>
+  </Animation>
+</Layout>
