@@ -54,6 +54,19 @@ const projects = defineCollection({
     }),
 });
 
+/** Dated entries on the Changelog page, one per era of the site. */
+const changelog = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./src/content/changelog" }),
+  schema: z.object({
+    title: z.string(),
+    /** The dates the entry covers, as shown on the page. */
+    period: z.string(),
+    /** The last day of the period. Entries sort by it, newest first. */
+    date: z.coerce.date(),
+    draft: z.boolean().optional(),
+  }),
+});
+
 /** Homepage copy. The body of home.md is the bio on the About page. */
 const site = defineCollection({
   loader: glob({ pattern: "*.md", base: "./src/content/site" }),
@@ -82,6 +95,7 @@ const timeline = defineCollection({
 });
 
 export const collections = {
+  changelog,
   blog,
   projects,
   site,

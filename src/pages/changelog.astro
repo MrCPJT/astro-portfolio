@@ -1,0 +1,54 @@
+---
+import { render } from "astro:content";
+import Layout from "@/app/layouts/Layout.astro";
+import Animation from "@/app/components/Animation.astro";
+import { getChangelog } from "@/app/api/changelog";
+import { editBody, editField } from "@/app/inline-edit/editable";
+
+const entries = await Promise.all(
+  (await getChangelog()).map(async (entry) => ({
+    entry,
+    Content: (await render(entry)).Content,
+  })),
+);
+---
+
+<Layout
+  title="Changelog | Connor Tynan"
+  description="How this site has changed since it launched, newest first."
+>
+  <Animation>
+    <h1 class="text-3xl font-bold text-[var(--color-text)]">Changelog</h1>
+
+    <hr class="mt-6 border-[var(--color-border)]" />
+
+    {
+      entries.length === 0 && (
+        <p class="mt-8 text-[var(--color-text-muted)]">No entries yet.</p>
+      )
+    }
+
+    {
+      entries.map(({ entry, Content }) => (
+        <section class="mt-10" aria-labelledby={`entry-${entry.id}`}>
+          <p
+            class="text-sm text-[var(--color-text-muted)]"
+            {...editField(entry.filePath, "period")}
+          >
+            {entry.data.period}
+          </p>
+          <h2
+            id={`entry-${entry.id}`}
+            class="mt-1 text-2xl font-semibold"
+            {...editField(entry.filePath, "title")}
+          >
+            {entry.data.title}
+          </h2>
+          <article class="mt-4" {...editBody(entry.filePath)}>
+            <Content />
+          </article>
+        </section>
+      ))
+    }
+  </Animation>
+</Layout>
