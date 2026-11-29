@@ -2,7 +2,7 @@
 title: "A rebuild in orange"
 period: "1–17 October 2026"
 date: 2026-10-17
-draft: true
+draft: false
 ---
 
 - Changed the colours from the theme's cool navy to off-white, warm grey and orange.
