@@ -2,7 +2,7 @@
 title: "Pixel art arrives"
 period: "5–7 November 2026"
 date: 2026-11-07
-draft: true
+draft: false
 ---
 
 - Replaced the crane with an animated pixel-art fox in the header.

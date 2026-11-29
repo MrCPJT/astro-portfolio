@@ -2,7 +2,7 @@
 title: "A centred column and new type"
 period: "28–29 November 2026"
 date: 2026-11-29
-draft: true
+draft: false
 ---
 
 - Moved the whole site into one centred reading column, with the header and footer on the same edges.
