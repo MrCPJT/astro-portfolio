@@ -174,7 +174,7 @@ _A caption is a line of italic text straight after the image._
 
 A claim can point to a footnote.[^first] Footnotes are numbered in the order they appear, whatever their labels say.[^note]
 
-[^first]: The footnote text sits at the foot of the post, with a link back to where it was cited.
+[^first]: The footnote text sits at the foot of the post.
 
 [^note]: A footnote can hold `code`, **bold** and [links](/blog) too.
 
