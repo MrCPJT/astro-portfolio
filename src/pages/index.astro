@@ -32,7 +32,7 @@ const formatDate = (date: Date) =>
 >
   <Animation>
     <header class="space-y-5" data-hero>
-      <div class="border-l-[3px] border-[var(--color-primary)] pl-4">
+      <div>
         <h1
           class="text-3xl font-bold text-[var(--color-text)]"
           {...editField(home.filePath, "name")}
@@ -40,13 +40,7 @@ const formatDate = (date: Date) =>
           {home.data.name}
         </h1>
         <p
-          class="mt-1.5 text-xl text-[var(--color-text-muted)]"
-          {...editField(home.filePath, "tagline")}
-        >
-          {home.data.tagline}
-        </p>
-        <p
-          class="mt-3 max-w-xl text-base text-gray"
+          class="mt-3 text-base text-gray"
           {...editField(home.filePath, "intro")}
         >
           {home.data.intro}

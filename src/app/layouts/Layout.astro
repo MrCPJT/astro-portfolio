@@ -3,7 +3,6 @@ import BaseHead from "./BaseHead.astro";
 import Header from "./Header.astro";
 import Footer from "./Footer.astro";
 import ScrollToTop from "../components/ScrollToTop.astro";
-import LayoutSwitcher from "../components/LayoutSwitcher.astro";
 
 interface Props {
   title: string;
@@ -25,20 +24,6 @@ const { title, description } = Astro.props;
 
       document.documentElement.classList.toggle("dark", theme === "dark");
       document.documentElement.dataset.theme = theme;
-
-      // Layout prototype: ?layout=wide|column|centred picks a layout and the
-      // choice sticks. A client-side page swap replaces the attributes on
-      // <html>, so the incoming page is stamped before it lands.
-
-      const LAYOUTS = ["wide", "column", "centred"];
-      const asked = new URLSearchParams(location.search).get("layout");
-      if (LAYOUTS.includes(asked)) localStorage.setItem("layout", asked);
-
-      const readLayout = () => localStorage.getItem("layout") || "centred";
-      document.documentElement.dataset.layout = readLayout();
-      document.addEventListener("astro:before-swap", (event) => {
-        event.newDocument.documentElement.dataset.layout = readLayout();
-      });
     </script>
     <BaseHead title={title} description={description} />
   </head>
@@ -52,6 +37,5 @@ const { title, description } = Astro.props;
     </main>
     <Footer />
     <ScrollToTop />
-    {import.meta.env.DEV && <LayoutSwitcher />}
   </body>
 </html>

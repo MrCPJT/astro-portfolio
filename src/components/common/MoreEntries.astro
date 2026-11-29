@@ -1,0 +1,29 @@
+---
+interface Props {
+  heading: string;
+  entries: { href: string; title: string }[];
+}
+
+const { heading, entries } = Astro.props;
+---
+
+{
+  entries.length > 0 && (
+    <nav class="mt-12" aria-labelledby="more-entries">
+      <h2 id="more-entries" class="text-2xl text-[var(--color-text-muted)]">
+        {heading}
+      </h2>
+      <ul class="mt-4 border-t border-[var(--color-border)]">
+        {entries.map((entry) => (
+          <li class="border-b border-[var(--color-border)]">
+            <a href={entry.href} class="group block py-3">
+              <span class="font-medium transition-colors group-hover:text-[var(--color-primary)]">
+                {entry.title}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )
+}

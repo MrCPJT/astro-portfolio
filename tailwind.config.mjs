@@ -9,7 +9,9 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["NotoSans", ...defaultTheme.fontFamily.sans],
+        sans: ["var(--font-sans)", ...defaultTheme.fontFamily.sans],
+        serif: ["SourceSerif4", ...defaultTheme.fontFamily.serif],
+        mono: ["JetBrainsMono", ...defaultTheme.fontFamily.mono],
       },
 
       screens: {

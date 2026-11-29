@@ -3,38 +3,26 @@ import { render, type CollectionEntry } from "astro:content";
 import { getAllBlogPosts } from "@/app/api/blog";
 import Layout from "@/app/layouts/Layout.astro";
 import Animation from "@/app/components/Animation.astro";
-import Footer from "@/app/components/Footer.astro";
+import MoreEntries from "@/components/common/MoreEntries.astro";
+import { pickRelated } from "@/app/utils/pickRelated";
 import readingTime from "@/app/utils/readingTime";
 import { Tag } from "@components/common/Tag";
 import PostComments from "@/app/components/PostComments.astro";
 import { editBody, editField } from "@/app/inline-edit/editable";
+import "katex/dist/katex.min.css";
 
 type Props = CollectionEntry<"blog"> & {
-  prev: { slug: string; title: string } | undefined;
-  next: { slug: string; title: string } | undefined;
+  morePosts: CollectionEntry<"blog">[];
 };
 
 export async function getStaticPaths() {
-  const sortedPosts = await getAllBlogPosts();
+  const posts = await getAllBlogPosts();
 
-  return sortedPosts.map((post, index) => ({
+  return posts.map((post) => ({
     params: { slug: post.id },
     props: {
       ...post,
-      prev:
-        index + 1 < sortedPosts.length
-          ? {
-              slug: sortedPosts[index + 1].id,
-              title: sortedPosts[index + 1].data.title,
-            }
-          : null,
-      next:
-        index > 0
-          ? {
-              slug: sortedPosts[index - 1].id,
-              title: sortedPosts[index - 1].data.title,
-            }
-          : null,
+      morePosts: pickRelated(post, posts, (entry) => entry.data.tags ?? []),
     },
   }));
 }
@@ -66,24 +54,29 @@ const tags = post.data.tags || [];
           </div>
         ) : (
           <h1
-            class="mb-8 text-2xl font-bold text-[var(--color-text)]"
+            class="mb-14 text-balance text-center text-[2.5rem] font-bold leading-tight text-[var(--color-text)]"
             {...editField(post.filePath, "title")}
           >
             {post.data.title}
           </h1>
         )
       }
-      <div class="flex items-center justify-between mb-4">
+      <div
+        class="mb-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-2"
+      >
         <p class="text-md text-[var(--color-text-muted)]">
           {estimatedReadTimeText}
         </p>
-        <div class="flex flex-wrap gap-2 max-w-[70%]">
+        <div class="flex flex-wrap justify-center gap-2">
           {tags.map((tag) => <Tag>{tag}</Tag>)}
         </div>
       </div>
       {
         post.data.epigraph && (
-          <figure class="mb-10 mt-8 border-l-[3px] border-[var(--color-primary)] pl-5">
+          <figure
+            data-epigraph
+            class="mb-10 mt-8 border-l-[3px] border-[var(--color-primary)] pl-5"
+          >
             <blockquote
               class="text-xl italic leading-relaxed text-[var(--color-text)]"
               {...editField(post.filePath, "epigraph", "text")}
@@ -108,7 +101,13 @@ const tags = post.data.tags || [];
       </article>
     </Animation>
     <Animation delay={0.3}>
-      <Footer prevPost={post.prev} nextPost={post.next} postType="blog" />
+      <MoreEntries
+        heading="More posts"
+        entries={post.morePosts.map((entry) => ({
+          href: `/blog/${entry.id}`,
+          title: entry.data.title,
+        }))}
+      />
     </Animation>
 
     <PostComments />

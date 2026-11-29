@@ -108,45 +108,6 @@ const isCurrent = (href: string) =>
   }
 
   /*
-   * Centred layout: the row spans the page column. The fox sits at its left
-   * edge, the tools at its right, and the page keys on the middle axis. The
-   * equal outer tracks keep the keys centred whatever the fox and tools
-   * measure.
-   */
-
-  @media (min-width: 768px) {
-    :global(html[data-layout="centred"]) .site-header-row {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-    }
-
-    :global(html[data-layout="centred"]) .header-keys {
-      display: contents;
-    }
-
-    :global(html[data-layout="centred"]) .fox-key {
-      justify-self: start;
-    }
-
-    :global(html[data-layout="centred"]) .key-tools {
-      justify-self: end;
-      margin-left: 0;
-    }
-
-    /* Search is an icon key here, the same size as the theme key. */
-
-    :global(html[data-layout="centred"] site-search .keycap-face) {
-      min-width: 34px;
-      justify-content: center;
-      padding: 0 6px;
-    }
-
-    :global(html[data-layout="centred"] site-search .keycap-face > span) {
-      display: none;
-    }
-  }
-
-  /*
    * At the top of the page the fox sits free. Once the page scrolls, it
    * swaps to its head on a key, so no sprite hangs over the text. The page
    * counts as scrolled once the sentinel, the top 12px of the page, has left
@@ -216,6 +177,45 @@ const isCurrent = (href: string) =>
 
   .menu-key[aria-expanded="true"] .menu-icon-close {
     display: block;
+  }
+
+  /*
+   * From 768px the row spans the page column. The fox sits at its left
+   * edge, the tools at its right, and the page keys on the middle axis. The
+   * equal outer tracks keep the keys centred whatever the fox and tools
+   * measure.
+   */
+
+  @media (min-width: 768px) {
+    .site-header-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+    }
+
+    .header-keys {
+      display: contents;
+    }
+
+    .fox-key {
+      justify-self: start;
+    }
+
+    .key-tools {
+      justify-self: end;
+      margin-left: 0;
+    }
+
+    /* Search is an icon key, the same size as the theme key. */
+
+    :global(site-search .keycap-face) {
+      min-width: 34px;
+      justify-content: center;
+      padding: 0 6px;
+    }
+
+    :global(site-search .keycap-face > span) {
+      display: none;
+    }
   }
 
   /* Below 768px the page keys drop in a column under the menu key. */

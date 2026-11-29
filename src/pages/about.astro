@@ -23,15 +23,28 @@ const timeline = (await getCollection("timeline")).sort(
 >
   <Animation>
     <section>
-      <h1 class="text-3xl font-bold text-[var(--color-text)]">About</h1>
+      <h1 class="sr-only">About</h1>
 
-      <div
-        class="mt-4 max-w-3xl space-y-4 text-[var(--color-text)]"
-        {...editBody(home.filePath)}
-      >
-        <Bio />
+      <div data-about-intro>
+        {
+          /* Placeholder until a photo is added. It never ships. */
+          import.meta.env.DEV && (
+            <div data-about-photo aria-hidden="true">
+              Headshot
+            </div>
+          )
+        }
+
+        <div
+          class="min-w-0 flex-1 space-y-4 text-[var(--color-text)]"
+          {...editBody(home.filePath)}
+        >
+          <Bio />
+        </div>
       </div>
     </section>
+
+    <hr class="mt-12 border-[var(--color-border)]" />
 
     <section class="mt-12">
       <Animation delay={0.2}>
@@ -39,6 +52,8 @@ const timeline = (await getCollection("timeline")).sort(
         <CareerTimeline entries={timeline} />
       </Animation>
     </section>
+
+    <hr class="mt-12 border-[var(--color-border)]" />
 
     <section id="resume" class="mt-12">
       <Animation delay={0.25}>
@@ -50,9 +65,7 @@ const timeline = (await getCollection("timeline")).sort(
           <div>
             <p class="font-semibold">Connor Tynan, resume</p>
             <p class="text-sm text-[var(--color-text-muted)]">
-              My experience, education and skills in a single document. PDF, {
-                sizeKb
-              } KB
+              PDF, {sizeKb} KB
             </p>
           </div>
           <a
