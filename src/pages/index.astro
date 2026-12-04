@@ -4,15 +4,14 @@ import Animation from "@/app/components/Animation.astro";
 import ProjectCard from "@/components/project/ProjectCard.astro";
 import { getAllBlogPosts } from "@/app/api/blog";
 import { getAllProjects } from "@/app/api/projects";
-import { FEATURED_PROJECTS } from "@/app/static/consts";
 import { editField } from "@/app/inline-edit/editable";
 import { getEntry } from "astro:content";
 
 const home = (await getEntry("site", "home"))!;
-const projects = await getAllProjects();
-const featuredProjects = FEATURED_PROJECTS.flatMap((id) =>
-  projects.filter((project) => project.id === id),
-);
+
+// getAllProjects puts pinned projects first, then sorts by newest start date.
+
+const featuredProjects = (await getAllProjects()).slice(0, 3);
 
 // getAllBlogPosts drops drafts in production builds, so drafts show in dev only.
 
@@ -92,7 +91,9 @@ const formatDate = (date: Date) =>
             All projects
           </a>
         </div>
-        <div class="grid grid-cols-2 gap-4 tablet:grid-cols-3">
+        <div
+          class="grid grid-cols-2 gap-4 tablet:grid-cols-3 [&>*:last-child:nth-child(odd)]:col-span-2 tablet:[&>*:last-child:nth-child(odd)]:col-span-1"
+        >
           {
             featuredProjects.map((project) => (
               <ProjectCard project={project} variant="tile" />
