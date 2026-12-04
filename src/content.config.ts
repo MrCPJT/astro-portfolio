@@ -94,7 +94,30 @@ const timeline = defineCollection({
   }),
 });
 
+/** Papers listed on the homepage. */
+const papers = defineCollection({
+  loader: file("./src/content/papers.yaml"),
+  schema: z.object({
+    title: z.string(),
+    venue: z.string(),
+    year: z.number(),
+    status: z.enum(["published", "preprint", "in-review", "in-prep"]),
+    links: z
+      .object({
+        pdf: z.string(),
+        arxiv: z.string(),
+        doi: z.string(),
+        code: z.string(),
+        post: z.string(),
+      })
+      .partial()
+      .optional(),
+    draft: z.boolean().optional(),
+  }),
+});
+
 export const collections = {
+  papers,
   changelog,
   blog,
   projects,
