@@ -1,7 +1,7 @@
 ---
 name: "Connor Tynan"
 tagline: "Data Scientist working on uncertainty quantification"
-intro: "Data Science and AI department at the National Physical Laboratory. Building ML solutions to uncertainty quantification problems across domains."
+intro: "AI Measurement | Uncertainty Quantification | Interdisciplinary Science"
 ---
 
 Hi! My name is Connor and I am a data scientist working at the UK's National Physical Laboratory. This website showcases some of my pet projects and serves as a place for me to practise my technical writing.
