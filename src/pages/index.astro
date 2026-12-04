@@ -3,6 +3,8 @@ import Layout from "@/app/layouts/Layout.astro";
 import Animation from "@/app/components/Animation.astro";
 import ProjectCard from "@/components/project/ProjectCard.astro";
 import { getAllBlogPosts } from "@/app/api/blog";
+import PapersSection from "@/components/home/PapersSection.astro";
+import { getAllPapers } from "@/app/api/papers";
 import { getAllProjects } from "@/app/api/projects";
 import { editField } from "@/app/inline-edit/editable";
 import { getEntry } from "astro:content";
@@ -16,6 +18,10 @@ const featuredProjects = (await getAllProjects()).slice(0, 3);
 // getAllBlogPosts drops drafts in production builds, so drafts show in dev only.
 
 const recentPosts = (await getAllBlogPosts()).slice(0, 5);
+
+// The section is left out while there are no papers to list.
+
+const papers = await getAllPapers();
 
 const formatDate = (date: Date) =>
   new Intl.DateTimeFormat("en-GB", {
@@ -102,5 +108,12 @@ const formatDate = (date: Date) =>
         </div>
       </Animation>
     </section>
+    {
+      papers.length > 0 && (
+        <Animation delay={0.4}>
+          <PapersSection papers={papers} />
+        </Animation>
+      )
+    }
   </Animation>
 </Layout>

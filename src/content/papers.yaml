@@ -1,0 +1,20 @@
+# Papers on the homepage, newest first. The section stays hidden while
+# this list is empty. Entries with `draft: true` show in dev only.
+#
+# example-paper:
+#   title: "Paper title"
+#   venue: "Venue or journal"
+#   year: 2027
+#   status: "published" # published | preprint | in-review | in-prep
+#   links: # all optional: pdf, arxiv, doi, code, post
+#     pdf: "https://example.com/paper.pdf"
+#     code: "https://github.com/MrCPJT/repo"
+
+climate-data-record-stability:
+  title: "Stability Specifications for Climate Data Records: Their Meaning and Application in Evaluating Geophysical Trend Uncertainty"
+  venue: "Surveys in Geophysics"
+  year: 2026
+  status: "published"
+  links:
+    pdf: "https://link.springer.com/content/pdf/10.1007/s10712-026-09941-y.pdf"
+    doi: "https://doi.org/10.1007/s10712-026-09941-y"
