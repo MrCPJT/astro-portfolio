@@ -1,5 +1,10 @@
 ---
-import { PAPER_LINKS, PAPER_STATUS, type Paper } from "@/app/api/papers";
+import {
+  PAPER_LINKS,
+  PAPER_STATUS,
+  SCHOLAR_URL,
+  type Paper,
+} from "@/app/api/papers";
 
 interface Props {
   papers: Paper[];
@@ -18,7 +23,14 @@ const isExternal = (href: string) => href.startsWith("http");
 
 <section class="mt-12">
   <div class="mb-4 flex items-baseline justify-between">
-    <h2 class="text-2xl text-[var(--color-text-muted)]">Papers</h2>
+    <h2 class="text-2xl text-[var(--color-text-muted)]">Recent papers</h2>
+    <a
+      href={SCHOLAR_URL}
+      class="link-accent text-sm hover:underline"
+      rel="noopener"
+    >
+      All on Google Scholar
+    </a>
   </div>
 
   <ul class="border-b border-[var(--color-border)]">
