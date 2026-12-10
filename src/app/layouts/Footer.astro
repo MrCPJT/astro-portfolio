@@ -1,6 +1,7 @@
 ---
 import FooterScene from "../components/FooterScene.astro";
 import { getChangelog } from "@/app/api/changelog";
+import { SCHOLAR_URL } from "@/app/api/papers";
 
 const today = new Date();
 
@@ -15,6 +16,7 @@ const LINKS = [
   { title: "RSS", href: "/rss.xml" },
   { title: "LinkedIn", href: "https://www.linkedin.com/in/cpjt" },
   { title: "GitHub", href: "https://github.com/MrCPJT" },
+  { title: "Scholar", href: SCHOLAR_URL },
   { title: "Kaggle", href: "https://www.kaggle.com/connortynan" },
 ];
 ---

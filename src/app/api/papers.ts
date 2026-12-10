@@ -18,6 +18,10 @@ export const PAPER_LINKS = [
   ["post", "Post"],
 ] as const;
 
+/** The full publication list. The home page shows recent papers only. */
+export const SCHOLAR_URL =
+  "https://scholar.google.com/citations?user=-8957KEAAAAJ&hl=en";
+
 /** Papers newest first. Drafts show in dev only. */
 export const getAllPapers = async (): Promise<Paper[]> =>
   (
