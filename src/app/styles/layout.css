@@ -30,39 +30,6 @@
   }
 }
 
-/* Home hero: the text sits on the middle axis. */
-
-[data-hero] {
-  text-align: center;
-}
-
-/* Balanced lines stop the intro ending on a single stray word. */
-
-[data-hero] > div:first-child > p {
-  margin-left: auto;
-  margin-right: auto;
-  max-width: 40rem;
-  text-wrap: balance;
-}
-
-/* A pixel corner in the accent colour marks each corner of the intro. */
-
-[data-hero] > div {
-  --corner: linear-gradient(var(--color-primary), var(--color-primary));
-
-  padding: 1.75rem 1.5rem;
-  background:
-    var(--corner) top left / 20px 3px,
-    var(--corner) top left / 3px 20px,
-    var(--corner) top right / 20px 3px,
-    var(--corner) top right / 3px 20px,
-    var(--corner) bottom left / 20px 3px,
-    var(--corner) bottom left / 3px 20px,
-    var(--corner) bottom right / 20px 3px,
-    var(--corner) bottom right / 3px 20px;
-  background-repeat: no-repeat;
-}
-
 /*
  * About page: the headshot floats at the top left of the bio. The first two
  * paragraphs each keep to the column beside it and never run under it. The

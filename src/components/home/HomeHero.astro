@@ -1,0 +1,46 @@
+---
+import { editField } from "@/app/inline-edit/editable";
+import { getEntry } from "astro:content";
+
+const home = (await getEntry("site", "home"))!;
+---
+
+<header class="hero">
+  <h1 class="hero-name" {...editField(home.filePath, "name")}>
+    {home.data.name}
+  </h1>
+  <p class="hero-sub" {...editField(home.filePath, "intro")}>
+    {home.data.intro}
+  </p>
+</header>
+
+<style>
+  /*
+   * The name carries the header on size alone, with no decoration. Bottom
+   * padding sets it apart from the first section; a margin would collapse
+   * into that section's own top margin.
+   */
+
+  .hero {
+    padding-bottom: 2rem;
+    text-align: center;
+  }
+
+  /* The global page-title rule sets the serif at regular weight. */
+
+  .hero-name {
+    font-size: clamp(2.5rem, 8vw, 3.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--color-text);
+  }
+
+  /* Balanced lines stop the subtitle ending on a single stray word. */
+
+  .hero-sub {
+    max-width: 40rem;
+    margin: 1rem auto 0;
+    color: var(--color-gray-text);
+    text-wrap: balance;
+  }
+</style>
