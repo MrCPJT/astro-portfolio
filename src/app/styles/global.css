@@ -4,50 +4,50 @@
 
 @layer base {
   :root {
-    --color-background: #faf8f4;
+    --color-background: #f6f7f9;
     --color-surface: #ffffff;
-    --color-surface-muted: #f0ede6;
-    --color-text: #1f1d1a;
-    --color-text-muted: #5c5852;
-    --color-border: #d6d1c7;
-    --color-primary: #bc3f0b;
-    --color-primary-hover: #9a3412;
+    --color-surface-muted: #eceef2;
+    --color-text: #1a1d23;
+    --color-text-muted: #545a66;
+    --color-border: #d2d6de;
+    --color-primary: #2350b8;
+    --color-primary-hover: #1b3f91;
     --color-primary-contrast: #ffffff;
-    --color-accent: #bc3f0b;
-    --color-accent-hover: #9a3412;
-    --color-focus: #bc3f0b;
-    --color-button: #bc3f0b;
-    --color-button-hover: #9a3412;
+    --color-accent: #2350b8;
+    --color-accent-hover: #1b3f91;
+    --color-focus: #2350b8;
+    --color-button: #2350b8;
+    --color-button-hover: #1b3f91;
     --color-button-contrast: #ffffff;
     --color-key-face: #ffffff;
-    --color-key-side: #d6d1c7;
-    --color-key-ink: #3f3b36;
+    --color-key-side: #d2d6de;
+    --color-key-ink: #333844;
     --color-gray-text: var(--color-text-muted);
-    --color-gray-text-dark: #3f3b36;
+    --color-gray-text-dark: #333844;
     --color-gray-text-light: var(--color-text-muted);
   }
 
   html.dark {
-    --color-background: #1a1816;
-    --color-surface: #23201d;
-    --color-surface-muted: #2e2a26;
-    --color-text: #f5f2ec;
-    --color-text-muted: #b9b3a9;
-    --color-border: #3d3934;
-    --color-primary: #fb923c;
-    --color-primary-hover: #fdba74;
-    --color-primary-contrast: #1a1816;
-    --color-accent: #fb923c;
-    --color-accent-hover: #fdba74;
-    --color-focus: #fb923c;
-    --color-button: #bc3f0b;
-    --color-button-hover: #9a3412;
+    --color-background: #14171c;
+    --color-surface: #1b1f26;
+    --color-surface-muted: #252a33;
+    --color-text: #eef1f6;
+    --color-text-muted: #a9b0bd;
+    --color-border: #333a46;
+    --color-primary: #82a8ff;
+    --color-primary-hover: #adc5ff;
+    --color-primary-contrast: #14171c;
+    --color-accent: #82a8ff;
+    --color-accent-hover: #adc5ff;
+    --color-focus: #82a8ff;
+    --color-button: #2350b8;
+    --color-button-hover: #1b3f91;
     --color-button-contrast: #ffffff;
-    --color-key-face: #2e2a26;
-    --color-key-side: #45403a;
-    --color-key-ink: #8f887c;
+    --color-key-face: #252a33;
+    --color-key-side: #3a414e;
+    --color-key-ink: #858d9c;
     --color-gray-text: var(--color-text-muted);
-    --color-gray-text-dark: #e7e2d9;
+    --color-gray-text-dark: #dfe3ea;
     --color-gray-text-light: var(--color-text-muted);
   }
 }
@@ -255,6 +255,17 @@
   line-gap-override: 0%;
 }
 
+/* Georgia scaled to Source Serif 4's width and line metrics. */
+
+@font-face {
+  font-family: "SourceSerif4 Fallback";
+  src: local("Georgia");
+  size-adjust: 104.09%;
+  ascent-override: 99.53%;
+  descent-override: 32.18%;
+  line-gap-override: 0%;
+}
+
 /* The sans family, and the stack behind it while it loads. */
 :root {
   --font-sans: "IBMPlexSans";
@@ -291,6 +302,48 @@ article {
 }
 
 /*
+ * Prose text takes the site's colours in place of Tailwind's own greys. The
+ * body is a step softer than headings. The tokens switch with the theme, so
+ * the inverted set is the same.
+ */
+
+article {
+  --prose-body: color-mix(
+    in srgb,
+    var(--color-text) 88%,
+    var(--color-background)
+  );
+  --tw-prose-body: var(--prose-body);
+  --tw-prose-headings: var(--color-text);
+  --tw-prose-lead: var(--color-text-muted);
+  --tw-prose-links: var(--color-primary);
+  --tw-prose-bold: var(--color-text);
+  --tw-prose-counters: var(--color-text-muted);
+  --tw-prose-bullets: var(--color-border);
+  --tw-prose-hr: var(--color-border);
+  --tw-prose-quotes: var(--color-text);
+  --tw-prose-quote-borders: var(--color-border);
+  --tw-prose-captions: var(--color-text-muted);
+  --tw-prose-code: var(--color-text);
+  --tw-prose-th-borders: var(--color-border);
+  --tw-prose-td-borders: var(--color-border);
+  --tw-prose-invert-body: var(--prose-body);
+  --tw-prose-invert-headings: var(--color-text);
+  --tw-prose-invert-lead: var(--color-text-muted);
+  --tw-prose-invert-links: var(--color-primary);
+  --tw-prose-invert-bold: var(--color-text);
+  --tw-prose-invert-counters: var(--color-text-muted);
+  --tw-prose-invert-bullets: var(--color-border);
+  --tw-prose-invert-hr: var(--color-border);
+  --tw-prose-invert-quotes: var(--color-text);
+  --tw-prose-invert-quote-borders: var(--color-border);
+  --tw-prose-invert-captions: var(--color-text-muted);
+  --tw-prose-invert-code: var(--color-text);
+  --tw-prose-invert-th-borders: var(--color-border);
+  --tw-prose-invert-td-borders: var(--color-border);
+}
+
+/*
  * Long-form text is set in the serif: the body of posts and project pages,
  * and a post's epigraph. Headings, tables, callout titles and folded-section
  * labels stay sans, so the sans marks what is scanned and the serif what is
@@ -298,7 +351,7 @@ article {
  */
 
 :is(article, [data-epigraph]) {
-  font-family: "SourceSerif4", Georgia, serif;
+  font-family: "SourceSerif4", "SourceSerif4 Fallback", Georgia, serif;
 }
 
 article
@@ -387,8 +440,9 @@ article img {
 }
 
 /*
- * Links in post and project text are orange and semibold. The weight marks
- * them for readers who cannot tell the orange from the text colour. The
+ * Links in post and project text take the accent colour and are semibold.
+ * The weight marks them for readers who cannot tell the accent from the
+ * text colour. The
  * underline shows on hover and keyboard focus.
  */
 
@@ -409,7 +463,7 @@ article a:is(:hover, :focus-visible) {
  */
 
 :root main h1 {
-  font-family: "SourceSerif4", Georgia, serif;
+  font-family: "SourceSerif4", "SourceSerif4 Fallback", Georgia, serif;
   font-weight: 400;
 }
 

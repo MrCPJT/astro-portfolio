@@ -45,7 +45,7 @@
   text-wrap: balance;
 }
 
-/* An orange pixel corner marks each corner of the intro. */
+/* A pixel corner in the accent colour marks each corner of the intro. */
 
 [data-hero] > div {
   --corner: linear-gradient(var(--color-primary), var(--color-primary));

@@ -19,9 +19,11 @@ export default defineConfig({
     "/resume": "/about",
   },
 
+  // CSS goes inline in each page, so the first paint waits on no request.
+
   build: {
     format: "directory",
-    inlineStylesheets: "auto",
+    inlineStylesheets: "always",
   },
 
   // Keeps the space between adjacent inline elements.
