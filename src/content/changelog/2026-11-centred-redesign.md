@@ -1,5 +1,4 @@
 ---
-title: "A centred column and new type"
 period: "28–29 November 2026"
 date: 2026-11-29
 draft: false

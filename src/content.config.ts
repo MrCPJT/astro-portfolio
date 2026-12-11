@@ -58,7 +58,6 @@ const projects = defineCollection({
 const changelog = defineCollection({
   loader: glob({ pattern: "*.md", base: "./src/content/changelog" }),
   schema: z.object({
-    title: z.string(),
     /** The dates the entry covers, as shown on the page. */
     period: z.string(),
     /** The last day of the period. Entries sort by it, newest first. */
