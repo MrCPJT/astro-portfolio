@@ -10,7 +10,11 @@ export default {
     extend: {
       fontFamily: {
         sans: ["var(--font-sans)", ...defaultTheme.fontFamily.sans],
-        serif: ["SourceSerif4", ...defaultTheme.fontFamily.serif],
+        serif: [
+          "SourceSerif4",
+          "SourceSerif4 Fallback",
+          ...defaultTheme.fontFamily.serif,
+        ],
         mono: ["JetBrainsMono", ...defaultTheme.fontFamily.mono],
       },
 
