@@ -1,5 +1,4 @@
 ---
-title: "A rebuild in orange"
 period: "1–17 October 2026"
 date: 2026-10-17
 draft: false

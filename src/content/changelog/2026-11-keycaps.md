@@ -1,5 +1,4 @@
 ---
-title: "Keycaps and housekeeping"
 period: "20–21 November 2026"
 date: 2026-11-21
 draft: false

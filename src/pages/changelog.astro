@@ -32,19 +32,13 @@ const entries = await Promise.all(
       entries.map(({ entry, Content }) => (
         <section class="mt-10" aria-labelledby={`entry-${entry.id}`}>
           <p
+            id={`entry-${entry.id}`}
             class="text-sm text-[var(--color-text-muted)]"
             {...editField(entry.filePath, "period")}
           >
             {entry.data.period}
           </p>
-          <h2
-            id={`entry-${entry.id}`}
-            class="mt-1 text-2xl font-semibold"
-            {...editField(entry.filePath, "title")}
-          >
-            {entry.data.title}
-          </h2>
-          <article class="mt-4" {...editBody(entry.filePath)}>
+          <article class="mt-2" {...editBody(entry.filePath)}>
             <Content />
           </article>
         </section>

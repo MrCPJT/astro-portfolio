@@ -1,5 +1,4 @@
 ---
-title: "Pixel art arrives"
 period: "5–7 November 2026"
 date: 2026-11-07
 draft: false
