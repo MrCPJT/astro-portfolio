@@ -18,3 +18,11 @@ climate-data-record-stability:
   links:
     pdf: "https://link.springer.com/content/pdf/10.1007/s10712-026-09941-y.pdf"
     doi: "https://doi.org/10.1007/s10712-026-09941-y"
+
+ai-trustworthiness-ms62:
+  title: "Characterising and Testing the Trustworthiness of Artificial Intelligence Systems"
+  venue: "NPL Report MS 62"
+  year: 2025
+  status: "published"
+  links:
+    pdf: "https://eprintspublications.npl.co.uk/10216/1/MS62.pdf"
