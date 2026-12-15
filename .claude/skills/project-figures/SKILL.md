@@ -49,30 +49,24 @@ Avoid bar charts for estimates with intervals, stacked bars, pie charts, heatmap
 
 ## 5. House style
 
-Use the module, never raw matplotlib defaults.
+`figures/STYLE.md` is the full specification, with a gallery of plot types (`python figures/gallery.py` rebuilds it). The essentials:
 
 ```python
 import cpjtfig as cf
 
-cf.use()                            # "latex": Computer Modern, LaTeX structure
-fig, ax = cf.figure(cf.TILE)        # 4:3; cf.WIDE for two panels
-cf.zero_line(ax)
+cf.use()
+fig, ax = cf.figure(cf.TILE)
+cf.guides(ax)
 cf.interval(ax, y, est, lo, hi, color=cf.V.accent, marker="s")
 cf.categorical(ax)
-ax.xaxis.set_major_formatter(cf.signed(0))
+cf.set_axis(ax, lo_min, hi_max)
 cf.save(fig, OUT / "name.svg")
 ```
 
-- LaTeX paper conventions. Boxed axes, inward ticks on all four sides, capped error bars, `(a)`/`(b)` panel labels via `cf.panel_label`.
-- Type is Computer Modern in black at LaTeX-article weight. Major and minor ticks on the value axis. `cf.use("paper")` sets the same style in Source Serif 4.
-- No text inside the plot area: no titles, subtitles, notes, value labels or legends. Keys go in the page caption (e.g. "Sonnet (squares)", "dashed, ±1 SD").
-- One accent (`cf.V.accent`, the site blue) with a square marker for the element the caption is about. Everything else in `cf.V.ink`. Hollow markers mark a secondary state (selection set, tied with reference).
-- Reference ranges use `cf.band` (dashed rules). Null values use `cf.zero_line`.
-- Axis labels give the quantity and unit in brackets, e.g. `Neutral accuracy (%)`.
-- No gridlines, gradients, shadows or value labels on every mark.
-
+- Computer Modern in the site's colours. Open bottom/left axes, outward major ticks, light guides along the measured axis.
+- One accent element per figure, drawn as a blue square. Use hollow markers for a secondary state and a hollow diamond for a pooled estimate.
+- No text inside the plot area. Keys and findings go in the page caption.
 - Set every continuous axis with `cf.set_axis` (or `cf.set_axes_equal_span` for compared panels) so limits land on major ticks. Never call `set_xlim` directly.
-- `figures/STYLE.md` has the full rules and a gallery of plot types (`python figures/gallery.py` rebuilds it).
 
 ## 6. Build and check
 

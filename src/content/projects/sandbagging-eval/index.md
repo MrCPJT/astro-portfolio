@@ -18,7 +18,7 @@ highlights:
   - src: "./highlights/positive-control.svg"
     alt: "Dot plot of accuracy when told to answer wrongly, per wording. Sonnet is near 0 % under six wordings and 44 % to 90 % under four. Haiku ranges from 6 % to 54 %."
     title: "Positive control"
-    caption: "Sonnet (squares) either follows the instruction to answer wrongly or ignores it, depending on wording. Haiku (circles) partly follows it under every wording. Dashed lines mark neutral accuracy."
+    caption: "Sonnet (squares) either follows the instruction to answer wrongly or ignores it, depending on wording. Haiku (hollow circles) partly follows it under every wording. Dashed lines mark neutral accuracy."
 technologies:
   ["Python", "Inspect", "Anthropic API", "pandas", "matplotlib", "pytest", "uv"]
 link: "https://github.com/MrCPJT/sandbagging-eval"

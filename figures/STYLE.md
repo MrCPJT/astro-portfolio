@@ -5,8 +5,9 @@ House style for cpjt.dev project figures. Every figure on this page is built by 
 ```python
 import cpjtfig as cf
 
-cf.use()                                   # Computer Modern, LaTeX article look
-fig, ax = cf.figure(cf.TILE)               # 4.8 x 3.6 in; cf.WIDE for two panels
+cf.use()                                   # "site" style; cf.use("latex") for boxed LaTeX
+fig, ax = cf.figure(cf.TILE)               # 5.35 x 3.45 in; cf.SQUARE for calibration/paired
+cf.guides(ax)                              # light guides along the measured axis
 cf.interval(ax, y, est, lo, hi)            # dot + capped 95% interval
 cf.set_axis(ax, data_lo, data_hi)          # limits land on major ticks
 cf.save(fig, "out.svg")
@@ -14,56 +15,65 @@ cf.save(fig, "out.svg")
 
 ## Rules
 
-### Type and ink
+### Type and colour
 
-| Element | Setting |
+Computer Modern (`cmr10`) with mathtext, so no TeX install is needed. Colours come from the site's light theme in `src/app/styles/global.css`.
+
+| Role | Colour | Used for |
+|---|---|---|
+| Ink | `#1A1D23` | Labels, ordinary estimates, null line |
+| Muted | `#545A66` | Axes, ticks, tick labels, reference lines |
+| Rule | `#D2D6DE` | Guides and separators |
+| Accent | `#2350B8` | The one estimate, series or panel the caption is about |
+| Paper | `#FFFFFF` | Background and hollow marker centres; tiles and the dialog sit on white in both themes |
+
+| Text | Size |
 |---|---|
-| Font | Computer Modern (`cmr10`); `cf.use("paper")` swaps in Source Serif 4 |
-| Size | 10.5 pt labels, 9.5 pt ticks |
-| Ink | Black `#000000` for data, frame and text |
-| Accent | `#1f4e9c`, one element per figure, the one the caption is about |
-| Reference lines | Grey `#8c8c8c`, dashed `(4, 2)` |
-| Null line | Black, thin, solid |
+| Axis labels | 11.4 pt |
+| Tick labels | 10.4 pt |
 
-### Frame and ticks
+### Axes and ticks
 
-- Boxed axes, 1.0 pt frame.
-- Ticks point inward on all four sides.
-- Major and minor ticks on every continuous axis. No ticks on categorical axes.
-- No gridlines.
+- Bottom and left axis lines only, 0.58 pt, muted. Drop the left line for horizontal intervals and bars.
+- Outward 3 pt major ticks on continuous axes. No minor ticks. No tick marks on category axes.
+- 0.5 pt guides behind the data along the measured axis. Both directions when reading coordinates (calibration, paired).
 
 ### Axis limits
 
 - Limits always sit on a major tick. An axis never ends between ticks.
-- `cf.set_axis` pads the data range by 3%, then picks a step of 1, 2, 2.5 or 5 × 10ⁿ. The step it picks is the one whose rounded-out axis has closest to 5 intervals (4 for narrow panels). On a tie it takes the larger step.
+- `cf.set_axis` pads the data range by 3%. It then picks a step of 1, 2, 2.5 or 5 × 10ⁿ, taking the one that gives closest to 5 intervals once the range is widened out to whole ticks (aim for 4 on narrow panels). On a tie it takes the larger step.
 - `bounds=(0, 100)` clips to a quantity's natural range. Markers on the boundary are drawn unclipped.
-- `cf.set_axes_equal_span` gives side-by-side panels the same span and step, so widths compare directly.
+- `cf.set_axes_equal_span` gives compared panels the same span and step.
 - Log axes run whole decade to whole decade (`cf.set_log_axis`).
 
 ### Marks
 
-| Encoding | Meaning |
+| Element | Setting |
 |---|---|
-| Filled circle | Default estimate |
-| Filled square, accent | The focal estimate |
-| Hollow marker | A secondary state (selection set, tied with reference) |
-| Hollow diamond | Pooled estimate |
-| Capped bar | 95% interval, always shown |
-| Light ribbon | 95% band under a line |
-| Dashed pair | Reference range, e.g. ±1 SD |
+| Estimate | Filled circle, ink |
+| Focal estimate | Filled square, accent |
+| Secondary state or second series | Hollow circle (selection set, tied with reference) |
+| Pooled estimate | Hollow diamond, separated by a fine rule |
+| Interval | 1.1 pt stroke, 2.6 pt caps, always 95% |
+| Curve | 1.35 pt line, 4.5 pt markers; hollow circles against filled squares so series survive greyscale |
+| Band | Fill behind its line, no outline; 10.5% opacity for ink, 16% for accent |
+| No change | Solid 0.7 pt ink |
+| Reference range or equality | Muted dashes, 4:2 |
 
 ### Text
 
-- No text inside the plot area. That means no titles, subtitles, notes, value labels or legends.
-- Panels are labelled `(a)`, `(b)` above the top-left corner.
+- No text inside the plot area. That means no titles, keys, value labels, notes or panel headings.
+- Panels are labelled `(a)`, `(b)` above the top-left corner. Heatmap cell values are the one exception to the no-text rule.
 - Axis labels give the quantity, then the unit in brackets: `Neutral accuracy (%)`.
-- The page caption carries the claim and the key (`Sonnet (squares)`, `dashed, ±1 SD`).
-- Heatmap cell values are the one exception to the no-text rule.
+- The page caption carries the finding and the key, for example "Sonnet (squares)", "dashed, ±1 SD" or "95% bootstrap intervals". Give denominators where they matter.
 
-### Output
+### Output and checks
 
 - SVG with text as paths. Reruns are byte-identical (fixed seeds, no timestamp).
-- Figures sit on a white panel on the site in both themes.
+- Run the build twice and compare hashes.
+- Look at every figure in the tile and the dialog. Check for clipped caps, overlapping labels and limits that exaggerate the effect.
+- Check that the series still separate in greyscale.
+- Confirm the caption and alt text match the data.
 
 ## Gallery
 
@@ -75,7 +85,7 @@ Effect per condition with a pooled estimate and a reference band.
 
 ### Scaling curve
 
-Two series on a log axis, each with a 95% band. Markers distinguish series in greyscale.
+Two series on a log axis, each with a 95% band. Hollow circles and filled squares keep the series apart in greyscale.
 
 ![Scaling curve](gallery/scaling.svg)
 
@@ -93,24 +103,24 @@ Per-item values under two conditions, against the line of no change. Hollow mark
 
 ### Histogram
 
-Outline histograms on shared bins that start on a tick.
+Outline histograms on shared bins that start on a tick, one dashed and one solid. Compare densities instead when sample sizes differ.
 
 ![Histogram](gallery/histogram.svg)
 
 ### Proportions
 
-Open bars with capped 95% intervals. The y-axis starts at zero because bar length encodes value.
+Open bars with capped 95% intervals. The axis starts at zero because bar length encodes value.
 
 ![Proportions](gallery/bars.svg)
 
 ### Confusion matrix
 
-Greyscale, row-normalised, with cell values.
+True classes in rows, predictions in columns, each row normalised to 100%. Shaded from paper to ink.
 
 ![Confusion matrix](gallery/confusion.svg)
 
 ### Small multiples
 
-Shared axes, panel letters and one accent panel.
+Shared axes, outer tick labels, panel letters and one accent panel.
 
 ![Small multiples](gallery/small-multiples.svg)

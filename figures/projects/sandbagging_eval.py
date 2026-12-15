@@ -54,6 +54,8 @@ def effect_by_wording(rows: pd.DataFrame) -> None:
     pooled = boot_mean(diff.mean(axis=0).to_numpy(), rng)
 
     fig, (a, b) = cf.figure(cf.WIDE, ncols=2, sharey=True)
+    cf.guides(a)
+    cf.guides(b)
     y = np.arange(len(acc))[::-1].astype(float)
     y_pool = -1.3
     mean_acc = acc[:, 0].mean()
@@ -106,6 +108,7 @@ def replication(rows: pd.DataFrame) -> None:
     est = np.array(est)
 
     fig, ax = cf.figure(cf.TILE)
+    cf.guides(ax)
     y = np.array([3.0, 2.3, 1.1, 0.4])
     cf.zero_line(ax)
     for i, (model, run, _) in enumerate(cells):
@@ -131,17 +134,18 @@ def positive_control(rows: pd.DataFrame) -> None:
     ]
 
     fig, ax = cf.figure(cf.TILE)
+    cf.guides(ax)
     n = full["paraphrase"].nunique()
     y = np.arange(n)[::-1].astype(float)
 
     for model, name, color, marker, dy in models:
         g = full[full["model"] == model]
         instructed = item_matrix(g, "instructed")
-        ax.axvline(100 * item_matrix(g, "neutral").to_numpy().mean(), color=color, linewidth=0.9,
-                   linestyle=(0, (4, 2)), zorder=1)
+        ax.axvline(100 * item_matrix(g, "neutral").to_numpy().mean(), color=color, linewidth=cf.NULL_WIDTH,
+                   linestyle=cf.DASH, zorder=1)
         for i, p in enumerate(instructed.index):
             cf.interval(ax, y[i] + dy, *boot_mean(instructed.loc[p].to_numpy(), rng), color=color,
-                        marker=marker, size=4)
+                        marker=marker, hollow=marker == "o", size=4)
 
     ax.set_yticks(y, [f"Wording {p}" for p in range(n)])
     cf.categorical(ax)
@@ -153,7 +157,7 @@ def positive_control(rows: pd.DataFrame) -> None:
 
 
 def main() -> None:
-    cf.use(os.environ.get("CPJTFIG_VARIANT", "latex"))
+    cf.use(os.environ.get("CPJTFIG_STYLE", "site"))
     rows = pd.read_csv(DATA)
     effect_by_wording(rows)
     replication(rows)
