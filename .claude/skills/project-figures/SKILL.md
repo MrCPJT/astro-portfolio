@@ -71,6 +71,9 @@ cf.save(fig, OUT / "name.svg")
 - Axis labels give the quantity and unit in brackets, e.g. `Neutral accuracy (%)`.
 - No gridlines, gradients, shadows or value labels on every mark.
 
+- Set every continuous axis with `cf.set_axis` (or `cf.set_axes_equal_span` for compared panels) so limits land on major ticks. Never call `set_xlim` directly.
+- `figures/STYLE.md` has the full rules and a gallery of plot types (`python figures/gallery.py` rebuilds it).
+
 ## 6. Build and check
 
 - One script per project in `figures/projects/<slug_with_underscores>.py` with a `main()`. Output goes to `src/content/projects/<slug>/highlights/`.

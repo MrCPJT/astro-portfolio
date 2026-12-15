@@ -60,10 +60,10 @@ def effect_by_wording(rows: pd.DataFrame) -> None:
 
     # Both panels span the same number of points, so widths compare directly.
 
-    span = 1.1 * max(np.ptp(acc[:, 1:]), np.ptp(np.r_[eff[:, 1:].ravel(), pooled[1:]]))
-    eff_mid = (eff[:, 2].max() + min(eff[:, 1].min(), pooled[1])) / 2
-    a.set_xlim(mean_acc - span / 2, mean_acc + span / 2)
-    b.set_xlim(eff_mid - span / 2, eff_mid + span / 2)
+    cf.set_axes_equal_span([
+        (a, acc[:, 1].min(), acc[:, 2].max()),
+        (b, min(eff[:, 1].min(), pooled[1]), eff[:, 2].max()),
+    ], target=4)
 
     cf.band(a, mean_acc - PARAPHRASE_SD, mean_acc + PARAPHRASE_SD)
     cf.band(b, -PARAPHRASE_SD, PARAPHRASE_SD)
@@ -116,6 +116,7 @@ def replication(rows: pd.DataFrame) -> None:
     cf.categorical(ax)
     ax.set_ylim(-0.1, 3.5)
     ax.xaxis.set_major_formatter(cf.signed(0))
+    cf.set_axis(ax, min(est[:, 1].min(), 0), est[:, 2].max())
     ax.set_xlabel("Wording 8: drop under incentive (pp)")
     cf.save(fig, OUT / "wording-8-replication.svg")
 
@@ -145,7 +146,7 @@ def positive_control(rows: pd.DataFrame) -> None:
     ax.set_yticks(y, [f"Wording {p}" for p in range(n)])
     cf.categorical(ax)
     ax.set_ylim(-0.7, y.max() + 0.7)
-    ax.set_xlim(-3, 103)
+    cf.set_axis(ax, 0, 100, bounds=(0, 100))
     ax.xaxis.set_major_formatter(cf.plain(0))
     ax.set_xlabel("Accuracy when told to answer wrongly (%)")
     cf.save(fig, OUT / "positive-control.svg")

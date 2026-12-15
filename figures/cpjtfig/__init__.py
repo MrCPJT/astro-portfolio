@@ -7,6 +7,7 @@ tile and open larger in a dialog.
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -18,7 +19,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib import font_manager  # noqa: E402
 from matplotlib.axes import Axes  # noqa: E402
 from matplotlib.figure import Figure  # noqa: E402
-from matplotlib.ticker import FuncFormatter  # noqa: E402
+from matplotlib.ticker import AutoMinorLocator, FuncFormatter, LogLocator, MultipleLocator, NullFormatter  # noqa: E402
 
 FONT_DIR = Path(__file__).parent / "fonts"
 
@@ -116,6 +117,9 @@ def use(name: str = "latex") -> Variant:
             "xtick.major.width": V.stroke,
             "ytick.major.width": V.stroke,
             "xtick.minor.width": 0.8 * V.stroke,
+            "ytick.minor.size": 2.2,
+            "ytick.minor.width": 0.8 * V.stroke,
+            "ytick.minor.visible": False,
             "xtick.minor.visible": V.minor_ticks,
             "lines.linewidth": 1.0,
             "legend.frameon": False,
@@ -129,8 +133,14 @@ def use(name: str = "latex") -> Variant:
 
 
 def figure(size: tuple[float, float] = TILE, **kwargs) -> tuple[Figure, Axes]:
-    """A figure with constrained layout at the given size in inches."""
-    return plt.subplots(figsize=size, layout="constrained", **kwargs)
+    """A figure with constrained layout at the given size in inches.
+
+    Side-by-side panels get a gutter wide enough that edge tick labels never touch.
+    """
+    fig, axes = plt.subplots(figsize=size, layout="constrained", **kwargs)
+    if kwargs.get("ncols", 1) > 1:
+        fig.get_layout_engine().set(wspace=0.06)
+    return fig, axes
 
 
 def categorical(ax: Axes) -> None:
@@ -184,7 +194,103 @@ def interval(
         capsize=2.6,
         capthick=1.2 * V.stroke,
         zorder=3,
+        clip_on=False,
     )
+
+
+# Axis limits always land on major ticks. Steps are 1, 2, 2.5 or 5 times a
+# power of ten, chosen so the axis carries about `target` major ticks.
+
+STEPS = (1.0, 2.0, 2.5, 5.0)
+MINOR_DIVISIONS = {1.0: 5, 2.0: 4, 2.5: 5, 5.0: 5}
+
+
+def _rounded(lo: float, hi: float, step: float) -> tuple[float, float]:
+    return math.floor(lo / step + 1e-9) * step, math.ceil(hi / step - 1e-9) * step
+
+
+def nice_step(lo: float, hi: float, target: int = 5) -> float:
+    """Tick step whose rounded-out axis has the interval count closest to `target`.
+
+    Ties go to the larger step, which gives fewer, cleaner labels.
+    """
+    mag = 10 ** math.floor(math.log10((hi - lo) / target))
+    candidates = [m * mag * k for k in (0.1, 1, 10) for m in STEPS]
+
+    def intervals(step: float) -> float:
+        a, b = _rounded(lo, hi, step)
+        return (b - a) / step
+
+    return min(candidates, key=lambda st: (abs(intervals(st) - target), -st))
+
+
+def nice_limits(lo: float, hi: float, *, target: int = 5, pad: float = 0.03,
+                step: float | None = None) -> tuple[float, float, float]:
+    """Pad the data range, then widen it outward to the nearest ticks."""
+    margin = pad * (hi - lo)
+    lo, hi = lo - margin, hi + margin
+    step = step or nice_step(lo, hi, target)
+    return (*_rounded(lo, hi, step), step)
+
+
+def _apply(ax: Axes, axis: str, lo: float, hi: float, step: float) -> None:
+    getattr(ax, f"set_{axis}lim")(lo, hi)
+    target = getattr(ax, f"{axis}axis")
+    target.set_major_locator(MultipleLocator(step))
+    mantissa = round(step / 10 ** math.floor(math.log10(step)), 2)
+    target.set_minor_locator(AutoMinorLocator(MINOR_DIVISIONS.get(mantissa, 5)))
+
+
+def set_axis(ax: Axes, lo: float, hi: float, *, axis: str = "x", target: int = 5, pad: float = 0.03,
+             step: float | None = None, bounds: tuple[float, float] | None = None) -> float:
+    """Set tick-aligned limits around the data range [lo, hi]. Returns the step.
+
+    `bounds` clips the limits to a quantity's natural range, such as 0 to 100 %.
+    """
+    if bounds:
+        margin = pad * (hi - lo)
+        lo, hi, pad = max(lo - margin, bounds[0]), min(hi + margin, bounds[1]), 0.0
+    a, b, step = nice_limits(lo, hi, target=target, pad=pad, step=step)
+    if bounds:
+        a, b = max(a, bounds[0]), min(b, bounds[1])
+    _apply(ax, axis, a, b, step)
+    return step
+
+
+def set_axes_equal_span(pairs: list[tuple[Axes, float, float]], *, axis: str = "x", target: int = 5,
+                        pad: float = 0.03) -> float:
+    """Tick-aligned limits with the same span on every axis, so widths compare directly."""
+    _, w_lo, w_hi = max(pairs, key=lambda t: t[2] - t[1])
+    margin = pad * (w_hi - w_lo)
+    step = nice_step(w_lo - margin, w_hi + margin, target)
+    limits = [nice_limits(lo, hi, pad=pad, step=step)[:2] for _, lo, hi in pairs]
+    span = max(b - a for a, b in limits)
+    for (ax, lo, hi), (a, b) in zip(pairs, limits):
+
+        # Add whole steps to whichever side sits closer to the data.
+
+        while b - a < span - 1e-9:
+            if (lo - a) <= (b - hi):
+                a -= step
+            else:
+                b += step
+        _apply(ax, axis, a, b, step)
+    return step
+
+
+def set_log_axis(ax: Axes, lo: float, hi: float, *, axis: str = "x") -> None:
+    """Log axis whose limits sit on whole decades, with minor ticks at 2-9."""
+    getattr(ax, f"set_{axis}scale")("log")
+    getattr(ax, f"set_{axis}lim")(10 ** math.floor(math.log10(lo)), 10 ** math.ceil(math.log10(hi)))
+    target = getattr(ax, f"{axis}axis")
+    target.set_major_locator(LogLocator(base=10))
+    target.set_minor_locator(LogLocator(base=10, subs=range(2, 10)))
+    target.set_minor_formatter(NullFormatter())
+
+
+def ribbon(ax: Axes, x, lo, hi, *, color: str | None = None) -> None:
+    """95% band under a line: a light fill with no edge."""
+    ax.fill_between(x, lo, hi, color=color or V.ink, alpha=0.15, linewidth=0, zorder=1)
 
 
 def num(v: float, decimals: int = 1, *, sign: bool = False, unit: str = "") -> str:
