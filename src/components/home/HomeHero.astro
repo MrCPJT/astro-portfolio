@@ -12,6 +12,13 @@ const home = (await getEntry("site", "home"))!;
   <p class="hero-sub" {...editField(home.filePath, "intro")}>
     {home.data.intro}
   </p>
+  {
+    home.data.bio && (
+      <p class="hero-bio" {...editField(home.filePath, "bio")}>
+        {home.data.bio}
+      </p>
+    )
+  }
 </header>
 
 <style>
@@ -42,5 +49,20 @@ const home = (await getEntry("site", "home"))!;
     margin: 1rem auto 0;
     color: var(--color-gray-text);
     text-wrap: balance;
+  }
+
+  /*
+   * The bio is read, so it takes the serif and the left edge of the
+   * sections below it.
+   */
+
+  .hero-bio {
+    margin-top: 1.75rem;
+    font-family: "SourceSerif4", "SourceSerif4 Fallback", Georgia, serif;
+    font-size: 1.125rem;
+    line-height: 1.6;
+    color: var(--color-text);
+    text-align: left;
+    text-wrap: pretty;
   }
 </style>
