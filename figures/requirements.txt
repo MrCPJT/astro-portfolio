@@ -3,3 +3,6 @@ numpy>=2.0
 pandas>=2.2
 scikit-learn>=1.5
 cairosvg>=2.7  # rasterising SVGs for review
+scipy
+openpyxl
+nltk

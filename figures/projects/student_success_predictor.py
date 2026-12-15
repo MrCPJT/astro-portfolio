@@ -16,7 +16,26 @@ import cpjtfig as cf
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "figures/data/student-success-predictor/val_predictions.csv"
+MODES = ROOT / "figures/data/student-success-predictor/application_mode.csv"
 OUT = ROOT / "src/content/projects/student-success-predictor/highlights"
+
+# Encoded labels in train.csv and val.csv.
+
+CLASSES = {0: "Dropout", 2: "Enrolled", 1: "Graduate"}
+
+# The dataset numbers application modes 1-18 in the order of the UCI source codes.
+
+MODE_NAMES = {
+    1: "1st phase, general",
+    4: "Holds another degree",
+    8: "2nd phase, general",
+    9: "3rd phase, general",
+    12: "Over 23",
+    13: "Transfer",
+    14: "Change of course",
+    15: "Technological diploma",
+    16: "Change of institution",
+}
 
 N_BOOT = 2000
 SEED = 0
@@ -78,9 +97,61 @@ def model_comparison(preds: pd.DataFrame) -> None:
     cf.save(fig, OUT / "model-comparison.svg")
 
 
+def application_mode(rows: pd.DataFrame) -> None:
+    """Graduation rate by application mode, for modes with at least 50 students."""
+    rows = rows[rows["Application mode"].isin(MODE_NAMES)]
+    g = rows.groupby("Application mode")["Target"]
+    n = g.size()
+    k = g.apply(lambda t: (t == "Graduate").sum())
+    rate = (k / n).sort_values()
+    lo, hi = cf.wilson(k[rate.index], n[rate.index])
+    overall = (rows["Target"] == "Graduate").mean()
+
+    fig, ax = cf.figure(cf.TILE)
+    cf.guides(ax)
+    y = np.arange(len(rate)).astype(float)
+    ax.axvline(100 * overall, color=cf.V.muted, linewidth=cf.NULL_WIDTH, linestyle=cf.DASH, zorder=1)
+    for i, mode in enumerate(rate.index):
+        cf.interval(ax, y[i], 100 * rate[mode], 100 * lo[i], 100 * hi[i])
+    ax.set_yticks(y, [f"{MODE_NAMES[m]} ({n[m]:,})" for m in rate.index])
+    ax.set_ylim(-0.7, y[-1] + 0.7)
+    cf.categorical(ax)
+    cf.set_axis(ax, 100 * lo.min(), 100 * hi.max(), bounds=(0, 100))
+    ax.set_xlabel("Graduation rate (%)")
+    cf.save(fig, OUT / "application-mode.svg")
+
+
+def confusion(preds: pd.DataFrame) -> None:
+    """Row-normalised confusion matrix for the selected model."""
+    import matplotlib.colors
+
+    order = list(CLASSES)
+    m = pd.crosstab(preds["target"], preds[REFERENCE], normalize="index").loc[order, order].to_numpy()
+
+    fig, ax = cf.figure((4.4, 3.8))
+    cmap = matplotlib.colors.LinearSegmentedColormap.from_list("ink", [cf.V.paper, cf.V.ink])
+    ax.imshow(m, cmap=cmap, vmin=0, vmax=1.1)
+    for i in range(3):
+        for j in range(3):
+            ax.text(j, i, f"{100 * m[i, j]:.0f}%", ha="center", va="center",
+                    color=cf.V.paper if m[i, j] > 0.55 else cf.V.ink)
+    labels = list(CLASSES.values())
+    ax.set_xticks(range(3), labels)
+    ax.set_yticks(range(3), labels)
+    ax.tick_params(which="both", length=0, labelcolor=cf.V.ink)
+    for spine in ax.spines.values():
+        spine.set_visible(False)
+    ax.set_xlabel("Predicted")
+    ax.set_ylabel("True")
+    cf.save(fig, OUT / "confusion-matrix.svg")
+
+
 def main() -> None:
     cf.use(os.environ.get("CPJTFIG_STYLE", "site"))
-    model_comparison(pd.read_csv(DATA))
+    preds = pd.read_csv(DATA)
+    model_comparison(preds)
+    confusion(preds)
+    application_mode(pd.read_csv(MODES))
 
 
 if __name__ == "__main__":

@@ -221,6 +221,18 @@ def ribbon(ax: Axes, x, lo, hi, *, color: str | None = None) -> None:
     ax.fill_between(x, lo, hi, color=color, alpha=alpha, linewidth=0, zorder=1)
 
 
+def wilson(k, n, z: float = 1.96):
+    """Wilson score interval for k successes in n trials. Works on arrays."""
+    import numpy as np
+
+    k, n = np.asarray(k, float), np.asarray(n, float)
+    p = k / n
+    denom = 1 + z**2 / n
+    centre = (p + z**2 / (2 * n)) / denom
+    half = z * np.sqrt(p * (1 - p) / n + z**2 / (4 * n**2)) / denom
+    return centre - half, centre + half
+
+
 # Axis limits always land on major ticks. Steps are 1, 2, 2.5 or 5 times a
 # power of ten, chosen so the axis carries about `target` intervals.
 
