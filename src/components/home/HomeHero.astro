@@ -1,6 +1,7 @@
 ---
 import { editField } from "@/app/inline-edit/editable";
 import { getEntry } from "astro:content";
+import HeroConsole from "./HeroConsole.astro";
 
 const home = (await getEntry("site", "home"))!;
 ---
@@ -12,11 +13,12 @@ const home = (await getEntry("site", "home"))!;
   <p class="hero-sub" {...editField(home.filePath, "intro")}>
     {home.data.intro}
   </p>
+  <span class="hero-fox" aria-hidden="true"></span>
   {
     home.data.bio && (
-      <p class="hero-bio" {...editField(home.filePath, "bio")}>
-        {home.data.bio}
-      </p>
+      <div class="hero-console">
+        <HeroConsole text={home.data.bio} file={home.filePath} field="bio" />
+      </div>
     )
   }
 </header>
@@ -52,17 +54,29 @@ const home = (await getEntry("site", "home"))!;
   }
 
   /*
-   * The bio is read, so it takes the serif and the left edge of the
-   * sections below it.
+   * The fox types at its laptop, above the console. Sprite:
+   * public/sprites/fox-laptop.png, 16 frames of 42×29 at 110 ms each, drawn
+   * at 3x. Frame 1 is the resting pose.
    */
 
-  .hero-bio {
-    margin-top: 1.75rem;
-    font-family: "SourceSerif4", "SourceSerif4 Fallback", Georgia, serif;
-    font-size: 1.125rem;
-    line-height: 1.6;
-    color: var(--color-text);
-    text-align: left;
-    text-wrap: pretty;
+  .hero-fox {
+    display: block;
+    width: 126px;
+    height: 87px;
+    margin: 1.5rem auto;
+    background: url("/sprites/fox-laptop.png") 0 0 / 2016px 87px no-repeat;
+    image-rendering: pixelated;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-fox {
+      animation: fox-type 1760ms steps(16) infinite;
+    }
+  }
+
+  @keyframes fox-type {
+    to {
+      background-position: -2016px 0;
+    }
   }
 </style>

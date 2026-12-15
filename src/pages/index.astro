@@ -35,8 +35,36 @@ const formatDate = (date: Date) =>
   <Animation>
     <HomeHero />
 
+    {
+      papers.length > 0 && (
+        <Animation delay={0.2}>
+          <PapersSection papers={papers} />
+        </Animation>
+      )
+    }
     <section class="mt-12">
-      <Animation delay={0.2}>
+      <Animation delay={0.3}>
+        <div class="mb-4 flex items-baseline justify-between">
+          <h2 class="text-2xl text-[var(--color-text-muted)]">
+            Selected projects
+          </h2>
+          <a href="/projects" class="link-accent text-sm hover:underline">
+            All projects
+          </a>
+        </div>
+        <div
+          class="grid grid-cols-2 gap-4 tablet:grid-cols-3 [&>*:last-child:nth-child(odd)]:col-span-2 tablet:[&>*:last-child:nth-child(odd)]:col-span-1"
+        >
+          {
+            featuredProjects.map((project) => (
+              <ProjectCard project={project} variant="tile" />
+            ))
+          }
+        </div>
+      </Animation>
+    </section>
+    <section class="mt-12">
+      <Animation delay={0.4}>
         <div class="mb-4 flex items-baseline justify-between">
           <h2 class="text-2xl text-[var(--color-text-muted)]">
             Latest writing
@@ -69,33 +97,5 @@ const formatDate = (date: Date) =>
         </ul>
       </Animation>
     </section>
-    <section class="mt-12">
-      <Animation delay={0.3}>
-        <div class="mb-4 flex items-baseline justify-between">
-          <h2 class="text-2xl text-[var(--color-text-muted)]">
-            Selected projects
-          </h2>
-          <a href="/projects" class="link-accent text-sm hover:underline">
-            All projects
-          </a>
-        </div>
-        <div
-          class="grid grid-cols-2 gap-4 tablet:grid-cols-3 [&>*:last-child:nth-child(odd)]:col-span-2 tablet:[&>*:last-child:nth-child(odd)]:col-span-1"
-        >
-          {
-            featuredProjects.map((project) => (
-              <ProjectCard project={project} variant="tile" />
-            ))
-          }
-        </div>
-      </Animation>
-    </section>
-    {
-      papers.length > 0 && (
-        <Animation delay={0.4}>
-          <PapersSection papers={papers} />
-        </Animation>
-      )
-    }
   </Animation>
 </Layout>
