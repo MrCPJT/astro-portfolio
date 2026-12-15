@@ -54,7 +54,7 @@ Use the module, never raw matplotlib defaults.
 ```python
 import cpjtfig as cf
 
-cf.use()                            # "paper": Source Serif 4, LaTeX structure
+cf.use()                            # "latex": Computer Modern, LaTeX structure
 fig, ax = cf.figure(cf.TILE)        # 4:3; cf.WIDE for two panels
 cf.zero_line(ax)
 cf.interval(ax, y, est, lo, hi, color=cf.V.accent, marker="s")
@@ -64,7 +64,7 @@ cf.save(fig, OUT / "name.svg")
 ```
 
 - LaTeX paper conventions. Boxed axes, inward ticks on all four sides, capped error bars, `(a)`/`(b)` panel labels via `cf.panel_label`.
-- Type is Source Serif 4, the site's heading and body face, in black at LaTeX-article weight. Major and minor ticks on the value axis. `cf.use("latex")` switches to Computer Modern.
+- Type is Computer Modern in black at LaTeX-article weight. Major and minor ticks on the value axis. `cf.use("paper")` sets the same style in Source Serif 4.
 - No text inside the plot area: no titles, subtitles, notes, value labels or legends. Keys go in the page caption (e.g. "Sonnet (squares)", "dashed, ±1 SD").
 - One accent (`cf.V.accent`, the site blue) with a square marker for the element the caption is about. Everything else in `cf.V.ink`. Hollow markers mark a secondary state (selection set, tied with reference).
 - Reference ranges use `cf.band` (dashed rules). Null values use `cf.zero_line`.

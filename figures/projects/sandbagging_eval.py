@@ -152,7 +152,7 @@ def positive_control(rows: pd.DataFrame) -> None:
 
 
 def main() -> None:
-    cf.use(os.environ.get("CPJTFIG_VARIANT", "paper"))
+    cf.use(os.environ.get("CPJTFIG_VARIANT", "latex"))
     rows = pd.read_csv(DATA)
     effect_by_wording(rows)
     replication(rows)

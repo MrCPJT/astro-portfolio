@@ -74,7 +74,7 @@ def model_comparison(preds: pd.DataFrame) -> None:
 
 
 def main() -> None:
-    cf.use(os.environ.get("CPJTFIG_VARIANT", "paper"))
+    cf.use(os.environ.get("CPJTFIG_VARIANT", "latex"))
     model_comparison(pd.read_csv(DATA))
 
 

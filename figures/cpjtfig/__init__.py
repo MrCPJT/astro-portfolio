@@ -44,16 +44,17 @@ class Variant:
 
 
 VARIANTS = {
-    # Default. LaTeX article weight and black ink, set in the site's serif.
+    # As latex, set in Source Serif 4, the site's serif.
 
     "paper": Variant(font="Source Serif 4", size=10.5, ink="#000000", frame="#000000", accent="#1f4e9c",
                      muted="#6e6e6e", band="#8c8c8c", shaded_band=False, minor_ticks=True, mathtext=False,
                      stroke=1.0),
 
-    # Plain LaTeX article.
+    # Default. Plain LaTeX article: Computer Modern, black ink, article line weight.
 
-    "latex": Variant(font="cmr10", size=10, ink="#000000", frame="#000000", accent="#1f4e9c",
-                     muted="#808080", band="#8c8c8c", shaded_band=False, minor_ticks=True, mathtext=True),
+    "latex": Variant(font="cmr10", size=10.5, ink="#000000", frame="#000000", accent="#1f4e9c",
+                     muted="#6e6e6e", band="#8c8c8c", shaded_band=False, minor_ticks=True, mathtext=True,
+                     stroke=1.0),
 
     # LaTeX type in the site's ink and blue.
 
@@ -71,10 +72,10 @@ VARIANTS = {
                           muted="#8a909c", band="#eceef2", shaded_band=True, minor_ticks=False, mathtext=False),
 }
 
-V = VARIANTS["paper"]
+V = VARIANTS["latex"]
 
 
-def use(name: str = "paper") -> Variant:
+def use(name: str = "latex") -> Variant:
     """Register fonts and apply one variant's rcParams."""
     global V
     V = VARIANTS[name]
