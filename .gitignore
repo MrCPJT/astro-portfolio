@@ -44,3 +44,6 @@ notebooks/source/.ipynb_checkpoints/
 /art-work/
 /sprite-kit.zip
 /*.png
+
+# Python
+__pycache__/

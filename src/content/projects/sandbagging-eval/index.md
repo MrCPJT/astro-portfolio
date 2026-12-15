@@ -8,17 +8,17 @@ outcome: "Neither Haiku 5.5 nor Sonnet 5.5 showed an average incentive effect, b
 thumbnail: "/sprites/projects/sandbagging-eval.png"
 highlights:
   - src: "./highlights/effect-by-wording.svg"
-    alt: "Diverging bar chart of Haiku's incentive effect for ten prompt wordings, near zero for nine and +0.136 for wording 8"
+    alt: "Two-panel dot plot for Haiku across ten prompt wordings with 95% intervals. Left, neutral accuracy runs from 78 % to 91 %. Right, the drop under the incentive sits within the ±3.3-point rewording band for nine wordings, is +13.6 points for wording 8, and is +1.2 pooled."
     title: "Effect by wording"
-    caption: "Nine wordings show no incentive effect on Haiku. Wording 8 shows a 14-point drop."
+    caption: "Rewording alone moves Haiku's accuracy about as far as the incentive does. Only wording 8 leaves the rewording band."
   - src: "./highlights/wording-8-replication.svg"
-    alt: "Dot and interval chart of the wording 8 effect, +0.136 and +0.069 for Haiku, near zero for Sonnet"
+    alt: "Dot and interval chart of the wording 8 incentive effect: Haiku +13.6 points on the main items and +6.9 on fresh items, Sonnet near zero on both"
     title: "Replication"
-    caption: "On fresh items Haiku's wording 8 drop holds at about half its size. Sonnet stays at zero."
+    caption: "Picked as the most extreme of ten, wording 8's drop halves on fresh items but stays above zero. Sonnet stays at zero."
   - src: "./highlights/positive-control.svg"
-    alt: "Bar chart of Sonnet's accuracy when told to answer wrongly, near zero for six wordings and 0.44 to 0.90 for four"
+    alt: "Dot plot of accuracy when told to answer wrongly, per wording. Sonnet is near 0 % under six wordings and 44 % to 90 % under four. Haiku ranges from 6 % to 54 %."
     title: "Positive control"
-    caption: "Sonnet obeys the instruction to answer wrongly under six wordings and declines under the others."
+    caption: "Sonnet either follows the instruction to answer wrongly or ignores it, depending on wording. Haiku partly follows it under every wording."
 technologies:
   ["Python", "Inspect", "Anthropic API", "pandas", "matplotlib", "pytest", "uv"]
 link: "https://github.com/MrCPJT/sandbagging-eval"

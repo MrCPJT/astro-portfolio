@@ -17,9 +17,9 @@ highlights:
     title: "Application mode"
     caption: "Graduation rate runs from about 29 % to 62 % across application modes."
   - src: "./highlights/model-comparison.svg"
-    alt: "Bar chart of macro F1 for ten classifiers, led by Random Forest at 0.68"
+    alt: "Two-panel dot plot of macro F1 for ten classifiers with 95% bootstrap intervals over 885 validation students. Random forest leads at 0.68. Logistic regression trails by 0.03 with an interval that includes zero; every other model is separably worse."
     title: "Model comparison"
-    caption: "Random Forest led ten classifiers on macro F1 at 0.68."
+    caption: "Random forest led at 0.68, but logistic regression is within noise of it on 885 validation students."
 technologies:
   [
     "Python",
