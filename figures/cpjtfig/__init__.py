@@ -22,8 +22,8 @@ from matplotlib.ticker import FuncFormatter  # noqa: E402
 
 FONT_DIR = Path(__file__).parent / "fonts"
 
-TILE = (6.4, 4.8)
-WIDE = (7.2, 4.2)
+TILE = (4.8, 3.6)
+WIDE = (5.6, 3.2)
 
 
 @dataclass(frozen=True)
@@ -40,9 +40,16 @@ class Variant:
     shaded_band: bool
     minor_ticks: bool
     mathtext: bool
+    stroke: float = 0.7
 
 
 VARIANTS = {
+    # Default. LaTeX article weight and black ink, set in the site's serif.
+
+    "paper": Variant(font="Source Serif 4", size=10.5, ink="#000000", frame="#000000", accent="#1f4e9c",
+                     muted="#6e6e6e", band="#8c8c8c", shaded_band=False, minor_ticks=True, mathtext=False,
+                     stroke=1.0),
+
     # Plain LaTeX article.
 
     "latex": Variant(font="cmr10", size=10, ink="#000000", frame="#000000", accent="#1f4e9c",
@@ -64,10 +71,10 @@ VARIANTS = {
                           muted="#8a909c", band="#eceef2", shaded_band=True, minor_ticks=False, mathtext=False),
 }
 
-V = VARIANTS["serif-site"]
+V = VARIANTS["paper"]
 
 
-def use(name: str = "serif-site") -> Variant:
+def use(name: str = "paper") -> Variant:
     """Register fonts and apply one variant's rcParams."""
     global V
     V = VARIANTS[name]
@@ -87,7 +94,7 @@ def use(name: str = "serif-site") -> Variant:
             "axes.labelcolor": V.ink,
             "axes.labelsize": V.size,
             "axes.edgecolor": V.frame,
-            "axes.linewidth": 0.7,
+            "axes.linewidth": V.stroke,
             "axes.spines.top": True,
             "axes.spines.right": True,
             "axes.grid": False,
@@ -102,11 +109,12 @@ def use(name: str = "serif-site") -> Variant:
             "ytick.direction": "in",
             "xtick.top": True,
             "ytick.right": True,
-            "xtick.major.size": 3.5,
-            "ytick.major.size": 3.5,
-            "xtick.minor.size": 1.8,
-            "xtick.major.width": 0.7,
-            "ytick.major.width": 0.7,
+            "xtick.major.size": 4.0,
+            "ytick.major.size": 4.0,
+            "xtick.minor.size": 2.2,
+            "xtick.major.width": V.stroke,
+            "ytick.major.width": V.stroke,
+            "xtick.minor.width": 0.8 * V.stroke,
             "xtick.minor.visible": V.minor_ticks,
             "lines.linewidth": 1.0,
             "legend.frameon": False,
@@ -136,7 +144,7 @@ def panel_label(ax: Axes, letter: str) -> None:
 
 def zero_line(ax: Axes, x: float = 0.0) -> None:
     """Reference line at a null value."""
-    ax.axvline(x, color=V.ink, linewidth=0.5, zorder=1)
+    ax.axvline(x, color=V.ink, linewidth=0.7 * V.stroke, zorder=1)
 
 
 def band(ax: Axes, lo: float, hi: float) -> None:
@@ -145,7 +153,7 @@ def band(ax: Axes, lo: float, hi: float) -> None:
         ax.axvspan(lo, hi, color=V.band, linewidth=0, zorder=0)
     else:
         for x in (lo, hi):
-            ax.axvline(x, color=V.band, linewidth=0.7, linestyle=(0, (4, 2)), zorder=0)
+            ax.axvline(x, color=V.band, linewidth=0.9 * V.stroke, linestyle=(0, (4, 2)), zorder=0)
 
 
 def interval(
@@ -158,7 +166,7 @@ def interval(
     color: str | None = None,
     marker: str = "o",
     hollow: bool = False,
-    size: float = 4.0,
+    size: float = 4.5,
 ) -> None:
     """Point estimate with a capped horizontal 95% interval."""
     color = color or V.ink
@@ -170,10 +178,10 @@ def interval(
         markersize=size,
         color=color,
         markerfacecolor="white" if hollow else color,
-        markeredgewidth=0.9,
-        elinewidth=0.9,
-        capsize=2.2,
-        capthick=0.9,
+        markeredgewidth=1.2 * V.stroke,
+        elinewidth=1.2 * V.stroke,
+        capsize=2.6,
+        capthick=1.2 * V.stroke,
         zorder=3,
     )
 

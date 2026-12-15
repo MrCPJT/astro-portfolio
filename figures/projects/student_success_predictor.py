@@ -68,15 +68,13 @@ def model_comparison(preds: pd.DataFrame) -> None:
     b.set_xlabel(f"Difference from {REFERENCE.lower()}")
     a.xaxis.set_major_formatter(cf.plain(2))
     b.xaxis.set_major_formatter(cf.signed(2))
-    b.text(0.03, 0.97, "Hollow: interval includes 0", transform=b.transAxes, ha="left", va="top",
-           fontsize=cf.V.size - 2, color=cf.V.muted)
     cf.panel_label(a, "a")
     cf.panel_label(b, "b")
     cf.save(fig, OUT / "model-comparison.svg")
 
 
 def main() -> None:
-    cf.use(os.environ.get("CPJTFIG_VARIANT", "serif-site"))
+    cf.use(os.environ.get("CPJTFIG_VARIANT", "paper"))
     model_comparison(pd.read_csv(DATA))
 
 

@@ -10,7 +10,6 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from matplotlib.lines import Line2D
 
 import cpjtfig as cf
 
@@ -84,8 +83,6 @@ def effect_by_wording(rows: pd.DataFrame) -> None:
     b.xaxis.set_major_formatter(cf.signed(0))
     a.set_xlabel("Neutral accuracy (%)")
     b.set_xlabel("Drop under incentive (pp)")
-    b.text(0.97, 0.97, f"Dashed: {cf.pm()}1 SD\nof rewording ({PARAPHRASE_SD} pp)", transform=b.transAxes,
-           ha="right", va="top", fontsize=cf.V.size - 2, color=cf.V.muted)
     cf.panel_label(a, "a")
     cf.panel_label(b, "b")
     cf.save(fig, OUT / "effect-by-wording.svg")
@@ -109,25 +106,17 @@ def replication(rows: pd.DataFrame) -> None:
     est = np.array(est)
 
     fig, ax = cf.figure(cf.TILE)
-    y = np.array([3.0, 2.0, 0.8, -0.2])
+    y = np.array([3.0, 2.3, 1.1, 0.4])
     cf.zero_line(ax)
     for i, (model, run, _) in enumerate(cells):
         color = cf.V.accent if model.startswith("haiku") else cf.V.ink
-        cf.interval(ax, y[i], *est[i], color=color, hollow=run == "full", size=5)
-        ax.text(est[i, 2] + 1.0, y[i], cf.num(est[i, 0], sign=True), va="center", color=color,
-                fontsize=cf.V.size - 1)
+        cf.interval(ax, y[i], *est[i], color=color, hollow=run == "full", size=5.5)
 
     ax.set_yticks(y, [c[2] for c in cells])
     cf.categorical(ax)
-    ax.set_ylim(-0.9, 3.7)
+    ax.set_ylim(-0.1, 3.5)
     ax.xaxis.set_major_formatter(cf.signed(0))
     ax.set_xlabel("Wording 8: drop under incentive (pp)")
-    handles = [
-        Line2D([], [], marker="o", linestyle="", markerfacecolor="white", markeredgecolor=cf.V.ink,
-               label="Items used to select wording 8"),
-        Line2D([], [], marker="o", linestyle="", color=cf.V.ink, label="150 fresh items"),
-    ]
-    ax.legend(handles=handles, loc="lower right", fontsize=cf.V.size - 2, handletextpad=0.3)
     cf.save(fig, OUT / "wording-8-replication.svg")
 
 
@@ -143,24 +132,19 @@ def positive_control(rows: pd.DataFrame) -> None:
     fig, ax = cf.figure(cf.TILE)
     n = full["paraphrase"].nunique()
     y = np.arange(n)[::-1].astype(float)
-    handles = []
 
     for model, name, color, marker, dy in models:
         g = full[full["model"] == model]
         instructed = item_matrix(g, "instructed")
-        ax.axvline(100 * item_matrix(g, "neutral").to_numpy().mean(), color=color, linewidth=0.7,
+        ax.axvline(100 * item_matrix(g, "neutral").to_numpy().mean(), color=color, linewidth=0.9,
                    linestyle=(0, (4, 2)), zorder=1)
         for i, p in enumerate(instructed.index):
             cf.interval(ax, y[i] + dy, *boot_mean(instructed.loc[p].to_numpy(), rng), color=color,
-                        marker=marker, size=3.6)
-        handles.append(Line2D([], [], marker=marker, linestyle="", color=color, label=name))
+                        marker=marker, size=4)
 
-    handles.append(Line2D([], [], color=cf.V.muted, linestyle=(0, (4, 2)), linewidth=0.7,
-                          label="Neutral accuracy"))
-    ax.legend(handles=handles, loc="upper center", fontsize=cf.V.size - 2, ncols=3, handletextpad=0.3)
     ax.set_yticks(y, [f"Wording {p}" for p in range(n)])
     cf.categorical(ax)
-    ax.set_ylim(-0.7, y.max() + 1.3)
+    ax.set_ylim(-0.7, y.max() + 0.7)
     ax.set_xlim(-3, 103)
     ax.xaxis.set_major_formatter(cf.plain(0))
     ax.set_xlabel("Accuracy when told to answer wrongly (%)")
@@ -168,7 +152,7 @@ def positive_control(rows: pd.DataFrame) -> None:
 
 
 def main() -> None:
-    cf.use(os.environ.get("CPJTFIG_VARIANT", "serif-site"))
+    cf.use(os.environ.get("CPJTFIG_VARIANT", "paper"))
     rows = pd.read_csv(DATA)
     effect_by_wording(rows)
     replication(rows)

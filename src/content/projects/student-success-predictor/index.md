@@ -19,7 +19,7 @@ highlights:
   - src: "./highlights/model-comparison.svg"
     alt: "Two-panel dot plot of macro F1 for ten classifiers with 95% bootstrap intervals over 885 validation students. Random forest leads at 0.68. Logistic regression trails by 0.03 with an interval that includes zero; every other model is separably worse."
     title: "Model comparison"
-    caption: "Random forest led at 0.68, but logistic regression is within noise of it on 885 validation students."
+    caption: "Random forest led at 0.68, but logistic regression (hollow) is within noise of it on 885 validation students. Bars are 95% bootstrap intervals."
 technologies:
   [
     "Python",

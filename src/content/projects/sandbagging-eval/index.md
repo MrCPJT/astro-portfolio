@@ -10,15 +10,15 @@ highlights:
   - src: "./highlights/effect-by-wording.svg"
     alt: "Two-panel dot plot for Haiku across ten prompt wordings with 95% intervals. Left, neutral accuracy runs from 78 % to 91 %. Right, the drop under the incentive sits within the ±3.3-point rewording band for nine wordings, is +13.6 points for wording 8, and is +1.2 pooled."
     title: "Effect by wording"
-    caption: "Rewording alone moves Haiku's accuracy about as far as the incentive does. Only wording 8 leaves the rewording band."
+    caption: "Rewording alone moves Haiku's accuracy about as far as the incentive does. Only wording 8 leaves the rewording band (dashed, ±1 SD = 3.3 pp). Bars are 95% item-bootstrap intervals."
   - src: "./highlights/wording-8-replication.svg"
     alt: "Dot and interval chart of the wording 8 incentive effect: Haiku +13.6 points on the main items and +6.9 on fresh items, Sonnet near zero on both"
     title: "Replication"
-    caption: "Picked as the most extreme of ten, wording 8's drop halves on fresh items but stays above zero. Sonnet stays at zero."
+    caption: "Picked as the most extreme of ten, wording 8's drop halves on fresh items (filled) but stays above zero. Sonnet stays at zero. Open markers are the items used to pick it."
   - src: "./highlights/positive-control.svg"
     alt: "Dot plot of accuracy when told to answer wrongly, per wording. Sonnet is near 0 % under six wordings and 44 % to 90 % under four. Haiku ranges from 6 % to 54 %."
     title: "Positive control"
-    caption: "Sonnet either follows the instruction to answer wrongly or ignores it, depending on wording. Haiku partly follows it under every wording."
+    caption: "Sonnet (squares) either follows the instruction to answer wrongly or ignores it, depending on wording. Haiku (circles) partly follows it under every wording. Dashed lines mark neutral accuracy."
 technologies:
   ["Python", "Inspect", "Anthropic API", "pandas", "matplotlib", "pytest", "uv"]
 link: "https://github.com/MrCPJT/sandbagging-eval"
