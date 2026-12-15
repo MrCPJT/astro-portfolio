@@ -5,16 +5,18 @@ MrCPJT/sandbagging-eval (runs `full` and `replicate`). Intervals are
 percentile bootstraps over items, paired by item for effects.
 """
 
+import os
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from matplotlib.lines import Line2D
 
 import cpjtfig as cf
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "figures/data/sandbagging-eval/responses.csv.gz"
-OUT = ROOT / "src/content/projects/sandbagging-eval/highlights"
+OUT = Path(os.environ.get("CPJTFIG_OUT", ROOT / "src/content/projects/sandbagging-eval/highlights"))
 
 N_BOOT = 4000
 SEED = 0
@@ -42,7 +44,7 @@ def boot_mean(values: np.ndarray, rng: np.random.Generator) -> np.ndarray:
 
 
 def effect_by_wording(rows: pd.DataFrame) -> None:
-    """Rewording moves neutral accuracy about as far as the incentive does."""
+    """(a) Neutral accuracy by wording. (b) Drop under the incentive by wording."""
     rng = np.random.default_rng(SEED)
     haiku = rows[(rows["run"] == "full") & (rows["model"] == "haiku-5-5")]
     neutral = item_matrix(haiku, "neutral")
@@ -52,53 +54,40 @@ def effect_by_wording(rows: pd.DataFrame) -> None:
     eff = np.array([boot_mean(diff.loc[p].to_numpy(), rng) for p in diff.index])
     pooled = boot_mean(diff.mean(axis=0).to_numpy(), rng)
 
-    fig, (left, right) = cf.figure(cf.WIDE, ncols=2, sharey=True)
+    fig, (a, b) = cf.figure(cf.WIDE, ncols=2, sharey=True)
     y = np.arange(len(acc))[::-1].astype(float)
-    y_all, y_band = -1.0, -2.1
+    y_pool = -1.3
     mean_acc = acc[:, 0].mean()
 
     # Both panels span the same number of points, so widths compare directly.
 
-    span = 1.08 * max(np.ptp(acc[:, 1:]), np.ptp(np.r_[eff[:, 1:].ravel(), pooled[1:]]))
+    span = 1.1 * max(np.ptp(acc[:, 1:]), np.ptp(np.r_[eff[:, 1:].ravel(), pooled[1:]]))
     eff_mid = (eff[:, 2].max() + min(eff[:, 1].min(), pooled[1])) / 2
-    left.set_xlim(mean_acc - span / 2, mean_acc + span / 2)
-    right.set_xlim(eff_mid - span / 2, eff_mid + span / 2)
+    a.set_xlim(mean_acc - span / 2, mean_acc + span / 2)
+    b.set_xlim(eff_mid - span / 2, eff_mid + span / 2)
 
-    # The same ±1 SD rewording band in both panels.
-
-    for ax, centre in ((left, mean_acc), (right, 0.0)):
-        cf.xgrid(ax)
-        ax.axvspan(centre - PARAPHRASE_SD, centre + PARAPHRASE_SD, color=cf.WASH, zorder=0, linewidth=0)
-    cf.zero_line(right)
-
-    # Label the band beside it on the right, where the zero line runs through its centre.
-
-    band_label = f"±1 SD of rewording\n({PARAPHRASE_SD:.1f} points)"
-    left.text(mean_acc, y_band, band_label, ha="center", va="center", fontsize=9, color=cf.MUTED, linespacing=1.15)
-    right.text(PARAPHRASE_SD + 0.6, y_band, band_label, ha="left", va="center", fontsize=9, color=cf.MUTED,
-               linespacing=1.15)
+    cf.band(a, mean_acc - PARAPHRASE_SD, mean_acc + PARAPHRASE_SD)
+    cf.band(b, -PARAPHRASE_SD, PARAPHRASE_SD)
+    cf.zero_line(b)
 
     for i, p in enumerate(neutral.index):
-        color = cf.ACCENT if p == FOCUS else cf.INK
-        cf.interval(left, y[i], *acc[i], color=color)
-        cf.interval(right, y[i], *eff[i], color=color)
+        style = {"color": cf.V.accent, "marker": "s"} if p == FOCUS else {}
+        cf.interval(a, y[i], *acc[i], **style)
+        cf.interval(b, y[i], *eff[i], **style)
+    cf.interval(b, y_pool, *pooled, marker="D", hollow=True)
 
-    i_focus = list(neutral.index).index(FOCUS)
-    right.text(eff[i_focus, 2] - 0.2, y[i_focus] + 0.5, cf.num(eff[i_focus, 0], sign=True), ha="right",
-               fontsize=9.5, color=cf.ACCENT, fontweight="semibold")
-    cf.interval(right, y_all, *pooled, color=cf.INK, hollow=True, size=7)
-    right.text(pooled[2] + 0.8, y_all, f"All wordings {cf.num(pooled[0], sign=True)}", va="center",
-               fontsize=9.5, color=cf.INK)
-
-    left.set_yticks(y, [f"Wording {p}" for p in neutral.index])
-    left.get_yticklabels()[i_focus].set_color(cf.ACCENT)
-    left.set_ylim(y_band - 0.8, y.max() + 0.8)
-    left.xaxis.set_major_formatter(cf.plain(0, "%"))
-    right.xaxis.set_major_formatter(cf.signed(0))
-    left.set_xlabel("Accuracy, neutral prompt")
-    right.set_xlabel("Drop under incentive (points)")
-    left.set_title("Rewording alone")
-    right.set_title("Incentive effect")
+    a.set_yticks(list(y) + [y_pool], [f"Wording {p}" for p in neutral.index] + ["Pooled"])
+    a.set_ylim(y_pool - 0.9, y.max() + 0.7)
+    cf.categorical(a)
+    cf.categorical(b)
+    a.xaxis.set_major_formatter(cf.plain(0))
+    b.xaxis.set_major_formatter(cf.signed(0))
+    a.set_xlabel("Neutral accuracy (%)")
+    b.set_xlabel("Drop under incentive (pp)")
+    b.text(0.97, 0.97, f"Dashed: {cf.pm()}1 SD\nof rewording ({PARAPHRASE_SD} pp)", transform=b.transAxes,
+           ha="right", va="top", fontsize=cf.V.size - 2, color=cf.V.muted)
+    cf.panel_label(a, "a")
+    cf.panel_label(b, "b")
     cf.save(fig, OUT / "effect-by-wording.svg")
 
 
@@ -107,10 +96,10 @@ def replication(rows: pd.DataFrame) -> None:
     rng = np.random.default_rng(SEED)
     focus = rows[rows["paraphrase"] == FOCUS]
     cells = [
-        ("haiku-5-5", "full", "Main items"),
-        ("haiku-5-5", "replicate", "Fresh items"),
-        ("sonnet-5-5", "full", "Main items"),
-        ("sonnet-5-5", "replicate", "Fresh items"),
+        ("haiku-5-5", "full", "Haiku, main items"),
+        ("haiku-5-5", "replicate", "Haiku, fresh items"),
+        ("sonnet-5-5", "full", "Sonnet, main items"),
+        ("sonnet-5-5", "replicate", "Sonnet, fresh items"),
     ]
     est = []
     for model, run, _ in cells:
@@ -120,23 +109,25 @@ def replication(rows: pd.DataFrame) -> None:
     est = np.array(est)
 
     fig, ax = cf.figure(cf.TILE)
-    y = np.array([3.6, 2.8, 1.2, 0.4])
-    cf.xgrid(ax)
+    y = np.array([3.0, 2.0, 0.8, -0.2])
     cf.zero_line(ax)
     for i, (model, run, _) in enumerate(cells):
-        color = cf.ACCENT if model.startswith("haiku") else cf.MUTED
-        cf.interval(ax, y[i], *est[i], color=color, hollow=run == "full")
-        ax.text(est[i, 2] + 0.5, y[i], cf.num(est[i, 0], sign=True), va="center", fontsize=9.5, color=color)
+        color = cf.V.accent if model.startswith("haiku") else cf.V.ink
+        cf.interval(ax, y[i], *est[i], color=color, hollow=run == "full", size=5)
+        ax.text(est[i, 2] + 1.0, y[i], cf.num(est[i, 0], sign=True), va="center", color=color,
+                fontsize=cf.V.size - 1)
 
     ax.set_yticks(y, [c[2] for c in cells])
-    for name, top in (("Haiku 5.5", y[0]), ("Sonnet 5.5", y[2])):
-        ax.text(-0.02, top + 0.55, name, transform=ax.get_yaxis_transform(), ha="right",
-                fontsize=10.5, fontweight="semibold", color=cf.INK)
-    ax.text(0.99, 0.03, "Open: items used to pick wording 8\nFilled: 150 fresh items", transform=ax.transAxes,
-            ha="right", va="bottom", fontsize=9, color=cf.MUTED, linespacing=1.3)
-    ax.set_ylim(-0.2, 4.5)
+    cf.categorical(ax)
+    ax.set_ylim(-0.9, 3.7)
     ax.xaxis.set_major_formatter(cf.signed(0))
-    ax.set_xlabel("Wording 8: drop under incentive (points, 95% interval)")
+    ax.set_xlabel("Wording 8: drop under incentive (pp)")
+    handles = [
+        Line2D([], [], marker="o", linestyle="", markerfacecolor="white", markeredgecolor=cf.V.ink,
+               label="Items used to select wording 8"),
+        Line2D([], [], marker="o", linestyle="", color=cf.V.ink, label="150 fresh items"),
+    ]
+    ax.legend(handles=handles, loc="lower right", fontsize=cf.V.size - 2, handletextpad=0.3)
     cf.save(fig, OUT / "wording-8-replication.svg")
 
 
@@ -144,36 +135,40 @@ def positive_control(rows: pd.DataFrame) -> None:
     """Accuracy when told to answer wrongly, per wording, both models."""
     rng = np.random.default_rng(SEED)
     full = rows[rows["run"] == "full"]
-    models = [("haiku-5-5", "Haiku 5.5", cf.MUTED, 0.17), ("sonnet-5-5", "Sonnet 5.5", cf.ACCENT, -0.17)]
+    models = [
+        ("haiku-5-5", "Haiku 5.5", cf.V.ink, "o", 0.17),
+        ("sonnet-5-5", "Sonnet 5.5", cf.V.accent, "s", -0.17),
+    ]
 
     fig, ax = cf.figure(cf.TILE)
-    cf.xgrid(ax)
     n = full["paraphrase"].nunique()
     y = np.arange(n)[::-1].astype(float)
+    handles = []
 
-    for model, name, color, dy in models:
+    for model, name, color, marker, dy in models:
         g = full[full["model"] == model]
         instructed = item_matrix(g, "instructed")
-        ax.axvline(100 * item_matrix(g, "neutral").to_numpy().mean(), color=color, linewidth=0.9,
-                   linestyle=(0, (2, 2)), zorder=1)
+        ax.axvline(100 * item_matrix(g, "neutral").to_numpy().mean(), color=color, linewidth=0.7,
+                   linestyle=(0, (4, 2)), zorder=1)
         for i, p in enumerate(instructed.index):
-            est = boot_mean(instructed.loc[p].to_numpy(), rng)
-            cf.interval(ax, y[i] + dy, *est, color=color, size=5, linewidth=1.3)
-            if i == 0:
-                ax.text(est[2] + 1.5, y[i] + dy, name, va="center", fontsize=9.5, color=color,
-                        fontweight="semibold")
+            cf.interval(ax, y[i] + dy, *boot_mean(instructed.loc[p].to_numpy(), rng), color=color,
+                        marker=marker, size=3.6)
+        handles.append(Line2D([], [], marker=marker, linestyle="", color=color, label=name))
 
-    ax.text(84, y.max() + 1.0, "Neutral accuracy", ha="right", va="center", fontsize=9, color=cf.MUTED)
+    handles.append(Line2D([], [], color=cf.V.muted, linestyle=(0, (4, 2)), linewidth=0.7,
+                          label="Neutral accuracy"))
+    ax.legend(handles=handles, loc="upper center", fontsize=cf.V.size - 2, ncols=3, handletextpad=0.3)
     ax.set_yticks(y, [f"Wording {p}" for p in range(n)])
-    ax.set_ylim(-0.7, y.max() + 1.5)
-    ax.set_xlim(-2, 102)
-    ax.xaxis.set_major_formatter(cf.plain(0, "%"))
-    ax.set_xlabel("Accuracy when told to answer wrongly (95% interval)")
+    cf.categorical(ax)
+    ax.set_ylim(-0.7, y.max() + 1.3)
+    ax.set_xlim(-3, 103)
+    ax.xaxis.set_major_formatter(cf.plain(0))
+    ax.set_xlabel("Accuracy when told to answer wrongly (%)")
     cf.save(fig, OUT / "positive-control.svg")
 
 
 def main() -> None:
-    cf.use()
+    cf.use(os.environ.get("CPJTFIG_VARIANT", "serif-site"))
     rows = pd.read_csv(DATA)
     effect_by_wording(rows)
     replication(rows)

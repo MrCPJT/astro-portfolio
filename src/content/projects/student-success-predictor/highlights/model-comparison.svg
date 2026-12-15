@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="587.26548pt" height="356.87952pt" viewBox="0 0 587.26548 356.87952" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="526.79952pt" height="310.796511pt" viewBox="0 0 526.79952 310.796511" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
@@ -15,2610 +15,2483 @@
  </defs>
  <g id="figure_1">
   <g id="patch_1">
-   <path d="M 0 356.87952 
-L 587.26548 356.87952 
-L 587.26548 0 
+   <path d="M 0 310.796511 
+L 526.79952 310.796511 
+L 526.79952 0 
 L 0 0 
 z
 " style="fill: #ffffff"/>
   </g>
   <g id="axes_1">
    <g id="patch_2">
-    <path d="M 95.59 317.23952 
-L 311.129533 317.23952 
-L 311.129533 27.61 
-L 95.59 27.61 
+    <path d="M 94.939063 267.305511 
+L 298.919468 267.305511 
+L 298.919468 27.085402 
+L 94.939063 27.085402 
 z
 " style="fill: #ffffff"/>
    </g>
    <g id="matplotlib.axis_1">
     <g id="xtick_1">
      <g id="line2d_1">
-      <path d="M 99.329482 317.23952 
-L 99.329482 27.61 
-" clip-path="url(#p73b8155d2f)" style="fill: none; stroke: #eceef2; stroke-width: 0.8"/>
+      <defs>
+       <path id="mc7664ac1be" d="M 0 0 
+L 0 -3.5 
+" style="stroke: #1a1d23; stroke-width: 0.7"/>
+      </defs>
+      <g>
+       <use xlink:href="#mc7664ac1be" x="98.478001" y="267.305511" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.7"/>
+      </g>
      </g>
      <g id="line2d_2">
       <defs>
-       <path id="m33bf56a69a" d="M 0 0 
-L 0 3 
-" style="stroke: #545a66; stroke-width: 0.8"/>
+       <path id="md3b2bcc7a6" d="M 0 0 
+L 0 3.5 
+" style="stroke: #1a1d23; stroke-width: 0.7"/>
       </defs>
       <g>
-       <use xlink:href="#m33bf56a69a" x="99.329482" y="317.23952" style="fill: #545a66; stroke: #545a66; stroke-width: 0.8"/>
+       <use xlink:href="#md3b2bcc7a6" x="98.478001" y="27.085402" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.7"/>
       </g>
      </g>
      <g id="text_1">
       <!-- 0.45 -->
-      <g style="fill: #545a66" transform="translate(88.969326 331.53952) scale(0.1 -0.1)">
+      <g style="fill: #1a1d23" transform="translate(89.478001 281.165511) scale(0.1 -0.1)">
        <defs>
-        <path id="IBMPlexSans-3b" d="M 1920 -77 
-Q 1120 -77 752 531 
-Q 384 1139 384 2234 
-Q 384 3328 752 3936 
-Q 1120 4544 1920 4544 
-Q 2720 4544 3088 3936 
-Q 3456 3328 3456 2234 
-Q 3456 1139 3088 531 
-Q 2720 -77 1920 -77 
+        <path id="SourceSerif4-Regular-1ac" d="M 1606 -83 
+Q 1267 -83 956 125 
+Q 646 333 454 803 
+Q 262 1274 262 2061 
+Q 262 2854 454 3328 
+Q 646 3802 956 4013 
+Q 1267 4224 1606 4224 
+Q 1946 4224 2250 4013 
+Q 2554 3802 2749 3328 
+Q 2944 2854 2944 2061 
+Q 2944 1274 2749 803 
+Q 2554 333 2250 125 
+Q 1946 -83 1606 -83 
 z
-M 1920 390 
-Q 2182 390 2368 499 
-Q 2554 608 2669 806 
-Q 2784 1005 2838 1273 
-Q 2893 1542 2893 1869 
-L 2893 2598 
-Q 2893 2925 2838 3193 
-Q 2784 3462 2669 3660 
-Q 2554 3859 2368 3968 
-Q 2182 4077 1920 4077 
-Q 1658 4077 1472 3968 
-Q 1286 3859 1171 3660 
-Q 1056 3462 1001 3193 
-Q 947 2925 947 2598 
-L 947 1869 
-Q 947 1542 1001 1273 
-Q 1056 1005 1171 806 
-Q 1286 608 1472 499 
-Q 1658 390 1920 390 
+M 1606 205 
+Q 1798 205 1968 361 
+Q 2138 518 2243 921 
+Q 2349 1325 2349 2061 
+Q 2349 2810 2243 3216 
+Q 2138 3622 1968 3779 
+Q 1798 3936 1606 3936 
+Q 1408 3936 1235 3779 
+Q 1062 3622 956 3216 
+Q 851 2810 851 2061 
+Q 851 1318 956 915 
+Q 1062 512 1235 358 
+Q 1408 205 1606 205 
 z
 " transform="scale(0.015625)"/>
-        <path id="IBMPlexSans-61" d="M 870 -77 
-Q 666 -77 573 25 
-Q 480 128 480 294 
-L 480 378 
-Q 480 544 573 646 
-Q 666 749 870 749 
-Q 1075 749 1168 646 
-Q 1261 544 1261 378 
-L 1261 294 
-Q 1261 128 1168 25 
-Q 1075 -77 870 -77 
+        <path id="SourceSerif4-Regular-1df" d="M 960 -83 
+Q 768 -83 637 51 
+Q 506 186 506 371 
+Q 506 563 637 697 
+Q 768 832 960 832 
+Q 1152 832 1283 697 
+Q 1414 563 1414 371 
+Q 1414 186 1283 51 
+Q 1152 -83 960 -83 
 z
 " transform="scale(0.015625)"/>
-        <path id="IBMPlexSans-41" d="M 2400 0 
-L 2400 877 
-L 243 877 
-L 243 1350 
-L 2112 4467 
-L 2912 4467 
-L 2912 1325 
-L 3558 1325 
-L 3558 877 
-L 2912 877 
-L 2912 0 
-L 2400 0 
+        <path id="SourceSerif4-Regular-1b0" d="M 1894 -96 
+L 1894 1043 
+L 154 1043 
+L 154 1382 
+L 2054 4198 
+L 2426 4198 
+L 2426 1446 
+L 3098 1446 
+L 3098 1043 
+L 2426 1043 
+L 2426 -96 
+L 1894 -96 
 z
-M 749 1325 
-L 2400 1325 
-L 2400 4051 
-L 2368 4051 
-L 749 1325 
+M 531 1446 
+L 1894 1446 
+L 1894 3514 
+L 531 1446 
 z
 " transform="scale(0.015625)"/>
-        <path id="IBMPlexSans-42" d="M 3187 3994 
-L 1229 3994 
-L 1101 2291 
-L 1146 2291 
-Q 1306 2515 1507 2649 
-Q 1709 2784 2061 2784 
-Q 2349 2784 2592 2688 
-Q 2835 2592 3014 2416 
-Q 3194 2240 3293 1984 
-Q 3392 1728 3392 1402 
-Q 3392 1075 3289 803 
-Q 3187 531 2992 336 
-Q 2797 141 2518 32 
-Q 2240 -77 1888 -77 
-Q 1606 -77 1392 -13 
-Q 1178 51 1011 160 
-Q 845 269 720 403 
-Q 595 538 493 685 
-L 896 992 
-Q 979 858 1072 749 
-Q 1165 640 1277 563 
-Q 1389 486 1536 444 
-Q 1683 403 1888 403 
-Q 2349 403 2585 646 
-Q 2822 890 2822 1331 
-L 2822 1395 
-Q 2822 1837 2585 2080 
-Q 2349 2323 1888 2323 
-Q 1581 2323 1405 2211 
-Q 1229 2099 1088 1946 
-L 634 2010 
-L 794 4467 
-L 3187 4467 
-L 3187 3994 
+        <path id="SourceSerif4-Regular-1b1" d="M 1440 -83 
+Q 448 -83 243 819 
+Q 327 1037 570 1037 
+Q 717 1037 797 947 
+Q 877 858 941 602 
+L 1031 256 
+Q 1127 230 1219 217 
+Q 1312 205 1395 205 
+Q 1869 205 2112 483 
+Q 2355 762 2355 1222 
+Q 2355 1702 2086 1955 
+Q 1818 2208 1357 2208 
+Q 1082 2208 768 2138 
+L 589 2189 
+L 723 4141 
+L 2816 4141 
+L 2816 3616 
+L 1005 3616 
+L 928 2509 
+Q 1075 2560 1222 2579 
+Q 1370 2598 1530 2598 
+Q 2157 2598 2544 2262 
+Q 2931 1926 2931 1286 
+Q 2931 877 2745 569 
+Q 2560 262 2224 89 
+Q 1888 -83 1440 -83 
 z
 " transform="scale(0.015625)"/>
        </defs>
-       <use xlink:href="#IBMPlexSans-3b"/>
-       <use xlink:href="#IBMPlexSans-61" transform="translate(60 0)"/>
-       <use xlink:href="#IBMPlexSans-41" transform="translate(87.203125 0)"/>
-       <use xlink:href="#IBMPlexSans-42" transform="translate(147.203125 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-1ac"/>
+       <use xlink:href="#SourceSerif4-Regular-1df" transform="translate(50 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-1b0" transform="translate(80 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-1b1" transform="translate(130 0)"/>
       </g>
      </g>
     </g>
     <g id="xtick_2">
      <g id="line2d_3">
-      <path d="M 137.125024 317.23952 
-L 137.125024 27.61 
-" clip-path="url(#p73b8155d2f)" style="fill: none; stroke: #eceef2; stroke-width: 0.8"/>
+      <g>
+       <use xlink:href="#mc7664ac1be" x="134.246613" y="267.305511" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.7"/>
+      </g>
      </g>
      <g id="line2d_4">
       <g>
-       <use xlink:href="#m33bf56a69a" x="137.125024" y="317.23952" style="fill: #545a66; stroke: #545a66; stroke-width: 0.8"/>
+       <use xlink:href="#md3b2bcc7a6" x="134.246613" y="27.085402" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.7"/>
       </g>
      </g>
      <g id="text_2">
       <!-- 0.50 -->
-      <g style="fill: #545a66" transform="translate(126.764868 331.53952) scale(0.1 -0.1)">
-       <use xlink:href="#IBMPlexSans-3b"/>
-       <use xlink:href="#IBMPlexSans-61" transform="translate(60 0)"/>
-       <use xlink:href="#IBMPlexSans-42" transform="translate(87.203125 0)"/>
-       <use xlink:href="#IBMPlexSans-3b" transform="translate(147.203125 0)"/>
+      <g style="fill: #1a1d23" transform="translate(125.246613 281.165511) scale(0.1 -0.1)">
+       <use xlink:href="#SourceSerif4-Regular-1ac"/>
+       <use xlink:href="#SourceSerif4-Regular-1df" transform="translate(50 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-1b1" transform="translate(80 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-1ac" transform="translate(130 0)"/>
       </g>
      </g>
     </g>
     <g id="xtick_3">
      <g id="line2d_5">
-      <path d="M 174.920566 317.23952 
-L 174.920566 27.61 
-" clip-path="url(#p73b8155d2f)" style="fill: none; stroke: #eceef2; stroke-width: 0.8"/>
+      <g>
+       <use xlink:href="#mc7664ac1be" x="170.015225" y="267.305511" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.7"/>
+      </g>
      </g>
      <g id="line2d_6">
       <g>
-       <use xlink:href="#m33bf56a69a" x="174.920566" y="317.23952" style="fill: #545a66; stroke: #545a66; stroke-width: 0.8"/>
+       <use xlink:href="#md3b2bcc7a6" x="170.015225" y="27.085402" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.7"/>
       </g>
      </g>
      <g id="text_3">
       <!-- 0.55 -->
-      <g style="fill: #545a66" transform="translate(164.56041 331.53952) scale(0.1 -0.1)">
-       <use xlink:href="#IBMPlexSans-3b"/>
-       <use xlink:href="#IBMPlexSans-61" transform="translate(60 0)"/>
-       <use xlink:href="#IBMPlexSans-42" transform="translate(87.203125 0)"/>
-       <use xlink:href="#IBMPlexSans-42" transform="translate(147.203125 0)"/>
+      <g style="fill: #1a1d23" transform="translate(161.015225 281.165511) scale(0.1 -0.1)">
+       <use xlink:href="#SourceSerif4-Regular-1ac"/>
+       <use xlink:href="#SourceSerif4-Regular-1df" transform="translate(50 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-1b1" transform="translate(80 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-1b1" transform="translate(130 0)"/>
       </g>
      </g>
     </g>
     <g id="xtick_4">
      <g id="line2d_7">
-      <path d="M 212.716108 317.23952 
-L 212.716108 27.61 
-" clip-path="url(#p73b8155d2f)" style="fill: none; stroke: #eceef2; stroke-width: 0.8"/>
+      <g>
+       <use xlink:href="#mc7664ac1be" x="205.783837" y="267.305511" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.7"/>
+      </g>
      </g>
      <g id="line2d_8">
       <g>
-       <use xlink:href="#m33bf56a69a" x="212.716108" y="317.23952" style="fill: #545a66; stroke: #545a66; stroke-width: 0.8"/>
+       <use xlink:href="#md3b2bcc7a6" x="205.783837" y="27.085402" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.7"/>
       </g>
      </g>
      <g id="text_4">
       <!-- 0.60 -->
-      <g style="fill: #545a66" transform="translate(202.355952 331.53952) scale(0.1 -0.1)">
+      <g style="fill: #1a1d23" transform="translate(196.783837 281.165511) scale(0.1 -0.1)">
        <defs>
-        <path id="IBMPlexSans-43" d="M 1926 -77 
-Q 1581 -77 1302 41 
-Q 1024 160 829 381 
-Q 634 602 531 922 
-Q 429 1242 429 1638 
-Q 429 2138 576 2576 
-Q 723 3014 956 3376 
-Q 1190 3738 1472 4016 
-Q 1754 4294 2022 4467 
-L 2714 4467 
-Q 2355 4205 2073 3955 
-Q 1792 3706 1581 3434 
-Q 1370 3162 1222 2851 
-Q 1075 2541 986 2150 
-L 1018 2138 
-Q 1178 2413 1430 2595 
-Q 1683 2778 2093 2778 
-Q 2381 2778 2624 2682 
-Q 2867 2586 3040 2406 
-Q 3213 2227 3312 1971 
-Q 3411 1715 3411 1402 
-Q 3411 1075 3305 803 
-Q 3200 531 3005 336 
-Q 2810 141 2534 32 
-Q 2259 -77 1926 -77 
+        <path id="SourceSerif4-Regular-1b2" d="M 839 1600 
+Q 839 870 1056 537 
+Q 1274 205 1626 205 
+Q 1946 205 2151 483 
+Q 2356 762 2356 1261 
+Q 2356 1709 2154 1929 
+Q 1952 2150 1620 2150 
+Q 1428 2150 1232 2086 
+Q 1037 2022 852 1869 
+Q 845 1805 842 1737 
+Q 839 1670 839 1600 
 z
-M 1920 390 
-Q 2362 390 2608 633 
-Q 2854 877 2854 1331 
-L 2854 1382 
-Q 2854 1837 2608 2080 
-Q 2362 2323 1920 2323 
-Q 1478 2323 1232 2080 
-Q 986 1837 986 1382 
-L 986 1331 
-Q 986 877 1232 633 
-Q 1478 390 1920 390 
+M 1639 -83 
+Q 999 -83 627 387 
+Q 256 858 256 1677 
+Q 256 2317 541 2864 
+Q 826 3411 1376 3772 
+Q 1927 4134 2708 4224 
+L 2746 4019 
+Q 1876 3795 1434 3308 
+Q 992 2822 884 2144 
+Q 1293 2541 1812 2541 
+Q 2164 2541 2410 2374 
+Q 2656 2208 2790 1923 
+Q 2925 1638 2925 1274 
+Q 2925 870 2739 563 
+Q 2554 256 2259 86 
+Q 1965 -83 1639 -83 
 z
 " transform="scale(0.015625)"/>
        </defs>
-       <use xlink:href="#IBMPlexSans-3b"/>
-       <use xlink:href="#IBMPlexSans-61" transform="translate(60 0)"/>
-       <use xlink:href="#IBMPlexSans-43" transform="translate(87.203125 0)"/>
-       <use xlink:href="#IBMPlexSans-3b" transform="translate(147.203125 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-1ac"/>
+       <use xlink:href="#SourceSerif4-Regular-1df" transform="translate(50 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-1b2" transform="translate(80 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-1ac" transform="translate(130 0)"/>
       </g>
      </g>
     </g>
     <g id="xtick_5">
      <g id="line2d_9">
-      <path d="M 250.51165 317.23952 
-L 250.51165 27.61 
-" clip-path="url(#p73b8155d2f)" style="fill: none; stroke: #eceef2; stroke-width: 0.8"/>
+      <g>
+       <use xlink:href="#mc7664ac1be" x="241.552449" y="267.305511" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.7"/>
+      </g>
      </g>
      <g id="line2d_10">
       <g>
-       <use xlink:href="#m33bf56a69a" x="250.51165" y="317.23952" style="fill: #545a66; stroke: #545a66; stroke-width: 0.8"/>
+       <use xlink:href="#md3b2bcc7a6" x="241.552449" y="27.085402" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.7"/>
       </g>
      </g>
      <g id="text_5">
       <!-- 0.65 -->
-      <g style="fill: #545a66" transform="translate(240.151494 331.53952) scale(0.1 -0.1)">
-       <use xlink:href="#IBMPlexSans-3b"/>
-       <use xlink:href="#IBMPlexSans-61" transform="translate(60 0)"/>
-       <use xlink:href="#IBMPlexSans-43" transform="translate(87.203125 0)"/>
-       <use xlink:href="#IBMPlexSans-42" transform="translate(147.203125 0)"/>
+      <g style="fill: #1a1d23" transform="translate(232.552449 281.165511) scale(0.1 -0.1)">
+       <use xlink:href="#SourceSerif4-Regular-1ac"/>
+       <use xlink:href="#SourceSerif4-Regular-1df" transform="translate(50 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-1b2" transform="translate(80 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-1b1" transform="translate(130 0)"/>
       </g>
      </g>
     </g>
     <g id="xtick_6">
      <g id="line2d_11">
-      <path d="M 288.307193 317.23952 
-L 288.307193 27.61 
-" clip-path="url(#p73b8155d2f)" style="fill: none; stroke: #eceef2; stroke-width: 0.8"/>
+      <g>
+       <use xlink:href="#mc7664ac1be" x="277.321062" y="267.305511" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.7"/>
+      </g>
      </g>
      <g id="line2d_12">
       <g>
-       <use xlink:href="#m33bf56a69a" x="288.307193" y="317.23952" style="fill: #545a66; stroke: #545a66; stroke-width: 0.8"/>
+       <use xlink:href="#md3b2bcc7a6" x="277.321062" y="27.085402" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.7"/>
       </g>
      </g>
      <g id="text_6">
       <!-- 0.70 -->
-      <g style="fill: #545a66" transform="translate(277.947036 331.53952) scale(0.1 -0.1)">
+      <g style="fill: #1a1d23" transform="translate(268.321062 281.165511) scale(0.1 -0.1)">
        <defs>
-        <path id="IBMPlexSans-44" d="M 1120 0 
-L 2829 4006 
-L 922 4006 
-L 922 3174 
-L 442 3174 
-L 442 4467 
-L 3373 4467 
-L 3373 3994 
-L 1696 0 
-L 1120 0 
+        <path id="SourceSerif4-Regular-1b3" d="M 915 0 
+L 851 64 
+L 2541 3616 
+L 326 3616 
+L 326 4141 
+L 2969 4141 
+L 2969 3814 
+L 1446 0 
+L 915 0 
 z
 " transform="scale(0.015625)"/>
        </defs>
-       <use xlink:href="#IBMPlexSans-3b"/>
-       <use xlink:href="#IBMPlexSans-61" transform="translate(60 0)"/>
-       <use xlink:href="#IBMPlexSans-44" transform="translate(87.203125 0)"/>
-       <use xlink:href="#IBMPlexSans-3b" transform="translate(147.203125 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-1ac"/>
+       <use xlink:href="#SourceSerif4-Regular-1df" transform="translate(50 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-1b3" transform="translate(80 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-1ac" transform="translate(130 0)"/>
       </g>
      </g>
     </g>
     <g id="text_7">
-     <!-- Macro F1 (95% interval) -->
-     <g style="fill: #545a66" transform="translate(146.581017 345.92952) scale(0.105 -0.105)">
+     <!-- Macro F1 -->
+     <g style="fill: #1a1d23" transform="translate(174.087078 299.911511) scale(0.11 -0.11)">
       <defs>
-       <path id="IBMPlexSans-2d" d="M 4077 3763 
-L 4045 3763 
-L 3667 3014 
-L 2598 1069 
-L 1530 3014 
-L 1152 3763 
-L 1120 3763 
-L 1120 0 
-L 595 0 
-L 595 4467 
-L 1312 4467 
-L 2592 2061 
-L 2624 2061 
-L 3910 4467 
-L 4602 4467 
-L 4602 0 
-L 4077 0 
-L 4077 3763 
+       <path id="SourceSerif4-Regular-e" d="M 250 0 
+L 250 262 
+L 826 346 
+L 826 3955 
+L 314 4026 
+L 314 4288 
+L 1434 4288 
+L 2867 762 
+L 4224 4288 
+L 5485 4288 
+L 5485 4026 
+L 4896 3955 
+Q 4890 3546 4886 3130 
+Q 4883 2714 4883 2298 
+L 4883 1984 
+Q 4883 1574 4886 1161 
+Q 4890 749 4896 333 
+L 5485 262 
+L 5485 0 
+L 3744 0 
+L 3744 262 
+L 4282 333 
+Q 4294 736 4294 1152 
+Q 4294 1568 4294 1978 
+L 4294 3603 
+L 2906 0 
+L 2586 0 
+L 1120 3610 
+L 1158 2362 
+L 1158 346 
+L 1683 262 
+L 1683 0 
+L 250 0 
 z
 " transform="scale(0.015625)"/>
-       <path id="IBMPlexSans-4" d="M 2944 0 
-Q 2656 0 2531 153 
-Q 2406 307 2374 538 
-L 2342 538 
-Q 2234 230 1984 76 
-Q 1734 -77 1389 -77 
-Q 864 -77 573 192 
-Q 282 461 282 922 
-Q 282 1389 624 1638 
-Q 966 1888 1690 1888 
-L 2342 1888 
-L 2342 2214 
-Q 2342 2566 2150 2752 
-Q 1958 2938 1562 2938 
-Q 1261 2938 1059 2803 
-Q 858 2669 723 2445 
-L 416 2733 
-Q 550 3002 844 3190 
-Q 1139 3379 1587 3379 
-Q 2189 3379 2521 3084 
-Q 2854 2790 2854 2266 
-L 2854 448 
-L 3232 448 
-L 3232 0 
-L 2944 0 
+       <path id="SourceSerif4-Regular-1c" d="M 2662 -64 
+Q 2432 -64 2278 70 
+Q 2125 205 2086 429 
+Q 1824 173 1625 45 
+Q 1427 -83 1146 -83 
+Q 794 -83 541 118 
+Q 288 320 288 717 
+Q 288 902 368 1068 
+Q 448 1235 678 1385 
+Q 909 1536 1350 1664 
+Q 1536 1715 1715 1769 
+Q 1894 1824 2074 1875 
+L 2074 2054 
+Q 2074 2522 1933 2675 
+Q 1792 2829 1472 2829 
+Q 1402 2829 1315 2822 
+Q 1229 2816 1126 2790 
+L 1005 2374 
+Q 915 2067 672 2067 
+Q 403 2067 371 2330 
+Q 461 2694 797 2908 
+Q 1133 3123 1619 3123 
+Q 2125 3123 2368 2870 
+Q 2611 2618 2611 2010 
+L 2611 646 
+Q 2611 442 2675 355 
+Q 2739 269 2842 269 
+Q 2925 269 2982 307 
+Q 3040 346 3091 410 
+L 3219 269 
+Q 3104 83 2966 9 
+Q 2829 -64 2662 -64 
 z
-M 1472 358 
-Q 1664 358 1824 403 
-Q 1984 448 2099 531 
-Q 2214 614 2278 723 
-Q 2342 832 2342 960 
-L 2342 1504 
-L 1664 1504 
-Q 1222 1504 1020 1376 
-Q 819 1248 819 1005 
-L 819 870 
-Q 819 627 995 492 
-Q 1171 358 1472 358 
-z
-" transform="scale(0.015625)"/>
-       <path id="IBMPlexSans-7" d="M 1773 -77 
-Q 1427 -77 1152 44 
-Q 877 166 688 390 
-Q 499 614 400 934 
-Q 301 1254 301 1651 
-Q 301 2048 400 2368 
-Q 499 2688 688 2912 
-Q 877 3136 1152 3257 
-Q 1427 3379 1773 3379 
-Q 2266 3379 2563 3164 
-Q 2861 2950 3008 2605 
-L 2579 2387 
-Q 2490 2643 2285 2784 
-Q 2080 2925 1773 2925 
-Q 1542 2925 1369 2851 
-Q 1197 2778 1081 2646 
-Q 966 2515 908 2332 
-Q 851 2150 851 1933 
-L 851 1370 
-Q 851 934 1084 656 
-Q 1318 378 1773 378 
-Q 2394 378 2669 954 
-L 3040 704 
-Q 2880 346 2563 134 
-Q 2246 -77 1773 -77 
+M 858 806 
+Q 858 557 1005 448 
+Q 1152 339 1370 339 
+Q 1466 339 1552 364 
+Q 1638 390 1760 464 
+Q 1882 538 2074 678 
+L 2074 1638 
+Q 1926 1594 1782 1546 
+Q 1638 1498 1491 1446 
+Q 1203 1357 1068 1245 
+Q 934 1133 896 1021 
+Q 858 909 858 806 
 z
 " transform="scale(0.015625)"/>
-       <path id="IBMPlexSans-18" d="M 544 0 
-L 544 3302 
-L 1056 3302 
-L 1056 2694 
-L 1088 2694 
-Q 1178 2931 1408 3116 
-Q 1638 3302 2042 3302 
-L 2240 3302 
-L 2240 2790 
-L 1939 2790 
-Q 1523 2790 1289 2633 
-Q 1056 2477 1056 2240 
-L 1056 0 
-L 544 0 
+       <path id="SourceSerif4-Regular-1e" d="M 1741 -83 
+Q 1056 -83 672 333 
+Q 288 749 288 1485 
+Q 288 2003 496 2368 
+Q 704 2733 1043 2928 
+Q 1382 3123 1766 3123 
+Q 2054 3123 2297 3014 
+Q 2541 2906 2701 2717 
+Q 2861 2528 2899 2291 
+Q 2854 2048 2605 2048 
+Q 2445 2048 2365 2134 
+Q 2285 2221 2253 2355 
+L 2138 2778 
+Q 2048 2810 1958 2819 
+Q 1869 2829 1792 2829 
+Q 1382 2829 1116 2502 
+Q 851 2176 851 1549 
+Q 851 1120 992 851 
+Q 1133 582 1366 457 
+Q 1600 333 1888 333 
+Q 2131 333 2348 419 
+Q 2566 506 2784 755 
+L 2925 640 
+Q 2739 294 2464 105 
+Q 2189 -83 1741 -83 
 z
 " transform="scale(0.015625)"/>
-       <path id="IBMPlexSans-15" d="M 1792 -77 
-Q 1459 -77 1184 44 
-Q 909 166 713 393 
-Q 518 621 409 937 
-Q 301 1254 301 1651 
-Q 301 2042 409 2362 
-Q 518 2682 713 2909 
-Q 909 3136 1184 3257 
-Q 1459 3379 1792 3379 
-Q 2125 3379 2397 3257 
-Q 2669 3136 2867 2909 
-Q 3066 2682 3174 2362 
-Q 3283 2042 3283 1651 
-Q 3283 1254 3174 937 
-Q 3066 621 2867 393 
-Q 2669 166 2397 44 
-Q 2125 -77 1792 -77 
-z
-M 1792 378 
-Q 2208 378 2470 634 
-Q 2733 890 2733 1414 
-L 2733 1888 
-Q 2733 2413 2470 2669 
-Q 2208 2925 1792 2925 
-Q 1376 2925 1113 2669 
-Q 851 2413 851 1888 
-L 851 1414 
-Q 851 890 1113 634 
-Q 1376 378 1792 378 
-z
-" transform="scale(0.015625)"/>
-       <path id="IBMPlexSans-3" transform="scale(0.015625)"/>
-       <path id="IBMPlexSans-26" d="M 595 0 
-L 595 4467 
-L 3258 4467 
-L 3258 3994 
-L 1133 3994 
-L 1133 2496 
-L 3072 2496 
-L 3072 2022 
-L 1133 2022 
-L 1133 0 
-L 595 0 
+       <path id="SourceSerif4-Regular-2d" d="M 269 0 
+L 269 230 
+L 730 314 
+Q 736 557 739 841 
+Q 742 1126 742 1344 
+L 742 1651 
+Q 742 1914 739 2086 
+Q 736 2259 723 2451 
+L 218 2509 
+L 218 2733 
+L 1114 3123 
+L 1210 3059 
+L 1280 2304 
+Q 1440 2688 1693 2905 
+Q 1946 3123 2202 3123 
+Q 2349 3123 2477 3059 
+Q 2605 2995 2662 2886 
+Q 2662 2419 2285 2419 
+Q 2176 2419 2080 2460 
+Q 1984 2502 1894 2579 
+L 1818 2650 
+Q 1626 2509 1498 2304 
+Q 1370 2099 1286 1824 
+L 1286 1344 
+Q 1286 1133 1289 851 
+Q 1293 570 1299 326 
+L 1824 230 
+L 1824 0 
+L 269 0 
 z
 " transform="scale(0.015625)"/>
-       <path id="IBMPlexSans-3e" d="M 563 0 
-L 563 474 
-L 1811 474 
-L 1811 4070 
-L 1766 4070 
-L 640 3021 
-L 326 3360 
-L 1510 4467 
-L 2349 4467 
-L 2349 474 
-L 3501 474 
-L 3501 0 
-L 563 0 
+       <path id="SourceSerif4-Regular-2a" d="M 1754 -83 
+Q 1382 -83 1046 93 
+Q 710 269 499 624 
+Q 288 979 288 1504 
+Q 288 2035 499 2396 
+Q 710 2758 1046 2940 
+Q 1382 3123 1754 3123 
+Q 2125 3123 2461 2940 
+Q 2797 2758 3011 2396 
+Q 3226 2035 3226 1504 
+Q 3226 979 3011 624 
+Q 2797 269 2461 93 
+Q 2125 -83 1754 -83 
+z
+M 1754 205 
+Q 2170 205 2394 534 
+Q 2618 864 2618 1504 
+Q 2618 2150 2394 2489 
+Q 2170 2829 1754 2829 
+Q 1338 2829 1117 2489 
+Q 896 2150 896 1504 
+Q 896 864 1117 534 
+Q 1338 205 1754 205 
 z
 " transform="scale(0.015625)"/>
-       <path id="IBMPlexSans-83" d="M 531 1997 
-Q 531 2458 620 2886 
-Q 710 3315 867 3683 
-Q 1024 4051 1235 4352 
-Q 1446 4653 1690 4864 
-L 2176 4864 
-Q 1907 4621 1692 4313 
-Q 1478 4006 1328 3660 
-Q 1178 3315 1094 2956 
-Q 1011 2598 1011 2266 
-L 1011 1715 
-Q 1011 1376 1094 1017 
-Q 1178 659 1331 313 
-Q 1485 -32 1699 -339 
-Q 1914 -646 2176 -877 
-L 1690 -877 
-Q 1453 -678 1241 -377 
-Q 1030 -77 873 294 
-Q 717 666 624 1098 
-Q 531 1530 531 1997 
+       <path id="SourceSerif4-Regular-1" transform="scale(0.015625)"/>
+       <path id="SourceSerif4-Regular-7" d="M 282 4026 
+L 282 4288 
+L 3469 4288 
+L 3514 3155 
+L 3149 3155 
+L 3008 3968 
+L 1504 3968 
+Q 1498 3558 1494 3145 
+Q 1491 2733 1491 2336 
+L 2483 2336 
+L 2573 2944 
+L 2867 2944 
+L 2867 1370 
+L 2573 1370 
+L 2483 2035 
+L 1491 2035 
+Q 1491 1562 1494 1146 
+Q 1498 730 1504 333 
+L 2099 262 
+L 2099 0 
+L 282 0 
+L 282 262 
+L 870 333 
+Q 883 736 883 1152 
+Q 883 1568 883 1984 
+L 883 2298 
+Q 883 2714 883 3130 
+Q 883 3546 870 3955 
+L 282 4026 
 z
 " transform="scale(0.015625)"/>
-       <path id="IBMPlexSans-46" d="M 3411 2829 
-Q 3411 2330 3264 1891 
-Q 3117 1453 2883 1091 
-Q 2650 730 2368 451 
-Q 2086 173 1818 0 
-L 1126 0 
-Q 1485 262 1766 512 
-Q 2048 762 2259 1034 
-Q 2470 1306 2617 1616 
-Q 2765 1926 2854 2317 
-L 2822 2330 
-Q 2662 2054 2409 1872 
-Q 2157 1690 1747 1690 
-Q 1459 1690 1216 1786 
-Q 973 1882 800 2061 
-Q 627 2240 528 2493 
-Q 429 2746 429 3066 
-Q 429 3392 534 3664 
-Q 640 3936 835 4131 
-Q 1030 4326 1302 4435 
-Q 1574 4544 1914 4544 
-Q 2259 4544 2537 4425 
-Q 2816 4307 3011 4086 
-Q 3206 3866 3308 3546 
-Q 3411 3226 3411 2829 
-z
-M 1920 2144 
-Q 2362 2144 2608 2387 
-Q 2854 2630 2854 3085 
-L 2854 3136 
-Q 2854 3590 2608 3833 
-Q 2362 4077 1920 4077 
-Q 1478 4077 1232 3833 
-Q 986 3590 986 3136 
-L 986 3085 
-Q 986 2630 1232 2387 
-Q 1478 2144 1920 2144 
-z
-" transform="scale(0.015625)"/>
-       <path id="IBMPlexSans-8d" d="M 1171 0 
-L 4269 4467 
-L 4762 4467 
-L 1664 0 
-L 1171 0 
-z
-M 1427 2010 
-Q 941 2010 678 2333 
-Q 416 2656 416 3277 
-Q 416 3898 678 4221 
-Q 941 4544 1427 4544 
-Q 1914 4544 2176 4221 
-Q 2438 3898 2438 3277 
-Q 2438 2656 2176 2333 
-Q 1914 2010 1427 2010 
-z
-M 1427 2342 
-Q 1978 2342 1978 3085 
-L 1978 3469 
-Q 1978 4211 1427 4211 
-Q 877 4211 877 3469 
-L 877 3085 
-Q 877 2342 1427 2342 
-z
-M 4506 -77 
-Q 4019 -77 3756 246 
-Q 3494 570 3494 1190 
-Q 3494 1811 3756 2134 
-Q 4019 2458 4506 2458 
-Q 4992 2458 5254 2134 
-Q 5517 1811 5517 1190 
-Q 5517 570 5254 246 
-Q 4992 -77 4506 -77 
-z
-M 4506 256 
-Q 5056 256 5056 998 
-L 5056 1382 
-Q 5056 2125 4506 2125 
-Q 3955 2125 3955 1382 
-L 3955 998 
-Q 3955 256 4506 256 
-z
-" transform="scale(0.015625)"/>
-       <path id="IBMPlexSans-f" d="M 800 4077 
-Q 634 4077 560 4157 
-Q 486 4237 486 4365 
-L 486 4448 
-Q 486 4576 560 4656 
-Q 634 4736 800 4736 
-Q 966 4736 1040 4656 
-Q 1114 4576 1114 4448 
-L 1114 4365 
-Q 1114 4237 1040 4157 
-Q 966 4077 800 4077 
-z
-M 544 3302 
-L 1056 3302 
-L 1056 0 
-L 544 0 
-L 544 3302 
-z
-" transform="scale(0.015625)"/>
-       <path id="IBMPlexSans-14" d="M 544 0 
-L 544 3302 
-L 1056 3302 
-L 1056 2765 
-L 1082 2765 
-Q 1203 3046 1424 3212 
-Q 1645 3379 2016 3379 
-Q 2528 3379 2825 3049 
-Q 3123 2720 3123 2118 
-L 3123 0 
-L 2611 0 
-L 2611 2029 
-Q 2611 2918 1862 2918 
-Q 1709 2918 1565 2880 
-Q 1421 2842 1305 2765 
-Q 1190 2688 1123 2569 
-Q 1056 2451 1056 2291 
-L 1056 0 
-L 544 0 
-z
-" transform="scale(0.015625)"/>
-       <path id="IBMPlexSans-1a" d="M 1274 0 
-Q 1005 0 867 150 
-Q 730 301 730 544 
-L 730 2854 
-L 186 2854 
-L 186 3302 
-L 493 3302 
-Q 659 3302 720 3369 
-Q 781 3437 781 3603 
-L 781 4218 
-L 1242 4218 
-L 1242 3302 
-L 1965 3302 
-L 1965 2854 
-L 1242 2854 
-L 1242 448 
-L 1914 448 
-L 1914 0 
-L 1274 0 
-z
-" transform="scale(0.015625)"/>
-       <path id="IBMPlexSans-9" d="M 1786 -77 
-Q 1446 -77 1174 44 
-Q 902 166 707 393 
-Q 512 621 406 937 
-Q 301 1254 301 1651 
-Q 301 2042 406 2362 
-Q 512 2682 707 2909 
-Q 902 3136 1174 3257 
-Q 1446 3379 1786 3379 
-Q 2118 3379 2380 3257 
-Q 2643 3136 2828 2921 
-Q 3014 2707 3113 2412 
-Q 3213 2118 3213 1766 
-L 3213 1523 
-L 838 1523 
-L 838 1370 
-Q 838 1158 905 976 
-Q 973 794 1097 659 
-Q 1222 525 1404 448 
-Q 1587 371 1818 371 
-Q 2131 371 2364 518 
-Q 2598 666 2726 941 
-L 3091 678 
-Q 2931 339 2592 131 
-Q 2253 -77 1786 -77 
-z
-M 1786 2950 
-Q 1574 2950 1401 2876 
-Q 1229 2803 1104 2668 
-Q 979 2534 908 2352 
-Q 838 2170 838 1952 
-L 838 1907 
-L 2662 1907 
-L 2662 1978 
-Q 2662 2419 2422 2684 
-Q 2182 2950 1786 2950 
-z
-" transform="scale(0.015625)"/>
-       <path id="IBMPlexSans-1c" d="M 1274 0 
-L 115 3302 
-L 627 3302 
-L 1203 1664 
-L 1562 538 
-L 1594 538 
-L 1952 1664 
-L 2541 3302 
-L 3034 3302 
-L 1869 0 
-L 1274 0 
-z
-" transform="scale(0.015625)"/>
-       <path id="IBMPlexSans-12" d="M 1088 0 
-Q 819 0 681 150 
-Q 544 301 544 531 
-L 544 4736 
-L 1056 4736 
-L 1056 448 
-L 1542 448 
-L 1542 0 
-L 1088 0 
-z
-" transform="scale(0.015625)"/>
-       <path id="IBMPlexSans-84" d="M 1613 1997 
-Q 1613 1530 1520 1098 
-Q 1427 666 1270 294 
-Q 1114 -77 902 -377 
-Q 691 -678 454 -877 
-L -32 -877 
-Q 230 -646 444 -339 
-Q 659 -32 812 313 
-Q 966 659 1049 1017 
-Q 1133 1376 1133 1715 
-L 1133 2266 
-Q 1133 2598 1049 2956 
-Q 966 3315 816 3660 
-Q 666 4006 451 4313 
-Q 237 4621 -32 4864 
-L 454 4864 
-Q 698 4653 909 4352 
-Q 1120 4051 1277 3683 
-Q 1434 3315 1523 2886 
-Q 1613 2458 1613 1997 
+       <path id="SourceSerif4-Regular-1ad" d="M 474 0 
+L 474 230 
+L 1376 384 
+Q 1382 627 1385 870 
+Q 1389 1114 1389 1350 
+L 1389 3661 
+L 544 3590 
+L 544 3853 
+L 1862 4192 
+L 1952 4128 
+L 1926 3213 
+L 1926 1350 
+Q 1926 1114 1929 870 
+Q 1933 627 1939 384 
+L 2848 230 
+L 2848 0 
+L 474 0 
 z
 " transform="scale(0.015625)"/>
       </defs>
-      <use xlink:href="#IBMPlexSans-2d"/>
-      <use xlink:href="#IBMPlexSans-4" transform="translate(81.203125 0)"/>
-      <use xlink:href="#IBMPlexSans-7" transform="translate(134.609375 0)"/>
-      <use xlink:href="#IBMPlexSans-18" transform="translate(184.90625 0)"/>
-      <use xlink:href="#IBMPlexSans-15" transform="translate(221.109375 0)"/>
-      <use xlink:href="#IBMPlexSans-3" transform="translate(277.109375 0)"/>
-      <use xlink:href="#IBMPlexSans-26" transform="translate(300.703125 0)"/>
-      <use xlink:href="#IBMPlexSans-3e" transform="translate(356.609375 0)"/>
-      <use xlink:href="#IBMPlexSans-3" transform="translate(416.609375 0)"/>
-      <use xlink:href="#IBMPlexSans-83" transform="translate(440.203125 0)"/>
-      <use xlink:href="#IBMPlexSans-46" transform="translate(473.703125 0)"/>
-      <use xlink:href="#IBMPlexSans-42" transform="translate(533.703125 0)"/>
-      <use xlink:href="#IBMPlexSans-8d" transform="translate(593.703125 0)"/>
-      <use xlink:href="#IBMPlexSans-3" transform="translate(686.40625 0)"/>
-      <use xlink:href="#IBMPlexSans-f" transform="translate(710 0)"/>
-      <use xlink:href="#IBMPlexSans-14" transform="translate(735 0)"/>
-      <use xlink:href="#IBMPlexSans-1a" transform="translate(791.796875 0)"/>
-      <use xlink:href="#IBMPlexSans-9" transform="translate(826.484375 0)"/>
-      <use xlink:href="#IBMPlexSans-18" transform="translate(881.390625 0)"/>
-      <use xlink:href="#IBMPlexSans-1c" transform="translate(919.09375 0)"/>
-      <use xlink:href="#IBMPlexSans-4" transform="translate(967.390625 0)"/>
-      <use xlink:href="#IBMPlexSans-12" transform="translate(1020.796875 0)"/>
-      <use xlink:href="#IBMPlexSans-84" transform="translate(1048 0)"/>
+      <use xlink:href="#SourceSerif4-Regular-e"/>
+      <use xlink:href="#SourceSerif4-Regular-1c" transform="translate(88.203125 0)"/>
+      <use xlink:href="#SourceSerif4-Regular-1e" transform="translate(139.109375 0)"/>
+      <use xlink:href="#SourceSerif4-Regular-2d" transform="translate(187.90625 0)"/>
+      <use xlink:href="#SourceSerif4-Regular-2a" transform="translate(229.203125 0)"/>
+      <use xlink:href="#SourceSerif4-Regular-1" transform="translate(284.109375 0)"/>
+      <use xlink:href="#SourceSerif4-Regular-7" transform="translate(307.40625 0)"/>
+      <use xlink:href="#SourceSerif4-Regular-1ad" transform="translate(365.3125 0)"/>
      </g>
     </g>
    </g>
    <g id="matplotlib.axis_2">
     <g id="ytick_1">
      <g id="line2d_13"/>
+     <g id="line2d_14"/>
      <g id="text_8">
       <!-- Multinomial NB -->
-      <g style="fill: #545a66" transform="translate(23.080625 301.645225) scale(0.1 -0.1)">
+      <g style="fill: #1a1d23" transform="translate(20.109375 256.31685) scale(0.1 -0.1)">
        <defs>
-        <path id="IBMPlexSans-1b" d="M 2579 538 
-L 2554 538 
-Q 2502 422 2428 310 
-Q 2355 198 2246 112 
-Q 2138 26 1984 -25 
-Q 1830 -77 1626 -77 
-Q 1114 -77 813 252 
-Q 512 582 512 1184 
-L 512 3302 
-L 1024 3302 
-L 1024 1274 
-Q 1024 384 1779 384 
-Q 1933 384 2077 422 
-Q 2221 461 2333 537 
-Q 2445 614 2512 732 
-Q 2579 851 2579 1018 
-L 2579 3302 
-L 3091 3302 
-L 3091 0 
-L 2579 0 
-L 2579 538 
+        <path id="SourceSerif4-Regular-30" d="M 1427 -83 
+Q 1037 -83 813 176 
+Q 589 435 595 1069 
+L 614 2662 
+L 160 2758 
+L 160 2989 
+L 1101 3078 
+L 1165 3014 
+L 1133 2189 
+L 1133 1126 
+Q 1133 710 1261 540 
+Q 1389 371 1645 371 
+Q 2093 371 2541 787 
+L 2560 2669 
+L 2106 2758 
+L 2106 2989 
+L 3034 3078 
+L 3098 3014 
+L 3078 2189 
+L 3078 320 
+L 3514 230 
+L 3514 0 
+L 2624 -51 
+L 2560 518 
+Q 2304 205 2013 61 
+Q 1722 -83 1427 -83 
 z
 " transform="scale(0.015625)"/>
-        <path id="IBMPlexSans-13" d="M 544 0 
-L 544 3302 
-L 1056 3302 
-L 1056 2765 
-L 1082 2765 
-Q 1139 2893 1212 3005 
-Q 1286 3117 1392 3200 
-Q 1498 3283 1638 3331 
-Q 1779 3379 1971 3379 
-Q 2298 3379 2573 3222 
-Q 2848 3066 2982 2707 
-L 2995 2707 
-Q 3085 2976 3331 3177 
-Q 3578 3379 4000 3379 
-Q 4506 3379 4790 3049 
-Q 5075 2720 5075 2118 
-L 5075 0 
-L 4563 0 
-L 4563 2029 
-Q 4563 2470 4390 2694 
-Q 4218 2918 3840 2918 
-Q 3686 2918 3548 2880 
-Q 3411 2842 3302 2765 
-Q 3194 2688 3130 2569 
-Q 3066 2451 3066 2291 
-L 3066 0 
-L 2554 0 
-L 2554 2029 
-Q 2554 2470 2381 2694 
-Q 2208 2918 1843 2918 
-Q 1690 2918 1549 2880 
-Q 1408 2842 1299 2765 
-Q 1190 2688 1123 2569 
-Q 1056 2451 1056 2291 
-L 1056 0 
-L 544 0 
+        <path id="SourceSerif4-Regular-27" d="M 160 0 
+L 160 230 
+L 672 320 
+Q 678 582 681 835 
+Q 685 1088 685 1344 
+L 685 4154 
+L 160 4218 
+L 160 4448 
+L 1158 4736 
+L 1248 4685 
+L 1222 3770 
+L 1222 1344 
+Q 1222 1088 1225 832 
+Q 1229 576 1235 320 
+L 1747 230 
+L 1747 0 
+L 160 0 
 z
 " transform="scale(0.015625)"/>
-        <path id="IBMPlexSans-2e" d="M 1677 2726 
-L 1139 3718 
-L 1120 3718 
-L 1120 0 
-L 595 0 
-L 595 4467 
-L 1216 4467 
-L 2848 1741 
-L 3386 749 
-L 3405 749 
-L 3405 4467 
-L 3930 4467 
-L 3930 0 
-L 3309 0 
-L 1677 2726 
+        <path id="SourceSerif4-Regular-2f" d="M 1312 -83 
+Q 979 -83 780 96 
+Q 582 275 582 646 
+Q 582 768 585 886 
+Q 589 1005 589 1190 
+L 589 2701 
+L 58 2701 
+L 58 2982 
+L 627 3053 
+L 794 3910 
+L 1178 3910 
+L 1139 3040 
+L 2003 3040 
+L 2003 2701 
+L 1133 2701 
+L 1133 717 
+Q 1133 474 1229 362 
+Q 1325 250 1485 250 
+Q 1594 250 1693 294 
+Q 1792 339 1914 422 
+L 2067 256 
+Q 1805 -83 1312 -83 
 z
 " transform="scale(0.015625)"/>
-        <path id="IBMPlexSans-22" d="M 595 4467 
-L 2432 4467 
-Q 2989 4467 3305 4153 
-Q 3622 3840 3622 3315 
-Q 3622 3066 3552 2893 
-Q 3482 2720 3373 2608 
-Q 3264 2496 3136 2441 
-Q 3008 2387 2899 2368 
-L 2899 2330 
-Q 3021 2323 3171 2265 
-Q 3322 2208 3456 2083 
-Q 3590 1958 3683 1763 
-Q 3776 1568 3776 1293 
-Q 3776 1018 3689 781 
-Q 3603 544 3449 371 
-Q 3296 198 3085 99 
-Q 2874 0 2624 0 
-L 595 0 
-L 595 4467 
+        <path id="SourceSerif4-Regular-24" d="M 224 0 
+L 224 230 
+L 698 320 
+Q 704 563 707 844 
+Q 710 1126 710 1344 
+L 710 1645 
+Q 710 1907 707 2083 
+Q 704 2259 691 2451 
+L 186 2509 
+L 186 2733 
+L 1178 3123 
+L 1274 3059 
+L 1254 2189 
+L 1254 1344 
+Q 1254 1133 1257 848 
+Q 1261 563 1267 320 
+L 1709 230 
+L 1709 0 
+L 224 0 
 z
-M 1133 474 
-L 2458 474 
-Q 2803 474 3001 650 
-Q 3200 826 3200 1165 
-L 3200 1382 
-Q 3200 1722 3001 1898 
-Q 2803 2074 2458 2074 
-L 1133 2074 
-L 1133 474 
+M 947 3770 
+Q 768 3770 643 3885 
+Q 518 4000 518 4179 
+Q 518 4358 643 4473 
+Q 768 4589 947 4589 
+Q 1126 4589 1251 4473 
+Q 1376 4358 1376 4179 
+Q 1376 4000 1251 3885 
+Q 1126 3770 947 3770 
 z
-M 1133 2534 
-L 2368 2534 
-Q 2688 2534 2867 2694 
-Q 3046 2854 3046 3155 
-L 3046 3373 
-Q 3046 3674 2867 3834 
-Q 2688 3994 2368 3994 
-L 1133 3994 
-L 1133 2534 
+" transform="scale(0.015625)"/>
+        <path id="SourceSerif4-Regular-29" d="M 256 0 
+L 256 230 
+L 730 320 
+Q 736 563 739 844 
+Q 742 1126 742 1344 
+L 742 1651 
+Q 742 1914 739 2086 
+Q 736 2259 723 2451 
+L 218 2509 
+L 218 2733 
+L 1114 3123 
+L 1210 3059 
+L 1261 2547 
+Q 1498 2803 1805 2963 
+Q 2112 3123 2406 3123 
+Q 2822 3123 3024 2844 
+Q 3226 2566 3226 1939 
+L 3226 1344 
+Q 3226 1126 3229 844 
+Q 3232 563 3238 320 
+L 3686 230 
+L 3686 0 
+L 2202 0 
+L 2202 230 
+L 2675 320 
+Q 2682 557 2685 841 
+Q 2688 1126 2688 1344 
+L 2688 1888 
+Q 2688 2330 2563 2496 
+Q 2438 2662 2157 2662 
+Q 1939 2662 1734 2572 
+Q 1530 2483 1286 2278 
+L 1286 1344 
+Q 1286 1133 1289 848 
+Q 1293 563 1299 320 
+L 1741 230 
+L 1741 0 
+L 256 0 
+z
+" transform="scale(0.015625)"/>
+        <path id="SourceSerif4-Regular-28" d="M 256 0 
+L 256 230 
+L 730 320 
+Q 736 563 739 844 
+Q 742 1126 742 1344 
+L 742 1651 
+Q 742 1914 739 2086 
+Q 736 2259 723 2451 
+L 218 2509 
+L 218 2733 
+L 1114 3123 
+L 1210 3059 
+L 1261 2541 
+Q 1485 2797 1785 2960 
+Q 2086 3123 2381 3123 
+Q 2682 3123 2870 2982 
+Q 3059 2842 3142 2522 
+Q 3386 2822 3686 2972 
+Q 3987 3123 4301 3123 
+Q 4691 3123 4905 2860 
+Q 5120 2598 5120 2003 
+L 5120 1344 
+Q 5120 1126 5123 844 
+Q 5126 563 5133 320 
+L 5581 230 
+L 5581 0 
+L 4096 0 
+L 4096 230 
+L 4570 320 
+Q 4576 557 4579 841 
+Q 4582 1126 4582 1344 
+L 4582 1901 
+Q 4582 2349 4454 2505 
+Q 4326 2662 4045 2662 
+Q 3846 2662 3638 2572 
+Q 3430 2483 3187 2259 
+Q 3194 2189 3197 2109 
+Q 3200 2029 3200 1939 
+L 3200 1344 
+Q 3200 1126 3203 844 
+Q 3206 563 3213 320 
+L 3661 230 
+L 3661 0 
+L 2176 0 
+L 2176 230 
+L 2650 320 
+Q 2656 557 2659 841 
+Q 2662 1126 2662 1344 
+L 2662 1888 
+Q 2662 2323 2540 2492 
+Q 2419 2662 2138 2662 
+Q 1920 2662 1721 2572 
+Q 1523 2483 1286 2278 
+L 1286 1344 
+Q 1286 1133 1289 848 
+Q 1293 563 1299 320 
+L 1741 230 
+L 1741 0 
+L 256 0 
+z
+" transform="scale(0.015625)"/>
+        <path id="SourceSerif4-Regular-f" d="M 2906 4026 
+L 2906 4288 
+L 4448 4288 
+L 4448 4026 
+L 3904 3942 
+L 3904 -45 
+L 3680 -45 
+L 1120 3571 
+L 1120 352 
+L 1798 262 
+L 1798 0 
+L 250 0 
+L 250 262 
+L 794 339 
+L 794 3981 
+L 282 4026 
+L 282 4288 
+L 1338 4288 
+L 3578 1101 
+L 3578 3942 
+L 2906 4026 
+z
+" transform="scale(0.015625)"/>
+        <path id="SourceSerif4-Regular-3" d="M 1843 2067 
+L 1491 2067 
+Q 1491 1562 1494 1136 
+Q 1498 710 1504 301 
+L 1894 301 
+Q 2509 301 2809 525 
+Q 3110 749 3110 1171 
+Q 3110 1619 2809 1843 
+Q 2509 2067 1843 2067 
+z
+M 1946 3994 
+L 1504 3994 
+Q 1498 3578 1494 3158 
+Q 1491 2739 1491 2362 
+L 1824 2362 
+Q 2406 2362 2668 2563 
+Q 2931 2765 2931 3200 
+Q 2931 3635 2684 3814 
+Q 2438 3994 1946 3994 
+z
+M 282 4026 
+L 282 4288 
+L 2138 4288 
+Q 2803 4288 3168 3993 
+Q 3533 3699 3533 3245 
+Q 3533 2906 3302 2621 
+Q 3072 2336 2541 2227 
+Q 3181 2138 3465 1850 
+Q 3750 1562 3750 1171 
+Q 3750 883 3580 614 
+Q 3411 346 3033 173 
+Q 2656 0 2042 0 
+L 282 0 
+L 282 262 
+L 870 333 
+Q 883 736 883 1152 
+Q 883 1568 883 1984 
+L 883 2298 
+Q 883 2714 883 3130 
+Q 883 3546 870 3955 
+L 282 4026 
 z
 " transform="scale(0.015625)"/>
        </defs>
-       <use xlink:href="#IBMPlexSans-2d"/>
-       <use xlink:href="#IBMPlexSans-1b" transform="translate(81.203125 0)"/>
-       <use xlink:href="#IBMPlexSans-12" transform="translate(138 0)"/>
-       <use xlink:href="#IBMPlexSans-1a" transform="translate(164.703125 0)"/>
-       <use xlink:href="#IBMPlexSans-f" transform="translate(199.796875 0)"/>
-       <use xlink:href="#IBMPlexSans-14" transform="translate(224.796875 0)"/>
-       <use xlink:href="#IBMPlexSans-15" transform="translate(281.59375 0)"/>
-       <use xlink:href="#IBMPlexSans-13" transform="translate(337.59375 0)"/>
-       <use xlink:href="#IBMPlexSans-f" transform="translate(424.890625 0)"/>
-       <use xlink:href="#IBMPlexSans-4" transform="translate(449.890625 0)"/>
-       <use xlink:href="#IBMPlexSans-12" transform="translate(503.296875 0)"/>
-       <use xlink:href="#IBMPlexSans-3" transform="translate(530.5 0)"/>
-       <use xlink:href="#IBMPlexSans-2e" transform="translate(554.09375 0)"/>
-       <use xlink:href="#IBMPlexSans-22" transform="translate(624.796875 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-e"/>
+       <use xlink:href="#SourceSerif4-Regular-30" transform="translate(88.109375 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-27" transform="translate(146.40625 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-2f" transform="translate(176.203125 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-24" transform="translate(208.703125 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-29" transform="translate(238.5 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-2a" transform="translate(299.09375 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-28" transform="translate(354 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-24" transform="translate(444.09375 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-1c" transform="translate(473.890625 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-27" transform="translate(524.796875 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-1" transform="translate(554.59375 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-f" transform="translate(577.890625 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-3" transform="translate(650.390625 0)"/>
       </g>
      </g>
     </g>
     <g id="ytick_2">
-     <g id="line2d_14"/>
+     <g id="line2d_15"/>
+     <g id="line2d_16"/>
      <g id="text_9">
       <!-- Bernoulli NB -->
-      <g style="fill: #545a66" transform="translate(35.59 273.796233) scale(0.1 -0.1)">
-       <use xlink:href="#IBMPlexSans-22"/>
-       <use xlink:href="#IBMPlexSans-9" transform="translate(65.296875 0)"/>
-       <use xlink:href="#IBMPlexSans-18" transform="translate(120.203125 0)"/>
-       <use xlink:href="#IBMPlexSans-14" transform="translate(156.90625 0)"/>
-       <use xlink:href="#IBMPlexSans-15" transform="translate(213.703125 0)"/>
-       <use xlink:href="#IBMPlexSans-1b" transform="translate(269.703125 0)"/>
-       <use xlink:href="#IBMPlexSans-12" transform="translate(326.5 0)"/>
-       <use xlink:href="#IBMPlexSans-12" transform="translate(353.203125 0)"/>
-       <use xlink:href="#IBMPlexSans-f" transform="translate(380.40625 0)"/>
-       <use xlink:href="#IBMPlexSans-3" transform="translate(405.40625 0)"/>
-       <use xlink:href="#IBMPlexSans-2e" transform="translate(429 0)"/>
-       <use xlink:href="#IBMPlexSans-22" transform="translate(499.703125 0)"/>
+      <g style="fill: #1a1d23" transform="translate(33.729688 233.218762) scale(0.1 -0.1)">
+       <defs>
+        <path id="SourceSerif4-Regular-20" d="M 1754 2829 
+Q 1555 2829 1366 2726 
+Q 1178 2624 1040 2400 
+Q 902 2176 864 1805 
+L 2003 1805 
+Q 2266 1805 2342 1901 
+Q 2419 1997 2419 2138 
+Q 2419 2470 2240 2649 
+Q 2061 2829 1754 2829 
+z
+M 1773 -83 
+Q 1094 -83 691 333 
+Q 288 749 288 1485 
+Q 288 1978 486 2346 
+Q 685 2714 1021 2918 
+Q 1357 3123 1754 3123 
+Q 2093 3123 2361 2976 
+Q 2630 2829 2790 2557 
+Q 2950 2285 2950 1894 
+Q 2950 1786 2937 1693 
+Q 2925 1600 2906 1536 
+L 851 1536 
+Q 864 947 1145 640 
+Q 1427 333 1920 333 
+Q 2221 333 2448 432 
+Q 2675 531 2867 749 
+L 3002 640 
+Q 2803 307 2534 112 
+Q 2266 -83 1773 -83 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#SourceSerif4-Regular-3"/>
+       <use xlink:href="#SourceSerif4-Regular-20" transform="translate(62.90625 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-2d" transform="translate(113.90625 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-29" transform="translate(156.203125 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-2a" transform="translate(216.796875 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-30" transform="translate(270.703125 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-27" transform="translate(329 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-27" transform="translate(358.796875 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-24" transform="translate(388.59375 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-1" transform="translate(418.390625 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-f" transform="translate(441.6875 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-3" transform="translate(514.1875 0)"/>
       </g>
      </g>
     </g>
     <g id="ytick_3">
-     <g id="line2d_15"/>
+     <g id="line2d_17"/>
+     <g id="line2d_18"/>
      <g id="text_10">
       <!-- KNN -->
-      <g style="fill: #545a66" transform="translate(71.60875 245.947241) scale(0.1 -0.1)">
+      <g style="fill: #1a1d23" transform="translate(70.06875 210.120675) scale(0.1 -0.1)">
        <defs>
-        <path id="IBMPlexSans-2b" d="M 1766 2195 
-L 1133 1491 
-L 1133 0 
-L 595 0 
-L 595 4467 
-L 1133 4467 
-L 1133 2093 
-L 1152 2093 
-L 1792 2867 
-L 3142 4467 
-L 3802 4467 
-L 2138 2554 
-L 3917 0 
-L 3251 0 
-L 1766 2195 
+        <path id="SourceSerif4-Regular-c" d="M 282 4026 
+L 282 4288 
+L 2086 4288 
+L 2086 4026 
+L 1478 3955 
+Q 1472 3546 1469 3130 
+Q 1466 2714 1466 2298 
+L 1466 1894 
+L 3130 3936 
+L 2669 4026 
+L 2669 4288 
+L 4141 4288 
+L 4141 4026 
+L 3520 3942 
+L 2451 2656 
+L 3744 326 
+L 4237 262 
+L 4237 0 
+L 2592 0 
+L 2592 262 
+L 3117 326 
+L 2099 2227 
+L 1466 1466 
+Q 1466 1210 1469 922 
+Q 1472 634 1478 333 
+L 2086 262 
+L 2086 0 
+L 282 0 
+L 282 262 
+L 870 333 
+Q 883 736 883 1152 
+Q 883 1568 883 1984 
+L 883 2298 
+Q 883 2714 883 3130 
+Q 883 3546 870 3955 
+L 282 4026 
 z
 " transform="scale(0.015625)"/>
        </defs>
-       <use xlink:href="#IBMPlexSans-2b"/>
-       <use xlink:href="#IBMPlexSans-2e" transform="translate(63.40625 0)"/>
-       <use xlink:href="#IBMPlexSans-2e" transform="translate(134.109375 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-c"/>
+       <use xlink:href="#SourceSerif4-Regular-f" transform="translate(66.703125 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-f" transform="translate(140.203125 0)"/>
       </g>
      </g>
     </g>
     <g id="ytick_4">
-     <g id="line2d_16"/>
+     <g id="line2d_19"/>
+     <g id="line2d_20"/>
      <g id="text_11">
       <!-- SGD -->
-      <g style="fill: #545a66" transform="translate(72.62125 218.098248) scale(0.1 -0.1)">
+      <g style="fill: #1a1d23" transform="translate(72.498438 187.022588) scale(0.1 -0.1)">
        <defs>
-        <path id="IBMPlexSans-33" d="M 1850 -77 
-Q 1306 -77 922 131 
-Q 538 339 269 704 
-L 666 1037 
-Q 902 723 1190 560 
-Q 1478 397 1869 397 
-Q 2349 397 2601 627 
-Q 2854 858 2854 1242 
-Q 2854 1562 2662 1734 
-Q 2470 1907 2029 2010 
-L 1664 2093 
-Q 1050 2234 726 2518 
-Q 403 2803 403 3322 
-Q 403 3616 512 3846 
-Q 621 4077 816 4230 
-Q 1011 4384 1283 4464 
-Q 1555 4544 1882 4544 
-Q 2387 4544 2748 4358 
-Q 3110 4173 3360 3814 
-L 2957 3520 
-Q 2771 3776 2508 3923 
-Q 2246 4070 1856 4070 
-Q 1427 4070 1180 3888 
-Q 934 3706 934 3341 
-Q 934 3021 1142 2857 
-Q 1350 2694 1773 2598 
-L 2138 2515 
-Q 2797 2368 3091 2067 
-Q 3386 1766 3386 1267 
-Q 3386 960 3280 710 
-Q 3174 461 2976 288 
-Q 2778 115 2493 19 
-Q 2208 -77 1850 -77 
+        <path id="SourceSerif4-Regular-14" d="M 1504 -96 
+Q 1146 -96 813 3 
+Q 480 102 256 243 
+L 294 1139 
+L 691 1139 
+L 819 384 
+Q 966 301 1123 262 
+Q 1280 224 1485 224 
+Q 1939 224 2208 425 
+Q 2477 627 2477 998 
+Q 2477 1306 2288 1475 
+Q 2099 1645 1690 1805 
+L 1440 1907 
+Q 947 2099 643 2406 
+Q 339 2714 339 3200 
+Q 339 3571 528 3833 
+Q 717 4096 1043 4240 
+Q 1370 4384 1779 4384 
+Q 2099 4384 2361 4294 
+Q 2624 4205 2829 4051 
+L 2790 3213 
+L 2400 3213 
+L 2266 3936 
+Q 2029 4064 1741 4064 
+Q 1376 4064 1126 3881 
+Q 877 3699 877 3341 
+Q 877 3046 1065 2851 
+Q 1254 2656 1600 2522 
+L 1856 2426 
+Q 2483 2182 2752 1878 
+Q 3021 1574 3021 1120 
+Q 3021 742 2825 470 
+Q 2630 198 2291 51 
+Q 1952 -96 1504 -96 
 z
 " transform="scale(0.015625)"/>
-        <path id="IBMPlexSans-27" d="M 3488 653 
-L 3469 653 
-Q 3386 339 3062 131 
-Q 2739 -77 2227 -77 
-Q 1818 -77 1475 73 
-Q 1133 224 889 515 
-Q 646 806 508 1238 
-Q 371 1670 371 2234 
-Q 371 2790 505 3222 
-Q 640 3654 889 3945 
-Q 1139 4237 1491 4390 
-Q 1843 4544 2272 4544 
-Q 2874 4544 3277 4275 
-Q 3680 4006 3898 3565 
-L 3456 3296 
-Q 3302 3654 2998 3859 
-Q 2694 4064 2272 4064 
-Q 1978 4064 1734 3958 
-Q 1491 3853 1315 3661 
-Q 1139 3469 1043 3200 
-Q 947 2931 947 2598 
-L 947 1875 
-Q 947 1542 1043 1270 
-Q 1139 998 1315 806 
-Q 1491 614 1747 508 
-Q 2003 403 2323 403 
-Q 2554 403 2762 464 
-Q 2970 525 3126 646 
-Q 3283 768 3372 950 
-Q 3462 1133 3462 1382 
-L 3462 1824 
-L 2477 1824 
-L 2477 2298 
-L 3987 2298 
-L 3987 0 
-L 3488 0 
-L 3488 653 
+        <path id="SourceSerif4-Regular-8" d="M 2458 -96 
+Q 1818 -96 1331 195 
+Q 845 486 573 992 
+Q 301 1498 301 2144 
+Q 301 2790 576 3296 
+Q 851 3802 1340 4093 
+Q 1830 4384 2483 4384 
+Q 2880 4384 3190 4310 
+Q 3501 4237 3770 4083 
+L 3795 3149 
+L 3398 3149 
+L 3270 3878 
+Q 2938 4064 2541 4064 
+Q 2099 4064 1750 3840 
+Q 1402 3616 1200 3187 
+Q 998 2758 998 2144 
+Q 998 1229 1420 729 
+Q 1843 230 2579 230 
+Q 2944 230 3264 358 
+L 3264 563 
+Q 3264 851 3261 1142 
+Q 3258 1434 3251 1722 
+L 2586 1779 
+L 2586 2035 
+L 4269 2035 
+L 4269 1779 
+L 3878 1741 
+Q 3872 1453 3869 1158 
+Q 3866 864 3866 563 
+L 3866 282 
+Q 3533 109 3193 6 
+Q 2854 -96 2458 -96 
 z
 " transform="scale(0.015625)"/>
-        <path id="IBMPlexSans-24" d="M 595 4467 
-L 2093 4467 
-Q 2509 4467 2848 4326 
-Q 3187 4186 3427 3907 
-Q 3667 3629 3795 3209 
-Q 3923 2790 3923 2234 
-Q 3923 1677 3795 1257 
-Q 3667 838 3427 560 
-Q 3187 282 2848 141 
-Q 2509 0 2093 0 
-L 595 0 
-L 595 4467 
+        <path id="SourceSerif4-Regular-5" d="M 1491 2061 
+Q 1491 1594 1494 1158 
+Q 1498 723 1504 301 
+L 2010 301 
+Q 2752 301 3149 784 
+Q 3546 1267 3546 2138 
+Q 3546 3040 3155 3517 
+Q 2765 3994 2067 3994 
+L 1504 3994 
+Q 1498 3578 1494 3152 
+Q 1491 2726 1491 2298 
+L 1491 2061 
 z
-M 2093 474 
-Q 2368 474 2598 566 
-Q 2829 659 2995 838 
-Q 3162 1018 3254 1277 
-Q 3347 1536 3347 1869 
-L 3347 2598 
-Q 3347 2931 3254 3190 
-Q 3162 3450 2995 3629 
-Q 2829 3808 2598 3901 
-Q 2368 3994 2093 3994 
-L 1133 3994 
-L 1133 474 
-L 2093 474 
+M 282 4026 
+L 282 4288 
+L 2170 4288 
+Q 2784 4288 3251 4038 
+Q 3718 3789 3980 3312 
+Q 4243 2835 4243 2138 
+Q 4243 1446 3955 969 
+Q 3667 493 3171 246 
+Q 2675 0 2048 0 
+L 282 0 
+L 282 262 
+L 870 333 
+Q 883 742 883 1168 
+Q 883 1594 883 2061 
+L 883 2298 
+Q 883 2714 883 3130 
+Q 883 3546 870 3955 
+L 282 4026 
 z
 " transform="scale(0.015625)"/>
        </defs>
-       <use xlink:href="#IBMPlexSans-33"/>
-       <use xlink:href="#IBMPlexSans-27" transform="translate(58.09375 0)"/>
-       <use xlink:href="#IBMPlexSans-24" transform="translate(127.59375 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-14"/>
+       <use xlink:href="#SourceSerif4-Regular-8" transform="translate(51.203125 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-5" transform="translate(118.40625 0)"/>
       </g>
      </g>
     </g>
     <g id="ytick_5">
-     <g id="line2d_17"/>
+     <g id="line2d_21"/>
+     <g id="line2d_22"/>
      <g id="text_12">
       <!-- Decision tree -->
-      <g style="fill: #545a66" transform="translate(33.24 190.249256) scale(0.1 -0.1)">
+      <g style="fill: #1a1d23" transform="translate(32.6 163.9245) scale(0.1 -0.1)">
        <defs>
-        <path id="IBMPlexSans-19" d="M 1536 -77 
-Q 1075 -77 764 99 
-Q 454 275 230 570 
-L 595 864 
-Q 787 621 1024 489 
-Q 1261 358 1574 358 
-Q 1901 358 2083 499 
-Q 2266 640 2266 896 
-Q 2266 1088 2141 1225 
-Q 2016 1363 1690 1414 
-L 1427 1453 
-Q 1197 1485 1005 1552 
-Q 813 1619 669 1731 
-Q 525 1843 445 2009 
-Q 365 2176 365 2406 
-Q 365 2650 454 2832 
-Q 544 3014 701 3136 
-Q 858 3258 1075 3318 
-Q 1293 3379 1542 3379 
-Q 1946 3379 2218 3238 
-Q 2490 3098 2694 2848 
-L 2355 2541 
-Q 2246 2694 2035 2819 
-Q 1824 2944 1504 2944 
-Q 1184 2944 1021 2806 
-Q 858 2669 858 2432 
-Q 858 2189 1021 2080 
-Q 1184 1971 1491 1920 
-L 1747 1882 
-Q 2298 1798 2528 1564 
-Q 2758 1331 2758 954 
-Q 2758 474 2432 198 
-Q 2106 -77 1536 -77 
+        <path id="SourceSerif4-Regular-2e" d="M 1280 -83 
+Q 1011 -83 787 -22 
+Q 563 38 326 160 
+L 301 864 
+L 653 864 
+L 774 314 
+Q 890 256 1021 230 
+Q 1152 205 1293 205 
+Q 1658 205 1834 339 
+Q 2010 474 2010 691 
+Q 2010 896 1862 1021 
+Q 1715 1146 1414 1248 
+L 1120 1357 
+Q 768 1485 557 1689 
+Q 346 1894 346 2221 
+Q 346 2458 474 2662 
+Q 602 2867 851 2995 
+Q 1101 3123 1459 3123 
+Q 1722 3123 1936 3056 
+Q 2150 2989 2355 2861 
+L 2330 2208 
+L 1997 2208 
+L 1894 2720 
+Q 1677 2829 1453 2829 
+Q 1158 2829 1008 2710 
+Q 858 2592 858 2394 
+Q 858 2182 989 2073 
+Q 1120 1965 1446 1843 
+L 1645 1773 
+Q 2125 1594 2326 1363 
+Q 2528 1133 2528 832 
+Q 2528 589 2387 381 
+Q 2246 173 1971 45 
+Q 1696 -83 1280 -83 
 z
 " transform="scale(0.015625)"/>
        </defs>
-       <use xlink:href="#IBMPlexSans-24"/>
-       <use xlink:href="#IBMPlexSans-9" transform="translate(67.09375 0)"/>
-       <use xlink:href="#IBMPlexSans-7" transform="translate(122 0)"/>
-       <use xlink:href="#IBMPlexSans-f" transform="translate(172.296875 0)"/>
-       <use xlink:href="#IBMPlexSans-19" transform="translate(197.296875 0)"/>
-       <use xlink:href="#IBMPlexSans-f" transform="translate(246 0)"/>
-       <use xlink:href="#IBMPlexSans-15" transform="translate(271 0)"/>
-       <use xlink:href="#IBMPlexSans-14" transform="translate(327 0)"/>
-       <use xlink:href="#IBMPlexSans-3" transform="translate(383.796875 0)"/>
-       <use xlink:href="#IBMPlexSans-1a" transform="translate(407.390625 0)"/>
-       <use xlink:href="#IBMPlexSans-18" transform="translate(442.484375 0)"/>
-       <use xlink:href="#IBMPlexSans-9" transform="translate(478.6875 0)"/>
-       <use xlink:href="#IBMPlexSans-9" transform="translate(533.59375 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-5"/>
+       <use xlink:href="#SourceSerif4-Regular-20" transform="translate(71 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-1e" transform="translate(122 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-24" transform="translate(170.796875 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-2e" transform="translate(200.59375 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-24" transform="translate(244 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-2a" transform="translate(273.796875 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-29" transform="translate(328.703125 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-1" transform="translate(389.296875 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-2f" transform="translate(412.59375 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-2d" transform="translate(445.09375 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-20" transform="translate(486.390625 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-20" transform="translate(537.390625 0)"/>
       </g>
      </g>
     </g>
     <g id="ytick_6">
-     <g id="line2d_18"/>
+     <g id="line2d_23"/>
+     <g id="line2d_24"/>
      <g id="text_13">
       <!-- Gaussian NB -->
-      <g style="fill: #545a66" transform="translate(34.95875 162.400264) scale(0.1 -0.1)">
-       <use xlink:href="#IBMPlexSans-27"/>
-       <use xlink:href="#IBMPlexSans-4" transform="translate(69.5 0)"/>
-       <use xlink:href="#IBMPlexSans-1b" transform="translate(122.90625 0)"/>
-       <use xlink:href="#IBMPlexSans-19" transform="translate(179.703125 0)"/>
-       <use xlink:href="#IBMPlexSans-19" transform="translate(227.8125 0)"/>
-       <use xlink:href="#IBMPlexSans-f" transform="translate(276.515625 0)"/>
-       <use xlink:href="#IBMPlexSans-4" transform="translate(301.515625 0)"/>
-       <use xlink:href="#IBMPlexSans-14" transform="translate(354.921875 0)"/>
-       <use xlink:href="#IBMPlexSans-3" transform="translate(411.71875 0)"/>
-       <use xlink:href="#IBMPlexSans-2e" transform="translate(435.3125 0)"/>
-       <use xlink:href="#IBMPlexSans-22" transform="translate(506.015625 0)"/>
+      <g style="fill: #1a1d23" transform="translate(35.067188 140.826413) scale(0.1 -0.1)">
+       <use xlink:href="#SourceSerif4-Regular-8"/>
+       <use xlink:href="#SourceSerif4-Regular-1c" transform="translate(68.203125 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-30" transform="translate(119.109375 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-2e" transform="translate(177.40625 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-2e" transform="translate(220.8125 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-24" transform="translate(264.21875 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-1c" transform="translate(294.015625 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-29" transform="translate(344.421875 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-1" transform="translate(405.015625 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-f" transform="translate(428.3125 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-3" transform="translate(500.8125 0)"/>
       </g>
      </g>
     </g>
     <g id="ytick_7">
-     <g id="line2d_19"/>
+     <g id="line2d_25"/>
+     <g id="line2d_26"/>
      <g id="text_14">
       <!-- Linear SVC -->
-      <g style="fill: #545a66" transform="translate(44.050938 134.551272) scale(0.1 -0.1)">
+      <g style="fill: #1a1d23" transform="translate(42.470313 117.728325) scale(0.1 -0.1)">
        <defs>
-        <path id="IBMPlexSans-2c" d="M 595 0 
-L 595 4467 
-L 1133 4467 
-L 1133 474 
-L 3034 474 
-L 3034 0 
-L 595 0 
+        <path id="SourceSerif4-Regular-d" d="M 282 4026 
+L 282 4288 
+L 2093 4288 
+L 2093 4026 
+L 1504 3955 
+Q 1498 3546 1494 3130 
+Q 1491 2714 1491 2298 
+L 1491 1856 
+Q 1491 1517 1494 1123 
+Q 1498 730 1504 320 
+L 2957 320 
+L 3142 1203 
+L 3533 1203 
+L 3469 0 
+L 282 0 
+L 282 262 
+L 870 333 
+Q 883 749 883 1158 
+Q 883 1568 883 1978 
+L 883 2298 
+Q 883 2714 883 3130 
+Q 883 3546 870 3955 
+L 282 4026 
 z
 " transform="scale(0.015625)"/>
-        <path id="IBMPlexSans-36" d="M 1613 0 
-L 128 4467 
-L 704 4467 
-L 1440 2214 
-L 1933 538 
-L 1965 538 
-L 2470 2214 
-L 3213 4467 
-L 3770 4467 
-L 2266 0 
-L 1613 0 
+        <path id="SourceSerif4-Regular-17" d="M 96 4026 
+L 96 4288 
+L 1843 4288 
+L 1843 4000 
+L 1229 3942 
+L 2304 870 
+L 3341 3936 
+L 2778 4000 
+L 2778 4288 
+L 4256 4288 
+L 4256 4026 
+L 3699 3949 
+L 2349 -45 
+L 2067 -45 
+L 576 3968 
+L 96 4026 
 z
 " transform="scale(0.015625)"/>
-        <path id="IBMPlexSans-23" d="M 2170 -77 
-Q 1318 -77 844 502 
-Q 371 1082 371 2208 
-Q 371 3334 844 3939 
-Q 1318 4544 2170 4544 
-Q 2733 4544 3113 4288 
-Q 3494 4032 3706 3565 
-L 3270 3302 
-Q 3136 3648 2861 3856 
-Q 2586 4064 2170 4064 
-Q 1882 4064 1654 3955 
-Q 1427 3846 1270 3644 
-Q 1114 3443 1030 3164 
-Q 947 2886 947 2541 
-L 947 1875 
-Q 947 1184 1267 793 
-Q 1587 403 2170 403 
-Q 2598 403 2886 624 
-Q 3174 845 3309 1210 
-L 3738 941 
-Q 3526 467 3129 195 
-Q 2733 -77 2170 -77 
+        <path id="SourceSerif4-Regular-4" d="M 2470 -96 
+Q 1824 -96 1334 189 
+Q 845 474 573 979 
+Q 301 1485 301 2144 
+Q 301 2630 464 3040 
+Q 627 3450 918 3750 
+Q 1210 4051 1603 4217 
+Q 1997 4384 2464 4384 
+Q 2726 4384 3052 4323 
+Q 3379 4262 3699 4077 
+L 3725 3149 
+L 3328 3149 
+L 3200 3891 
+Q 3027 3987 2864 4025 
+Q 2701 4064 2547 4064 
+Q 2118 4064 1766 3843 
+Q 1414 3622 1206 3196 
+Q 998 2771 998 2144 
+Q 998 1517 1190 1088 
+Q 1382 659 1724 441 
+Q 2067 224 2502 224 
+Q 2688 224 2883 265 
+Q 3078 307 3264 397 
+L 3392 1139 
+L 3789 1139 
+L 3763 211 
+Q 3469 51 3139 -22 
+Q 2810 -96 2470 -96 
 z
 " transform="scale(0.015625)"/>
        </defs>
-       <use xlink:href="#IBMPlexSans-2c"/>
-       <use xlink:href="#IBMPlexSans-f" transform="translate(50.09375 0)"/>
-       <use xlink:href="#IBMPlexSans-14" transform="translate(75.09375 0)"/>
-       <use xlink:href="#IBMPlexSans-9" transform="translate(131.890625 0)"/>
-       <use xlink:href="#IBMPlexSans-4" transform="translate(186.796875 0)"/>
-       <use xlink:href="#IBMPlexSans-18" transform="translate(240.203125 0)"/>
-       <use xlink:href="#IBMPlexSans-3" transform="translate(276.90625 0)"/>
-       <use xlink:href="#IBMPlexSans-33" transform="translate(300.5 0)"/>
-       <use xlink:href="#IBMPlexSans-36" transform="translate(358.59375 0)"/>
-       <use xlink:href="#IBMPlexSans-23" transform="translate(418.296875 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-d"/>
+       <use xlink:href="#SourceSerif4-Regular-24" transform="translate(59.59375 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-29" transform="translate(89.390625 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-20" transform="translate(149.984375 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-1c" transform="translate(199.984375 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-2d" transform="translate(250.390625 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-1" transform="translate(292.6875 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-14" transform="translate(315.984375 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-17" transform="translate(364.1875 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-4" transform="translate(426.59375 0)"/>
       </g>
      </g>
     </g>
     <g id="ytick_8">
-     <g id="line2d_20"/>
+     <g id="line2d_27"/>
+     <g id="line2d_28"/>
      <g id="text_15">
       <!-- SVC -->
-      <g style="fill: #545a66" transform="translate(74.100938 106.702279) scale(0.1 -0.1)">
-       <use xlink:href="#IBMPlexSans-33"/>
-       <use xlink:href="#IBMPlexSans-36" transform="translate(58.09375 0)"/>
-       <use xlink:href="#IBMPlexSans-23" transform="translate(117.796875 0)"/>
+      <g style="fill: #1a1d23" transform="translate(74.06875 94.630238) scale(0.1 -0.1)">
+       <use xlink:href="#SourceSerif4-Regular-14"/>
+       <use xlink:href="#SourceSerif4-Regular-17" transform="translate(48.203125 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-4" transform="translate(110.609375 0)"/>
       </g>
      </g>
     </g>
     <g id="ytick_9">
-     <g id="line2d_21"/>
+     <g id="line2d_29"/>
+     <g id="line2d_30"/>
      <g id="text_16">
       <!-- Logistic regression -->
-      <g style="fill: #545a66" transform="translate(8.64 78.853287) scale(0.1 -0.1)">
+      <g style="fill: #1a1d23" transform="translate(7.2 71.532151) scale(0.1 -0.1)">
        <defs>
-        <path id="IBMPlexSans-b" d="M 3328 -365 
-Q 3328 -877 2928 -1117 
-Q 2528 -1357 1728 -1357 
-Q 954 -1357 614 -1145 
-Q 275 -934 275 -544 
-Q 275 -275 416 -124 
-Q 557 26 800 96 
-L 800 166 
-Q 506 307 506 627 
-Q 506 877 666 1008 
-Q 826 1139 1075 1203 
-L 1075 1229 
-Q 781 1370 617 1632 
-Q 454 1894 454 2240 
-Q 454 2490 544 2701 
-Q 634 2912 797 3062 
-Q 960 3213 1187 3296 
-Q 1414 3379 1696 3379 
-Q 2048 3379 2323 3251 
-L 2323 3309 
-Q 2323 3501 2412 3625 
-Q 2502 3750 2707 3750 
-L 3200 3750 
-L 3200 3302 
-L 2573 3302 
-L 2573 3091 
-Q 2752 2938 2851 2723 
-Q 2950 2509 2950 2240 
-Q 2950 1990 2860 1779 
-Q 2771 1568 2608 1417 
-Q 2445 1267 2214 1184 
-Q 1984 1101 1702 1101 
-Q 1542 1101 1382 1133 
-Q 1216 1088 1081 1001 
-Q 947 915 947 762 
-Q 947 614 1088 563 
-Q 1229 512 1453 512 
-L 2157 512 
-Q 2771 512 3049 278 
-Q 3328 45 3328 -365 
+        <path id="SourceSerif4-Regular-22" d="M 755 -653 
+Q 755 -966 979 -1100 
+Q 1203 -1235 1581 -1235 
+Q 2112 -1235 2384 -1046 
+Q 2656 -858 2656 -589 
+Q 2656 -371 2509 -230 
+Q 2362 -90 2016 -90 
+L 1267 -90 
+Q 1203 -90 1139 -86 
+Q 1075 -83 1011 -77 
+Q 755 -358 755 -653 
 z
-M 2848 -403 
-Q 2848 -205 2697 -86 
-Q 2547 32 2163 32 
-L 1062 32 
-Q 755 -109 755 -416 
-Q 755 -634 918 -787 
-Q 1082 -941 1472 -941 
-L 1946 -941 
-Q 2374 -941 2611 -806 
-Q 2848 -672 2848 -403 
+M 1530 1024 
+Q 1280 1024 1056 1094 
+Q 896 890 896 736 
+Q 896 390 1344 390 
+L 2106 390 
+Q 2637 390 2886 176 
+Q 3136 -38 3136 -422 
+Q 3136 -698 2950 -954 
+Q 2765 -1210 2400 -1373 
+Q 2035 -1536 1485 -1536 
+Q 826 -1536 528 -1315 
+Q 230 -1094 230 -755 
+Q 230 -550 371 -374 
+Q 512 -198 864 -32 
+Q 435 96 435 467 
+Q 435 614 534 784 
+Q 634 954 870 1171 
+Q 640 1299 509 1523 
+Q 378 1747 378 2074 
+Q 378 2579 707 2851 
+Q 1037 3123 1536 3123 
+Q 2035 3123 2349 2867 
+L 3072 3123 
+L 3168 3059 
+L 3168 2656 
+L 2534 2656 
+Q 2605 2541 2646 2393 
+Q 2688 2246 2688 2074 
+Q 2688 1568 2358 1296 
+Q 2029 1024 1530 1024 
 z
-M 1702 1510 
-Q 2029 1510 2221 1667 
-Q 2413 1824 2413 2150 
-L 2413 2330 
-Q 2413 2656 2221 2813 
-Q 2029 2970 1702 2970 
-Q 1376 2970 1184 2813 
-Q 992 2656 992 2330 
-L 992 2150 
-Q 992 1824 1184 1667 
-Q 1376 1510 1702 1510 
+M 1517 1280 
+Q 1824 1280 1997 1510 
+Q 2170 1741 2170 2093 
+Q 2170 2432 2006 2646 
+Q 1843 2861 1542 2861 
+Q 1242 2861 1069 2640 
+Q 896 2419 896 2067 
+Q 896 1715 1059 1497 
+Q 1222 1280 1517 1280 
 z
 " transform="scale(0.015625)"/>
        </defs>
-       <use xlink:href="#IBMPlexSans-2c"/>
-       <use xlink:href="#IBMPlexSans-15" transform="translate(49.09375 0)"/>
-       <use xlink:href="#IBMPlexSans-b" transform="translate(105.09375 0)"/>
-       <use xlink:href="#IBMPlexSans-f" transform="translate(157.890625 0)"/>
-       <use xlink:href="#IBMPlexSans-19" transform="translate(182.890625 0)"/>
-       <use xlink:href="#IBMPlexSans-1a" transform="translate(230.890625 0)"/>
-       <use xlink:href="#IBMPlexSans-f" transform="translate(265.984375 0)"/>
-       <use xlink:href="#IBMPlexSans-7" transform="translate(290.984375 0)"/>
-       <use xlink:href="#IBMPlexSans-3" transform="translate(341.28125 0)"/>
-       <use xlink:href="#IBMPlexSans-18" transform="translate(364.875 0)"/>
-       <use xlink:href="#IBMPlexSans-9" transform="translate(401.078125 0)"/>
-       <use xlink:href="#IBMPlexSans-b" transform="translate(455.984375 0)"/>
-       <use xlink:href="#IBMPlexSans-18" transform="translate(508.78125 0)"/>
-       <use xlink:href="#IBMPlexSans-9" transform="translate(544.984375 0)"/>
-       <use xlink:href="#IBMPlexSans-19" transform="translate(599.890625 0)"/>
-       <use xlink:href="#IBMPlexSans-19" transform="translate(648 0)"/>
-       <use xlink:href="#IBMPlexSans-f" transform="translate(696.703125 0)"/>
-       <use xlink:href="#IBMPlexSans-15" transform="translate(721.703125 0)"/>
-       <use xlink:href="#IBMPlexSans-14" transform="translate(777.703125 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-d"/>
+       <use xlink:href="#SourceSerif4-Regular-2a" transform="translate(59.59375 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-22" transform="translate(114.5 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-24" transform="translate(166.296875 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-2e" transform="translate(196.09375 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-2f" transform="translate(239.5 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-24" transform="translate(272 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-1e" transform="translate(301.796875 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-1" transform="translate(350.59375 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-2d" transform="translate(373.890625 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-20" transform="translate(415.1875 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-22" transform="translate(466.1875 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-2d" transform="translate(517.984375 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-20" transform="translate(559.28125 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-2e" transform="translate(610.28125 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-2e" transform="translate(653.6875 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-24" transform="translate(697.09375 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-2a" transform="translate(726.890625 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-29" transform="translate(781.796875 0)"/>
       </g>
      </g>
     </g>
     <g id="ytick_10">
-     <g id="line2d_22"/>
+     <g id="line2d_31"/>
+     <g id="line2d_32"/>
      <g id="text_17">
       <!-- Random forest -->
-      <g style="fill: #2350b8" transform="translate(26.060312 51.004295) scale(0.1 -0.1)">
+      <g style="fill: #1a1d23" transform="translate(25.628125 48.434063) scale(0.1 -0.1)">
        <defs>
-        <path id="IBMPlexSans-32" d="M 1133 0 
-L 595 0 
-L 595 4467 
-L 2374 4467 
-Q 2963 4467 3292 4140 
-Q 3622 3814 3622 3200 
-Q 3622 2707 3395 2390 
-Q 3168 2074 2726 1971 
-L 3750 0 
-L 3142 0 
-L 2176 1920 
-L 1133 1920 
-L 1133 0 
+        <path id="SourceSerif4-Regular-13" d="M 2054 3994 
+L 1504 3994 
+Q 1498 3571 1494 3148 
+Q 1491 2726 1491 2272 
+L 1984 2272 
+Q 2502 2272 2748 2525 
+Q 2995 2778 2995 3162 
+Q 2995 3565 2771 3779 
+Q 2547 3994 2054 3994 
 z
-M 2374 2381 
-Q 2694 2381 2870 2547 
-Q 3046 2714 3046 3021 
-L 3046 3354 
-Q 3046 3661 2870 3827 
-Q 2694 3994 2374 3994 
-L 1133 3994 
-L 1133 2381 
-L 2374 2381 
-z
-" transform="scale(0.015625)"/>
-        <path id="IBMPlexSans-8" d="M 2656 538 
-L 2630 538 
-Q 2330 -77 1664 -77 
-Q 1357 -77 1107 44 
-Q 858 166 682 390 
-Q 506 614 413 934 
-Q 320 1254 320 1651 
-Q 320 2048 413 2368 
-Q 506 2688 682 2912 
-Q 858 3136 1107 3257 
-Q 1357 3379 1664 3379 
-Q 2010 3379 2256 3228 
-Q 2502 3078 2630 2765 
-L 2656 2765 
-L 2656 4736 
-L 3168 4736 
-L 3168 0 
-L 2656 0 
-L 2656 538 
-z
-M 1805 384 
-Q 1978 384 2134 429 
-Q 2291 474 2406 560 
-Q 2522 646 2589 771 
-Q 2656 896 2656 1056 
-L 2656 2285 
-Q 2656 2419 2589 2537 
-Q 2522 2656 2406 2739 
-Q 2291 2822 2134 2870 
-Q 1978 2918 1805 2918 
-Q 1370 2918 1120 2646 
-Q 870 2374 870 1933 
-L 870 1370 
-Q 870 928 1120 656 
-Q 1370 384 1805 384 
+M 282 4026 
+L 282 4288 
+L 2074 4288 
+Q 2810 4288 3219 3993 
+Q 3629 3699 3629 3168 
+Q 3629 2797 3360 2486 
+Q 3091 2176 2547 2080 
+Q 2842 2022 3024 1833 
+Q 3206 1645 3309 1267 
+L 3584 320 
+L 4077 262 
+L 4077 0 
+Q 3981 -26 3862 -45 
+Q 3744 -64 3597 -64 
+Q 3296 -64 3145 25 
+Q 2995 115 2938 346 
+L 2682 1370 
+Q 2624 1632 2515 1763 
+Q 2406 1894 2236 1939 
+Q 2067 1984 1805 1984 
+L 1491 1984 
+Q 1491 1523 1494 1120 
+Q 1498 717 1504 333 
+L 2093 262 
+L 2093 0 
+L 282 0 
+L 282 262 
+L 870 333 
+Q 883 736 883 1152 
+Q 883 1568 883 1984 
+L 883 2298 
+Q 883 2714 883 3130 
+Q 883 3546 870 3955 
+L 282 4026 
 z
 " transform="scale(0.015625)"/>
-        <path id="IBMPlexSans-a" d="M 723 2854 
-L 186 2854 
-L 186 3302 
-L 723 3302 
-L 723 3968 
-Q 723 4314 902 4525 
-Q 1082 4736 1446 4736 
-L 1946 4736 
-L 1946 4288 
-L 1235 4288 
-L 1235 3302 
-L 1946 3302 
-L 1946 2854 
-L 1235 2854 
-L 1235 0 
-L 723 0 
-L 723 2854 
+        <path id="SourceSerif4-Regular-1f" d="M 864 1504 
+Q 864 877 1117 579 
+Q 1370 282 1754 282 
+Q 1965 282 2128 368 
+Q 2291 454 2470 653 
+L 2470 2426 
+Q 2253 2618 2080 2688 
+Q 1907 2758 1747 2758 
+Q 1510 2758 1308 2627 
+Q 1107 2496 985 2217 
+Q 864 1939 864 1504 
+z
+M 2534 -64 
+L 2490 378 
+Q 2323 160 2108 38 
+Q 1894 -83 1594 -83 
+Q 1203 -83 908 115 
+Q 614 314 451 669 
+Q 288 1024 288 1491 
+Q 288 1984 467 2349 
+Q 646 2714 953 2918 
+Q 1261 3123 1651 3123 
+Q 1875 3123 2083 3033 
+Q 2291 2944 2490 2707 
+L 2490 4154 
+L 1946 4218 
+L 1946 4448 
+L 2944 4736 
+L 3034 4685 
+L 3008 3770 
+L 3008 307 
+L 3526 230 
+L 3526 0 
+L 2534 -64 
+z
+" transform="scale(0.015625)"/>
+        <path id="SourceSerif4-Regular-21" d="M 230 0 
+L 230 230 
+L 736 320 
+Q 742 576 745 832 
+Q 749 1088 749 1344 
+L 749 2701 
+L 218 2701 
+L 218 2982 
+L 762 3053 
+Q 806 3565 905 3891 
+Q 1005 4218 1280 4474 
+Q 1472 4659 1683 4729 
+Q 1894 4800 2112 4800 
+Q 2336 4800 2509 4720 
+Q 2682 4640 2726 4454 
+Q 2720 4333 2617 4246 
+Q 2515 4160 2336 4160 
+Q 2214 4160 2105 4211 
+Q 1997 4262 1875 4358 
+L 1702 4493 
+Q 1651 4461 1606 4406 
+Q 1562 4352 1510 4282 
+Q 1389 4102 1328 3824 
+Q 1267 3546 1280 3040 
+L 2163 3040 
+L 2163 2701 
+L 1293 2701 
+L 1293 1344 
+Q 1293 1088 1296 835 
+Q 1299 582 1306 326 
+L 1882 230 
+L 1882 0 
+L 230 0 
 z
 " transform="scale(0.015625)"/>
        </defs>
-       <use xlink:href="#IBMPlexSans-32"/>
-       <use xlink:href="#IBMPlexSans-4" transform="translate(63 0)"/>
-       <use xlink:href="#IBMPlexSans-14" transform="translate(116.40625 0)"/>
-       <use xlink:href="#IBMPlexSans-8" transform="translate(173.203125 0)"/>
-       <use xlink:href="#IBMPlexSans-15" transform="translate(231.203125 0)"/>
-       <use xlink:href="#IBMPlexSans-13" transform="translate(287.203125 0)"/>
-       <use xlink:href="#IBMPlexSans-3" transform="translate(374.5 0)"/>
-       <use xlink:href="#IBMPlexSans-a" transform="translate(398.09375 0)"/>
-       <use xlink:href="#IBMPlexSans-15" transform="translate(430.09375 0)"/>
-       <use xlink:href="#IBMPlexSans-18" transform="translate(486.09375 0)"/>
-       <use xlink:href="#IBMPlexSans-9" transform="translate(522.296875 0)"/>
-       <use xlink:href="#IBMPlexSans-19" transform="translate(577.203125 0)"/>
-       <use xlink:href="#IBMPlexSans-1a" transform="translate(625.203125 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-13"/>
+       <use xlink:href="#SourceSerif4-Regular-1c" transform="translate(65.09375 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-29" transform="translate(115.5 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-1f" transform="translate(176.09375 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-2a" transform="translate(232.796875 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-28" transform="translate(287.703125 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-1" transform="translate(377.796875 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-21" transform="translate(401.09375 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-2a" transform="translate(435 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-2d" transform="translate(489.90625 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-20" transform="translate(531.203125 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-2e" transform="translate(582.203125 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-2f" transform="translate(625.609375 0)"/>
       </g>
      </g>
     </g>
    </g>
-   <g id="line2d_23">
-    <path d="M 105.387252 297.745225 
-L 137.692376 297.745225 
-" clip-path="url(#p73b8155d2f)" style="fill: none; stroke: #8a909c; stroke-width: 1.6"/>
-   </g>
-   <g id="line2d_24">
-    <path d="M 134.194333 269.896233 
-L 174.451438 269.896233 
-" clip-path="url(#p73b8155d2f)" style="fill: none; stroke: #8a909c; stroke-width: 1.6"/>
-   </g>
-   <g id="line2d_25">
-    <path d="M 147.241252 242.047241 
-L 194.535805 242.047241 
-" clip-path="url(#p73b8155d2f)" style="fill: none; stroke: #8a909c; stroke-width: 1.6"/>
-   </g>
-   <g id="line2d_26">
-    <path d="M 194.012797 214.198248 
-L 243.706518 214.198248 
-" clip-path="url(#p73b8155d2f)" style="fill: none; stroke: #8a909c; stroke-width: 1.6"/>
-   </g>
-   <g id="line2d_27">
-    <path d="M 198.945055 186.349256 
-L 248.537324 186.349256 
-" clip-path="url(#p73b8155d2f)" style="fill: none; stroke: #8a909c; stroke-width: 1.6"/>
-   </g>
-   <g id="line2d_28">
-    <path d="M 200.954834 158.500264 
-L 252.052598 158.500264 
-" clip-path="url(#p73b8155d2f)" style="fill: none; stroke: #8a909c; stroke-width: 1.6"/>
-   </g>
-   <g id="line2d_29">
-    <path d="M 211.975854 130.651272 
-L 264.392431 130.651272 
-" clip-path="url(#p73b8155d2f)" style="fill: none; stroke: #8a909c; stroke-width: 1.6"/>
-   </g>
-   <g id="line2d_30">
-    <path d="M 220.767485 102.802279 
-L 272.636451 102.802279 
-" clip-path="url(#p73b8155d2f)" style="fill: none; stroke: #8a909c; stroke-width: 1.6"/>
-   </g>
-   <g id="line2d_31">
-    <path d="M 228.960722 74.953287 
-L 281.363116 74.953287 
-" clip-path="url(#p73b8155d2f)" style="fill: none; stroke: #1a1d23; stroke-width: 1.6"/>
-   </g>
-   <g id="line2d_32">
-    <path d="M 248.563015 47.104295 
-L 301.332282 47.104295 
-" clip-path="url(#p73b8155d2f)" style="fill: none; stroke: #2350b8; stroke-width: 1.6"/>
-   </g>
    <g id="patch_3">
-    <path d="M 95.59 317.23952 
-L 311.129533 317.23952 
-" style="fill: none; stroke: #d2d6de; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+    <path d="M 94.939063 267.305511 
+L 94.939063 27.085402 
+" style="fill: none; stroke: #1a1d23; stroke-width: 0.7; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 298.919468 267.305511 
+L 298.919468 27.085402 
+" style="fill: none; stroke: #1a1d23; stroke-width: 0.7; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 94.939063 267.305511 
+L 298.919468 267.305511 
+" style="fill: none; stroke: #1a1d23; stroke-width: 0.7; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 94.939063 27.085402 
+L 298.919468 27.085402 
+" style="fill: none; stroke: #1a1d23; stroke-width: 0.7; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="LineCollection_1">
+    <path d="M 104.210899 251.13685 
+L 134.783538 251.13685 
+" clip-path="url(#pc404507c59)" style="fill: none; stroke: #1a1d23; stroke-width: 0.9"/>
    </g>
    <g id="line2d_33">
     <defs>
-     <path id="m4d69bac82e" d="M 0 3 
-C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
-C 2.683901 1.55874 3 0.795609 3 0 
-C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
-C 1.55874 -2.683901 0.795609 -3 0 -3 
-C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
-C -2.683901 -1.55874 -3 -0.795609 -3 0 
-C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
-C -1.55874 2.683901 -0.795609 3 0 3 
-z
-" style="stroke: #8a909c; stroke-width: 1.4"/>
+     <path id="macc0a10bcb" d="M 0 2.2 
+L 0 -2.2 
+" style="stroke: #1a1d23; stroke-width: 0.9"/>
     </defs>
-    <g clip-path="url(#p73b8155d2f)">
-     <use xlink:href="#m4d69bac82e" x="121.595037" y="297.745225" style="fill: #8a909c; stroke: #8a909c; stroke-width: 1.4"/>
+    <g clip-path="url(#pc404507c59)">
+     <use xlink:href="#macc0a10bcb" x="104.210899" y="251.13685" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.9"/>
     </g>
    </g>
    <g id="line2d_34">
-    <g clip-path="url(#p73b8155d2f)">
-     <use xlink:href="#m4d69bac82e" x="154.339058" y="269.896233" style="fill: #8a909c; stroke: #8a909c; stroke-width: 1.4"/>
+    <g clip-path="url(#pc404507c59)">
+     <use xlink:href="#macc0a10bcb" x="134.783538" y="251.13685" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.9"/>
     </g>
    </g>
+   <g id="LineCollection_2">
+    <path d="M 131.473092 228.038762 
+L 169.571256 228.038762 
+" clip-path="url(#pc404507c59)" style="fill: none; stroke: #1a1d23; stroke-width: 0.9"/>
+   </g>
    <g id="line2d_35">
-    <g clip-path="url(#p73b8155d2f)">
-     <use xlink:href="#m4d69bac82e" x="170.840657" y="242.047241" style="fill: #8a909c; stroke: #8a909c; stroke-width: 1.4"/>
+    <g clip-path="url(#pc404507c59)">
+     <use xlink:href="#macc0a10bcb" x="131.473092" y="228.038762" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.9"/>
     </g>
    </g>
    <g id="line2d_36">
-    <g clip-path="url(#p73b8155d2f)">
-     <use xlink:href="#m4d69bac82e" x="218.753952" y="214.198248" style="fill: #8a909c; stroke: #8a909c; stroke-width: 1.4"/>
+    <g clip-path="url(#pc404507c59)">
+     <use xlink:href="#macc0a10bcb" x="169.571256" y="228.038762" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.9"/>
     </g>
    </g>
+   <g id="LineCollection_3">
+    <path d="M 143.82032 204.940675 
+L 188.578522 204.940675 
+" clip-path="url(#pc404507c59)" style="fill: none; stroke: #1a1d23; stroke-width: 0.9"/>
+   </g>
    <g id="line2d_37">
-    <g clip-path="url(#p73b8155d2f)">
-     <use xlink:href="#m4d69bac82e" x="223.610143" y="186.349256" style="fill: #8a909c; stroke: #8a909c; stroke-width: 1.4"/>
+    <g clip-path="url(#pc404507c59)">
+     <use xlink:href="#macc0a10bcb" x="143.82032" y="204.940675" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.9"/>
     </g>
    </g>
    <g id="line2d_38">
-    <g clip-path="url(#p73b8155d2f)">
-     <use xlink:href="#m4d69bac82e" x="227.090828" y="158.500264" style="fill: #8a909c; stroke: #8a909c; stroke-width: 1.4"/>
+    <g clip-path="url(#pc404507c59)">
+     <use xlink:href="#macc0a10bcb" x="188.578522" y="204.940675" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.9"/>
     </g>
    </g>
+   <g id="LineCollection_4">
+    <path d="M 188.083562 181.842588 
+L 235.112268 181.842588 
+" clip-path="url(#pc404507c59)" style="fill: none; stroke: #1a1d23; stroke-width: 0.9"/>
+   </g>
    <g id="line2d_39">
-    <g clip-path="url(#p73b8155d2f)">
-     <use xlink:href="#m4d69bac82e" x="238.029242" y="130.651272" style="fill: #8a909c; stroke: #8a909c; stroke-width: 1.4"/>
+    <g clip-path="url(#pc404507c59)">
+     <use xlink:href="#macc0a10bcb" x="188.083562" y="181.842588" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.9"/>
     </g>
    </g>
    <g id="line2d_40">
-    <g clip-path="url(#p73b8155d2f)">
-     <use xlink:href="#m4d69bac82e" x="248.054263" y="102.802279" style="fill: #8a909c; stroke: #8a909c; stroke-width: 1.4"/>
+    <g clip-path="url(#pc404507c59)">
+     <use xlink:href="#macc0a10bcb" x="235.112268" y="181.842588" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.9"/>
     </g>
    </g>
+   <g id="LineCollection_5">
+    <path d="M 192.751309 158.7445 
+L 239.684003 158.7445 
+" clip-path="url(#pc404507c59)" style="fill: none; stroke: #1a1d23; stroke-width: 0.9"/>
+   </g>
    <g id="line2d_41">
-    <defs>
-     <path id="mb7c306eb01" d="M 0 3 
-C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
-C 2.683901 1.55874 3 0.795609 3 0 
-C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
-C 1.55874 -2.683901 0.795609 -3 0 -3 
-C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
-C -2.683901 -1.55874 -3 -0.795609 -3 0 
-C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
-C -1.55874 2.683901 -0.795609 3 0 3 
-z
-" style="stroke: #1a1d23; stroke-width: 1.4"/>
-    </defs>
-    <g clip-path="url(#p73b8155d2f)">
-     <use xlink:href="#mb7c306eb01" x="255.601959" y="74.953287" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 1.4"/>
+    <g clip-path="url(#pc404507c59)">
+     <use xlink:href="#macc0a10bcb" x="192.751309" y="158.7445" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.9"/>
     </g>
    </g>
    <g id="line2d_42">
+    <g clip-path="url(#pc404507c59)">
+     <use xlink:href="#macc0a10bcb" x="239.684003" y="158.7445" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.9"/>
+    </g>
+   </g>
+   <g id="LineCollection_6">
+    <path d="M 194.653306 135.646413 
+L 243.010758 135.646413 
+" clip-path="url(#pc404507c59)" style="fill: none; stroke: #1a1d23; stroke-width: 0.9"/>
+   </g>
+   <g id="line2d_43">
+    <g clip-path="url(#pc404507c59)">
+     <use xlink:href="#macc0a10bcb" x="194.653306" y="135.646413" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.9"/>
+    </g>
+   </g>
+   <g id="line2d_44">
+    <g clip-path="url(#pc404507c59)">
+     <use xlink:href="#macc0a10bcb" x="243.010758" y="135.646413" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.9"/>
+    </g>
+   </g>
+   <g id="LineCollection_7">
+    <path d="M 205.083282 112.548325 
+L 254.68882 112.548325 
+" clip-path="url(#pc404507c59)" style="fill: none; stroke: #1a1d23; stroke-width: 0.9"/>
+   </g>
+   <g id="line2d_45">
+    <g clip-path="url(#pc404507c59)">
+     <use xlink:href="#macc0a10bcb" x="205.083282" y="112.548325" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.9"/>
+    </g>
+   </g>
+   <g id="line2d_46">
+    <g clip-path="url(#pc404507c59)">
+     <use xlink:href="#macc0a10bcb" x="254.68882" y="112.548325" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.9"/>
+    </g>
+   </g>
+   <g id="LineCollection_8">
+    <path d="M 213.403428 89.450238 
+L 262.490723 89.450238 
+" clip-path="url(#pc404507c59)" style="fill: none; stroke: #1a1d23; stroke-width: 0.9"/>
+   </g>
+   <g id="line2d_47">
+    <g clip-path="url(#pc404507c59)">
+     <use xlink:href="#macc0a10bcb" x="213.403428" y="89.450238" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.9"/>
+    </g>
+   </g>
+   <g id="line2d_48">
+    <g clip-path="url(#pc404507c59)">
+     <use xlink:href="#macc0a10bcb" x="262.490723" y="89.450238" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.9"/>
+    </g>
+   </g>
+   <g id="LineCollection_9">
+    <path d="M 221.157271 66.352151 
+L 270.749388 66.352151 
+" clip-path="url(#pc404507c59)" style="fill: none; stroke: #1a1d23; stroke-width: 0.9"/>
+   </g>
+   <g id="line2d_49">
+    <g clip-path="url(#pc404507c59)">
+     <use xlink:href="#macc0a10bcb" x="221.157271" y="66.352151" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.9"/>
+    </g>
+   </g>
+   <g id="line2d_50">
+    <g clip-path="url(#pc404507c59)">
+     <use xlink:href="#macc0a10bcb" x="270.749388" y="66.352151" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.9"/>
+    </g>
+   </g>
+   <g id="LineCollection_10">
+    <path d="M 239.708317 43.254063 
+L 289.647631 43.254063 
+" clip-path="url(#pc404507c59)" style="fill: none; stroke: #2350b8; stroke-width: 0.9"/>
+   </g>
+   <g id="line2d_51">
     <defs>
-     <path id="m1178efc76d" d="M 0 3 
-C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
-C 2.683901 1.55874 3 0.795609 3 0 
-C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
-C 1.55874 -2.683901 0.795609 -3 0 -3 
-C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
-C -2.683901 -1.55874 -3 -0.795609 -3 0 
-C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
-C -1.55874 2.683901 -0.795609 3 0 3 
-z
-" style="stroke: #2350b8; stroke-width: 1.4"/>
+     <path id="m9960d0320b" d="M 0 2.2 
+L 0 -2.2 
+" style="stroke: #2350b8; stroke-width: 0.9"/>
     </defs>
-    <g clip-path="url(#p73b8155d2f)">
-     <use xlink:href="#m1178efc76d" x="275.034429" y="47.104295" style="fill: #2350b8; stroke: #2350b8; stroke-width: 1.4"/>
+    <g clip-path="url(#pc404507c59)">
+     <use xlink:href="#m9960d0320b" x="239.708317" y="43.254063" style="fill: #2350b8; stroke: #2350b8; stroke-width: 0.9"/>
+    </g>
+   </g>
+   <g id="line2d_52">
+    <g clip-path="url(#pc404507c59)">
+     <use xlink:href="#m9960d0320b" x="289.647631" y="43.254063" style="fill: #2350b8; stroke: #2350b8; stroke-width: 0.9"/>
     </g>
    </g>
    <g id="text_18">
-    <!-- Validation score -->
-    <g style="fill: #1a1d23" transform="translate(95.59 17.61) scale(0.115 -0.115)">
+    <!-- (a) -->
+    <g style="fill: #1a1d23" transform="translate(94.939063 18.596) scale(0.11 -0.11)">
      <defs>
-      <path id="IBMPlexSans-SmBld-36" d="M 1562 0 
-L 102 4467 
-L 966 4467 
-L 1651 2291 
-L 2048 806 
-L 2067 806 
-L 2458 2291 
-L 3142 4467 
-L 3981 4467 
-L 2522 0 
-L 1562 0 
+      <path id="SourceSerif4-Regular-1fe" d="M 1024 1779 
+Q 1024 1267 1113 822 
+Q 1203 378 1417 -80 
+Q 1632 -538 2010 -1082 
+L 1843 -1229 
+Q 1165 -595 838 153 
+Q 512 902 512 1779 
+Q 512 2656 838 3405 
+Q 1165 4154 1843 4787 
+L 2010 4640 
+Q 1632 4096 1417 3638 
+Q 1203 3181 1113 2736 
+Q 1024 2291 1024 1779 
 z
 " transform="scale(0.015625)"/>
-      <path id="IBMPlexSans-SmBld-4" d="M 2931 0 
-Q 2662 0 2505 157 
-Q 2349 314 2310 576 
-L 2272 576 
-Q 2189 250 1933 86 
-Q 1677 -77 1299 -77 
-Q 787 -77 512 192 
-Q 237 461 237 909 
-Q 237 1427 608 1680 
-Q 979 1933 1664 1933 
-L 2234 1933 
-L 2234 2176 
-Q 2234 2458 2086 2611 
-Q 1939 2765 1613 2765 
-Q 1325 2765 1149 2640 
-Q 973 2515 851 2342 
-L 365 2778 
-Q 550 3066 857 3242 
-Q 1165 3418 1670 3418 
-Q 2349 3418 2701 3110 
-Q 3053 2803 3053 2227 
-L 3053 653 
-L 3386 653 
-L 3386 0 
-L 2931 0 
-z
-M 1574 518 
-Q 1850 518 2042 640 
-Q 2234 762 2234 998 
-L 2234 1440 
-L 1709 1440 
-Q 1069 1440 1069 1030 
-L 1069 922 
-Q 1069 717 1200 617 
-Q 1331 518 1574 518 
-z
-" transform="scale(0.015625)"/>
-      <path id="IBMPlexSans-SmBld-12" d="M 1293 0 
-Q 870 0 672 211 
-Q 474 422 474 806 
-L 474 4736 
-L 1293 4736 
-L 1293 653 
-L 1734 653 
-L 1734 0 
-L 1293 0 
-z
-" transform="scale(0.015625)"/>
-      <path id="IBMPlexSans-SmBld-f" d="M 883 3827 
-Q 627 3827 515 3942 
-Q 403 4058 403 4237 
-L 403 4365 
-Q 403 4544 515 4659 
-Q 627 4774 883 4774 
-Q 1133 4774 1248 4659 
-Q 1363 4544 1363 4365 
-L 1363 4237 
-Q 1363 4058 1248 3942 
-Q 1133 3827 883 3827 
-z
-M 474 3341 
-L 1293 3341 
-L 1293 0 
-L 474 0 
-L 474 3341 
-z
-" transform="scale(0.015625)"/>
-      <path id="IBMPlexSans-SmBld-8" d="M 2547 557 
-L 2515 557 
-Q 2426 269 2176 96 
-Q 1926 -77 1594 -77 
-Q 960 -77 624 377 
-Q 288 832 288 1677 
-Q 288 2515 624 2966 
-Q 960 3418 1594 3418 
-Q 1926 3418 2176 3248 
-Q 2426 3078 2515 2790 
-L 2547 2790 
-L 2547 4736 
-L 3366 4736 
-L 3366 0 
-L 2547 0 
-L 2547 557 
-z
-M 1856 602 
-Q 2150 602 2348 742 
-Q 2547 883 2547 1146 
-L 2547 2208 
-Q 2547 2451 2348 2598 
-Q 2150 2746 1856 2746 
-Q 1536 2746 1341 2531 
-Q 1146 2317 1146 1958 
-L 1146 1382 
-Q 1146 1024 1341 813 
-Q 1536 602 1856 602 
-z
-" transform="scale(0.015625)"/>
-      <path id="IBMPlexSans-SmBld-1a" d="M 1517 0 
-Q 1094 0 873 221 
-Q 653 442 653 851 
-L 653 2688 
-L 160 2688 
-L 160 3341 
-L 416 3341 
-Q 602 3341 669 3427 
-Q 736 3514 736 3686 
-L 736 4256 
-L 1472 4256 
-L 1472 3341 
-L 2157 3341 
-L 2157 2688 
-L 1472 2688 
-L 1472 653 
-L 2106 653 
-L 2106 0 
-L 1517 0 
-z
-" transform="scale(0.015625)"/>
-      <path id="IBMPlexSans-SmBld-15" d="M 1798 -77 
-Q 1440 -77 1155 44 
-Q 870 166 668 396 
-Q 467 627 358 950 
-Q 250 1274 250 1677 
-Q 250 2080 358 2400 
-Q 467 2720 668 2947 
-Q 870 3174 1155 3296 
-Q 1440 3418 1798 3418 
-Q 2157 3418 2445 3296 
-Q 2733 3174 2934 2947 
-Q 3136 2720 3245 2400 
-Q 3354 2080 3354 1677 
-Q 3354 1274 3245 950 
-Q 3136 627 2934 396 
-Q 2733 166 2445 44 
-Q 2157 -77 1798 -77 
-z
-M 1798 582 
-Q 2125 582 2310 780 
-Q 2496 979 2496 1363 
-L 2496 1984 
-Q 2496 2362 2310 2560 
-Q 2125 2758 1798 2758 
-Q 1478 2758 1292 2560 
-Q 1107 2362 1107 1984 
-L 1107 1363 
-Q 1107 979 1292 780 
-Q 1478 582 1798 582 
-z
-" transform="scale(0.015625)"/>
-      <path id="IBMPlexSans-SmBld-14" d="M 474 0 
-L 474 3341 
-L 1293 3341 
-L 1293 2784 
-L 1325 2784 
-Q 1427 3053 1648 3235 
-Q 1869 3418 2259 3418 
-Q 2778 3418 3053 3078 
-Q 3328 2739 3328 2112 
-L 3328 0 
-L 2509 0 
-L 2509 2029 
-Q 2509 2387 2381 2566 
-Q 2253 2746 1958 2746 
-Q 1830 2746 1712 2710 
-Q 1594 2675 1501 2608 
-Q 1408 2541 1350 2441 
-Q 1293 2342 1293 2208 
-L 1293 0 
-L 474 0 
-z
-" transform="scale(0.015625)"/>
-      <path id="IBMPlexSans-SmBld-3" transform="scale(0.015625)"/>
-      <path id="IBMPlexSans-SmBld-19" d="M 1568 -77 
-Q 1088 -77 761 86 
-Q 435 250 186 538 
-L 685 1024 
-Q 870 813 1091 691 
-Q 1312 570 1600 570 
-Q 1894 570 2025 672 
-Q 2157 774 2157 954 
-Q 2157 1101 2064 1187 
-Q 1971 1274 1747 1306 
-L 1414 1350 
-Q 870 1421 585 1661 
-Q 301 1901 301 2362 
-Q 301 2605 390 2800 
-Q 480 2995 646 3132 
-Q 813 3270 1046 3344 
-Q 1280 3418 1568 3418 
-Q 1811 3418 2000 3382 
-Q 2189 3347 2342 3280 
-Q 2496 3213 2624 3113 
-Q 2752 3014 2874 2893 
-L 2394 2413 
-Q 2246 2566 2041 2668 
-Q 1837 2771 1594 2771 
-Q 1325 2771 1206 2675 
-Q 1088 2579 1088 2426 
-Q 1088 2259 1187 2172 
-Q 1286 2086 1523 2048 
-L 1862 2003 
-Q 2944 1850 2944 1018 
-Q 2944 774 2845 572 
-Q 2746 371 2566 227 
-Q 2387 83 2134 3 
-Q 1882 -77 1568 -77 
-z
-" transform="scale(0.015625)"/>
-      <path id="IBMPlexSans-SmBld-7" d="M 1792 -77 
-Q 1421 -77 1133 44 
-Q 845 166 649 396 
-Q 454 627 352 950 
-Q 250 1274 250 1677 
-Q 250 2080 352 2400 
-Q 454 2720 649 2947 
-Q 845 3174 1133 3296 
-Q 1421 3418 1792 3418 
-Q 2298 3418 2627 3194 
-Q 2957 2970 3104 2573 
-L 2432 2272 
-Q 2374 2483 2217 2620 
-Q 2061 2758 1792 2758 
-Q 1446 2758 1276 2540 
-Q 1107 2323 1107 1971 
-L 1107 1363 
-Q 1107 1011 1276 796 
-Q 1446 582 1792 582 
-Q 2086 582 2246 732 
-Q 2406 883 2496 1107 
-L 3123 806 
-Q 2957 365 2617 144 
-Q 2278 -77 1792 -77 
-z
-" transform="scale(0.015625)"/>
-      <path id="IBMPlexSans-SmBld-18" d="M 474 0 
-L 474 3341 
-L 1293 3341 
-L 1293 2650 
-L 1325 2650 
-Q 1357 2784 1424 2909 
-Q 1491 3034 1600 3130 
-Q 1709 3226 1859 3283 
-Q 2010 3341 2208 3341 
-L 2387 3341 
-L 2387 2566 
-L 2131 2566 
-Q 1715 2566 1504 2444 
-Q 1293 2323 1293 2048 
-L 1293 0 
-L 474 0 
-z
-" transform="scale(0.015625)"/>
-      <path id="IBMPlexSans-SmBld-9" d="M 1824 -77 
-Q 1453 -77 1161 48 
-Q 870 173 668 400 
-Q 467 627 358 950 
-Q 250 1274 250 1677 
-Q 250 2074 355 2394 
-Q 461 2714 659 2941 
-Q 858 3168 1146 3293 
-Q 1434 3418 1798 3418 
-Q 2189 3418 2477 3283 
-Q 2765 3149 2950 2918 
-Q 3136 2688 3229 2384 
-Q 3322 2080 3322 1734 
-L 3322 1466 
-L 1101 1466 
-L 1101 1382 
-Q 1101 1018 1305 797 
-Q 1510 576 1914 576 
-Q 2221 576 2416 704 
-Q 2611 832 2765 1030 
-L 3206 538 
-Q 3002 250 2646 86 
-Q 2291 -77 1824 -77 
-z
-M 1811 2803 
-Q 1485 2803 1293 2585 
-Q 1101 2368 1101 2022 
-L 1101 1971 
-L 2470 1971 
-L 2470 2029 
-Q 2470 2374 2300 2588 
-Q 2131 2803 1811 2803 
+      <path id="SourceSerif4-Regular-1ff" d="M 1146 1779 
+Q 1146 2291 1056 2736 
+Q 966 3181 752 3638 
+Q 538 4096 160 4640 
+L 326 4787 
+Q 1005 4154 1331 3405 
+Q 1658 2656 1658 1779 
+Q 1658 902 1331 153 
+Q 1005 -595 326 -1229 
+L 160 -1082 
+Q 538 -538 752 -80 
+Q 966 378 1056 822 
+Q 1146 1267 1146 1779 
 z
 " transform="scale(0.015625)"/>
      </defs>
-     <use xlink:href="#IBMPlexSans-SmBld-36"/>
-     <use xlink:href="#IBMPlexSans-SmBld-4" transform="translate(60.09375 0)"/>
-     <use xlink:href="#IBMPlexSans-SmBld-12" transform="translate(116 0)"/>
-     <use xlink:href="#IBMPlexSans-SmBld-f" transform="translate(145.40625 0)"/>
-     <use xlink:href="#IBMPlexSans-SmBld-8" transform="translate(173 0)"/>
-     <use xlink:href="#IBMPlexSans-SmBld-4" transform="translate(233 0)"/>
-     <use xlink:href="#IBMPlexSans-SmBld-1a" transform="translate(288.5 0)"/>
-     <use xlink:href="#IBMPlexSans-SmBld-f" transform="translate(325.90625 0)"/>
-     <use xlink:href="#IBMPlexSans-SmBld-15" transform="translate(353.5 0)"/>
-     <use xlink:href="#IBMPlexSans-SmBld-14" transform="translate(409.796875 0)"/>
-     <use xlink:href="#IBMPlexSans-SmBld-3" transform="translate(468.59375 0)"/>
-     <use xlink:href="#IBMPlexSans-SmBld-19" transform="translate(492.1875 0)"/>
-     <use xlink:href="#IBMPlexSans-SmBld-7" transform="translate(542.09375 0)"/>
-     <use xlink:href="#IBMPlexSans-SmBld-15" transform="translate(592.890625 0)"/>
-     <use xlink:href="#IBMPlexSans-SmBld-18" transform="translate(649.1875 0)"/>
-     <use xlink:href="#IBMPlexSans-SmBld-9" transform="translate(687.984375 0)"/>
+     <use xlink:href="#SourceSerif4-Regular-1fe"/>
+     <use xlink:href="#SourceSerif4-Regular-1c" transform="translate(33.90625 0)"/>
+     <use xlink:href="#SourceSerif4-Regular-1ff" transform="translate(84.8125 0)"/>
+    </g>
+   </g>
+   <g id="line2d_53">
+    <defs>
+     <path id="m9a55cdd90b" d="M 0 2 
+C 0.530406 2 1.03916 1.789267 1.414214 1.414214 
+C 1.789267 1.03916 2 0.530406 2 0 
+C 2 -0.530406 1.789267 -1.03916 1.414214 -1.414214 
+C 1.03916 -1.789267 0.530406 -2 0 -2 
+C -0.530406 -2 -1.03916 -1.789267 -1.414214 -1.414214 
+C -1.789267 -1.03916 -2 -0.530406 -2 0 
+C -2 0.530406 -1.789267 1.03916 -1.414214 1.414214 
+C -1.03916 1.789267 -0.530406 2 0 2 
+z
+" style="stroke: #1a1d23; stroke-width: 0.9"/>
+    </defs>
+    <g clip-path="url(#pc404507c59)">
+     <use xlink:href="#m9a55cdd90b" x="119.549481" y="251.13685" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.9"/>
+    </g>
+   </g>
+   <g id="line2d_54">
+    <g clip-path="url(#pc404507c59)">
+     <use xlink:href="#m9a55cdd90b" x="150.537479" y="228.038762" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.9"/>
+    </g>
+   </g>
+   <g id="line2d_55">
+    <g clip-path="url(#pc404507c59)">
+     <use xlink:href="#m9a55cdd90b" x="166.154117" y="204.940675" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.9"/>
+    </g>
+   </g>
+   <g id="line2d_56">
+    <g clip-path="url(#pc404507c59)">
+     <use xlink:href="#m9a55cdd90b" x="211.497878" y="181.842588" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.9"/>
+    </g>
+   </g>
+   <g id="line2d_57">
+    <g clip-path="url(#pc404507c59)">
+     <use xlink:href="#m9a55cdd90b" x="216.093638" y="158.7445" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.9"/>
+    </g>
+   </g>
+   <g id="line2d_58">
+    <g clip-path="url(#pc404507c59)">
+     <use xlink:href="#m9a55cdd90b" x="219.387658" y="135.646413" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.9"/>
+    </g>
+   </g>
+   <g id="line2d_59">
+    <g clip-path="url(#pc404507c59)">
+     <use xlink:href="#m9a55cdd90b" x="229.739458" y="112.548325" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.9"/>
+    </g>
+   </g>
+   <g id="line2d_60">
+    <g clip-path="url(#pc404507c59)">
+     <use xlink:href="#m9a55cdd90b" x="239.226849" y="89.450238" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.9"/>
+    </g>
+   </g>
+   <g id="line2d_61">
+    <defs>
+     <path id="m8feda80f14" d="M 0 2 
+C 0.530406 2 1.03916 1.789267 1.414214 1.414214 
+C 1.789267 1.03916 2 0.530406 2 0 
+C 2 -0.530406 1.789267 -1.03916 1.414214 -1.414214 
+C 1.03916 -1.789267 0.530406 -2 0 -2 
+C -0.530406 -2 -1.03916 -1.789267 -1.414214 -1.414214 
+C -1.789267 -1.03916 -2 -0.530406 -2 0 
+C -2 0.530406 -1.789267 1.03916 -1.414214 1.414214 
+C -1.03916 1.789267 -0.530406 2 0 2 
+z
+" style="stroke: #1a1d23; stroke-width: 0.9"/>
+    </defs>
+    <g clip-path="url(#pc404507c59)">
+     <use xlink:href="#m8feda80f14" x="246.369771" y="66.352151" style="fill: #ffffff; stroke: #1a1d23; stroke-width: 0.9"/>
+    </g>
+   </g>
+   <g id="line2d_62">
+    <defs>
+     <path id="m507220ebf5" d="M -2 2 
+L 2 2 
+L 2 -2 
+L -2 -2 
+z
+" style="stroke: #2350b8; stroke-width: 0.9; stroke-linejoin: miter"/>
+    </defs>
+    <g clip-path="url(#pc404507c59)">
+     <use xlink:href="#m507220ebf5" x="264.7601" y="43.254063" style="fill: #2350b8; stroke: #2350b8; stroke-width: 0.9; stroke-linejoin: miter"/>
     </g>
    </g>
   </g>
   <g id="axes_2">
-   <g id="patch_4">
-    <path d="M 329.48665 317.23952 
-L 545.026184 317.23952 
-L 545.026184 27.61 
-L 329.48665 27.61 
+   <g id="patch_7">
+    <path d="M 315.619115 267.305511 
+L 519.59952 267.305511 
+L 519.59952 27.085402 
+L 315.619115 27.085402 
 z
 " style="fill: #ffffff"/>
    </g>
+   <g id="line2d_63">
+    <path d="M 504.31775 267.305511 
+L 504.31775 27.085402 
+" clip-path="url(#p0f18992cd1)" style="fill: none; stroke: #1a1d23; stroke-width: 0.5; stroke-linecap: square"/>
+   </g>
    <g id="matplotlib.axis_3">
     <g id="xtick_7">
-     <g id="line2d_43">
-      <path d="M 330.49161 317.23952 
-L 330.49161 27.61 
-" clip-path="url(#paac510193e)" style="fill: none; stroke: #eceef2; stroke-width: 0.8"/>
-     </g>
-     <g id="line2d_44">
+     <g id="line2d_64">
       <g>
-       <use xlink:href="#m33bf56a69a" x="330.49161" y="317.23952" style="fill: #545a66; stroke: #545a66; stroke-width: 0.8"/>
+       <use xlink:href="#mc7664ac1be" x="316.570179" y="267.305511" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="line2d_65">
+      <g>
+       <use xlink:href="#md3b2bcc7a6" x="316.570179" y="27.085402" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.7"/>
       </g>
      </g>
      <g id="text_19">
       <!-- −0.25 -->
-      <g style="fill: #545a66" transform="translate(317.131453 331.53952) scale(0.1 -0.1)">
+      <g style="fill: #1a1d23" transform="translate(304.920179 281.165511) scale(0.1 -0.1)">
        <defs>
-        <path id="IBMPlexSans-a6" d="M 429 1734 
-L 429 2170 
-L 3411 2170 
-L 3411 1734 
-L 429 1734 
+        <path id="SourceSerif4-Regular-2c7" d="M 3213 1926 
+L 186 1926 
+L 186 2291 
+L 3213 2291 
+L 3213 1926 
 z
 " transform="scale(0.015625)"/>
-        <path id="IBMPlexSans-3f" d="M 3411 0 
-L 480 0 
-L 480 550 
-L 1939 1894 
-Q 2253 2182 2464 2505 
-Q 2675 2829 2675 3155 
-L 2675 3232 
-Q 2675 3603 2470 3833 
-Q 2266 4064 1850 4064 
-Q 1645 4064 1491 4006 
-Q 1338 3949 1226 3846 
-Q 1114 3744 1040 3606 
-Q 966 3469 922 3309 
-L 442 3494 
-Q 506 3693 618 3881 
-Q 730 4070 899 4217 
-Q 1069 4365 1309 4454 
-Q 1549 4544 1875 4544 
-Q 2202 4544 2458 4448 
-Q 2714 4352 2886 4179 
-Q 3059 4006 3152 3769 
-Q 3245 3533 3245 3245 
-Q 3245 2982 3171 2758 
-Q 3098 2534 2970 2332 
-Q 2842 2131 2659 1939 
-Q 2477 1747 2266 1555 
-L 1062 474 
-L 3411 474 
-L 3411 0 
+        <path id="SourceSerif4-Regular-1ae" d="M 313 0 
+L 313 416 
+Q 569 666 809 912 
+Q 1049 1158 1254 1376 
+Q 1734 1882 1958 2294 
+Q 2182 2707 2182 3078 
+Q 2182 3475 1974 3705 
+Q 1766 3936 1414 3936 
+Q 1350 3936 1270 3929 
+Q 1190 3923 1101 3904 
+L 979 3462 
+Q 915 3226 828 3123 
+Q 742 3021 608 3021 
+Q 505 3021 419 3078 
+Q 333 3136 281 3232 
+Q 320 3571 505 3792 
+Q 691 4013 972 4118 
+Q 1254 4224 1574 4224 
+Q 2195 4224 2476 3920 
+Q 2758 3616 2758 3136 
+Q 2758 2854 2646 2588 
+Q 2534 2323 2259 1990 
+Q 1984 1658 1491 1184 
+Q 1363 1056 1180 883 
+Q 998 710 800 525 
+L 2944 525 
+L 2944 0 
+L 313 0 
 z
 " transform="scale(0.015625)"/>
        </defs>
-       <use xlink:href="#IBMPlexSans-a6"/>
-       <use xlink:href="#IBMPlexSans-3b" transform="translate(60 0)"/>
-       <use xlink:href="#IBMPlexSans-61" transform="translate(120 0)"/>
-       <use xlink:href="#IBMPlexSans-3f" transform="translate(147.203125 0)"/>
-       <use xlink:href="#IBMPlexSans-42" transform="translate(207.203125 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-2c7"/>
+       <use xlink:href="#SourceSerif4-Regular-1ac" transform="translate(53 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-1df" transform="translate(103 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-1ae" transform="translate(133 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-1b1" transform="translate(183 0)"/>
       </g>
      </g>
     </g>
     <g id="xtick_8">
-     <g id="line2d_45">
-      <path d="M 370.168974 317.23952 
-L 370.168974 27.61 
-" clip-path="url(#paac510193e)" style="fill: none; stroke: #eceef2; stroke-width: 0.8"/>
-     </g>
-     <g id="line2d_46">
+     <g id="line2d_66">
       <g>
-       <use xlink:href="#m33bf56a69a" x="370.168974" y="317.23952" style="fill: #545a66; stroke: #545a66; stroke-width: 0.8"/>
+       <use xlink:href="#mc7664ac1be" x="354.119694" y="267.305511" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="line2d_67">
+      <g>
+       <use xlink:href="#md3b2bcc7a6" x="354.119694" y="27.085402" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.7"/>
       </g>
      </g>
      <g id="text_20">
       <!-- −0.20 -->
-      <g style="fill: #545a66" transform="translate(356.808817 331.53952) scale(0.1 -0.1)">
-       <use xlink:href="#IBMPlexSans-a6"/>
-       <use xlink:href="#IBMPlexSans-3b" transform="translate(60 0)"/>
-       <use xlink:href="#IBMPlexSans-61" transform="translate(120 0)"/>
-       <use xlink:href="#IBMPlexSans-3f" transform="translate(147.203125 0)"/>
-       <use xlink:href="#IBMPlexSans-3b" transform="translate(207.203125 0)"/>
+      <g style="fill: #1a1d23" transform="translate(342.469694 281.165511) scale(0.1 -0.1)">
+       <use xlink:href="#SourceSerif4-Regular-2c7"/>
+       <use xlink:href="#SourceSerif4-Regular-1ac" transform="translate(53 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-1df" transform="translate(103 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-1ae" transform="translate(133 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-1ac" transform="translate(183 0)"/>
       </g>
      </g>
     </g>
     <g id="xtick_9">
-     <g id="line2d_47">
-      <path d="M 409.846338 317.23952 
-L 409.846338 27.61 
-" clip-path="url(#paac510193e)" style="fill: none; stroke: #eceef2; stroke-width: 0.8"/>
-     </g>
-     <g id="line2d_48">
+     <g id="line2d_68">
       <g>
-       <use xlink:href="#m33bf56a69a" x="409.846338" y="317.23952" style="fill: #545a66; stroke: #545a66; stroke-width: 0.8"/>
+       <use xlink:href="#mc7664ac1be" x="391.669208" y="267.305511" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="line2d_69">
+      <g>
+       <use xlink:href="#md3b2bcc7a6" x="391.669208" y="27.085402" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.7"/>
       </g>
      </g>
      <g id="text_21">
       <!-- −0.15 -->
-      <g style="fill: #545a66" transform="translate(396.486181 331.53952) scale(0.1 -0.1)">
-       <use xlink:href="#IBMPlexSans-a6"/>
-       <use xlink:href="#IBMPlexSans-3b" transform="translate(60 0)"/>
-       <use xlink:href="#IBMPlexSans-61" transform="translate(120 0)"/>
-       <use xlink:href="#IBMPlexSans-3e" transform="translate(147.203125 0)"/>
-       <use xlink:href="#IBMPlexSans-42" transform="translate(207.203125 0)"/>
+      <g style="fill: #1a1d23" transform="translate(380.019208 281.165511) scale(0.1 -0.1)">
+       <use xlink:href="#SourceSerif4-Regular-2c7"/>
+       <use xlink:href="#SourceSerif4-Regular-1ac" transform="translate(53 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-1df" transform="translate(103 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-1ad" transform="translate(133 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-1b1" transform="translate(183 0)"/>
       </g>
      </g>
     </g>
     <g id="xtick_10">
-     <g id="line2d_49">
-      <path d="M 449.523702 317.23952 
-L 449.523702 27.61 
-" clip-path="url(#paac510193e)" style="fill: none; stroke: #eceef2; stroke-width: 0.8"/>
-     </g>
-     <g id="line2d_50">
+     <g id="line2d_70">
       <g>
-       <use xlink:href="#m33bf56a69a" x="449.523702" y="317.23952" style="fill: #545a66; stroke: #545a66; stroke-width: 0.8"/>
+       <use xlink:href="#mc7664ac1be" x="429.218722" y="267.305511" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="line2d_71">
+      <g>
+       <use xlink:href="#md3b2bcc7a6" x="429.218722" y="27.085402" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.7"/>
       </g>
      </g>
      <g id="text_22">
       <!-- −0.10 -->
-      <g style="fill: #545a66" transform="translate(436.163545 331.53952) scale(0.1 -0.1)">
-       <use xlink:href="#IBMPlexSans-a6"/>
-       <use xlink:href="#IBMPlexSans-3b" transform="translate(60 0)"/>
-       <use xlink:href="#IBMPlexSans-61" transform="translate(120 0)"/>
-       <use xlink:href="#IBMPlexSans-3e" transform="translate(147.203125 0)"/>
-       <use xlink:href="#IBMPlexSans-3b" transform="translate(207.203125 0)"/>
+      <g style="fill: #1a1d23" transform="translate(417.568722 281.165511) scale(0.1 -0.1)">
+       <use xlink:href="#SourceSerif4-Regular-2c7"/>
+       <use xlink:href="#SourceSerif4-Regular-1ac" transform="translate(53 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-1df" transform="translate(103 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-1ad" transform="translate(133 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-1ac" transform="translate(183 0)"/>
       </g>
      </g>
     </g>
     <g id="xtick_11">
-     <g id="line2d_51">
-      <path d="M 489.201065 317.23952 
-L 489.201065 27.61 
-" clip-path="url(#paac510193e)" style="fill: none; stroke: #eceef2; stroke-width: 0.8"/>
-     </g>
-     <g id="line2d_52">
+     <g id="line2d_72">
       <g>
-       <use xlink:href="#m33bf56a69a" x="489.201065" y="317.23952" style="fill: #545a66; stroke: #545a66; stroke-width: 0.8"/>
+       <use xlink:href="#mc7664ac1be" x="466.768236" y="267.305511" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="line2d_73">
+      <g>
+       <use xlink:href="#md3b2bcc7a6" x="466.768236" y="27.085402" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.7"/>
       </g>
      </g>
      <g id="text_23">
       <!-- −0.05 -->
-      <g style="fill: #545a66" transform="translate(475.840909 331.53952) scale(0.1 -0.1)">
-       <use xlink:href="#IBMPlexSans-a6"/>
-       <use xlink:href="#IBMPlexSans-3b" transform="translate(60 0)"/>
-       <use xlink:href="#IBMPlexSans-61" transform="translate(120 0)"/>
-       <use xlink:href="#IBMPlexSans-3b" transform="translate(147.203125 0)"/>
-       <use xlink:href="#IBMPlexSans-42" transform="translate(207.203125 0)"/>
+      <g style="fill: #1a1d23" transform="translate(455.118236 281.165511) scale(0.1 -0.1)">
+       <use xlink:href="#SourceSerif4-Regular-2c7"/>
+       <use xlink:href="#SourceSerif4-Regular-1ac" transform="translate(53 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-1df" transform="translate(103 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-1ac" transform="translate(133 0)"/>
+       <use xlink:href="#SourceSerif4-Regular-1b1" transform="translate(183 0)"/>
       </g>
      </g>
     </g>
     <g id="xtick_12">
-     <g id="line2d_53">
-      <path d="M 528.878429 317.23952 
-L 528.878429 27.61 
-" clip-path="url(#paac510193e)" style="fill: none; stroke: #eceef2; stroke-width: 0.8"/>
-     </g>
-     <g id="line2d_54">
+     <g id="line2d_74">
       <g>
-       <use xlink:href="#m33bf56a69a" x="528.878429" y="317.23952" style="fill: #545a66; stroke: #545a66; stroke-width: 0.8"/>
+       <use xlink:href="#mc7664ac1be" x="504.31775" y="267.305511" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="line2d_75">
+      <g>
+       <use xlink:href="#md3b2bcc7a6" x="504.31775" y="27.085402" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.7"/>
       </g>
      </g>
      <g id="text_24">
       <!-- 0 -->
-      <g style="fill: #545a66" transform="translate(525.878429 331.53952) scale(0.1 -0.1)">
-       <use xlink:href="#IBMPlexSans-3b"/>
+      <g style="fill: #1a1d23" transform="translate(501.81775 281.165511) scale(0.1 -0.1)">
+       <use xlink:href="#SourceSerif4-Regular-1ac"/>
       </g>
      </g>
     </g>
     <g id="text_25">
      <!-- Difference from random forest -->
-     <g style="fill: #545a66" transform="translate(366.034425 345.92952) scale(0.105 -0.105)">
-      <use xlink:href="#IBMPlexSans-24"/>
-      <use xlink:href="#IBMPlexSans-f" transform="translate(67.09375 0)"/>
-      <use xlink:href="#IBMPlexSans-a" transform="translate(92.09375 0)"/>
-      <use xlink:href="#IBMPlexSans-a" transform="translate(124.5 0)"/>
-      <use xlink:href="#IBMPlexSans-9" transform="translate(156.5 0)"/>
-      <use xlink:href="#IBMPlexSans-18" transform="translate(211.40625 0)"/>
-      <use xlink:href="#IBMPlexSans-9" transform="translate(247.609375 0)"/>
-      <use xlink:href="#IBMPlexSans-14" transform="translate(302.515625 0)"/>
-      <use xlink:href="#IBMPlexSans-7" transform="translate(359.3125 0)"/>
-      <use xlink:href="#IBMPlexSans-9" transform="translate(409.015625 0)"/>
-      <use xlink:href="#IBMPlexSans-3" transform="translate(463.921875 0)"/>
-      <use xlink:href="#IBMPlexSans-a" transform="translate(487.515625 0)"/>
-      <use xlink:href="#IBMPlexSans-18" transform="translate(519.921875 0)"/>
-      <use xlink:href="#IBMPlexSans-15" transform="translate(556.125 0)"/>
-      <use xlink:href="#IBMPlexSans-13" transform="translate(612.125 0)"/>
-      <use xlink:href="#IBMPlexSans-3" transform="translate(699.421875 0)"/>
-      <use xlink:href="#IBMPlexSans-18" transform="translate(723.015625 0)"/>
-      <use xlink:href="#IBMPlexSans-4" transform="translate(759.3125 0)"/>
-      <use xlink:href="#IBMPlexSans-14" transform="translate(812.71875 0)"/>
-      <use xlink:href="#IBMPlexSans-8" transform="translate(869.515625 0)"/>
-      <use xlink:href="#IBMPlexSans-15" transform="translate(927.515625 0)"/>
-      <use xlink:href="#IBMPlexSans-13" transform="translate(983.515625 0)"/>
-      <use xlink:href="#IBMPlexSans-3" transform="translate(1070.8125 0)"/>
-      <use xlink:href="#IBMPlexSans-a" transform="translate(1094.40625 0)"/>
-      <use xlink:href="#IBMPlexSans-15" transform="translate(1126.40625 0)"/>
-      <use xlink:href="#IBMPlexSans-18" transform="translate(1182.40625 0)"/>
-      <use xlink:href="#IBMPlexSans-9" transform="translate(1218.609375 0)"/>
-      <use xlink:href="#IBMPlexSans-19" transform="translate(1273.515625 0)"/>
-      <use xlink:href="#IBMPlexSans-1a" transform="translate(1321.515625 0)"/>
+     <g style="fill: #1a1d23" transform="translate(342.187989 299.911511) scale(0.11 -0.11)">
+      <defs>
+       <path id="SourceSerif4-Regular-1a5" d="M 230 0 
+L 230 230 
+L 736 320 
+Q 742 576 745 832 
+Q 749 1088 749 1344 
+L 749 2701 
+L 218 2701 
+L 218 2982 
+L 762 3053 
+Q 806 3565 905 3885 
+Q 1005 4205 1242 4442 
+Q 1446 4646 1667 4723 
+Q 1888 4800 2106 4800 
+Q 2336 4800 2505 4720 
+Q 2675 4640 2726 4454 
+Q 2720 4333 2614 4246 
+Q 2509 4160 2336 4160 
+Q 2214 4160 2102 4214 
+Q 1990 4269 1875 4365 
+L 1696 4499 
+Q 1677 4486 1654 4467 
+Q 1632 4448 1606 4422 
+Q 1440 4256 1353 3917 
+Q 1267 3578 1280 3040 
+L 2598 3040 
+L 2707 3053 
+Q 2752 3565 2851 3891 
+Q 2950 4218 3226 4474 
+Q 3418 4659 3629 4729 
+Q 3840 4800 4058 4800 
+Q 4282 4800 4454 4720 
+Q 4627 4640 4672 4454 
+Q 4666 4333 4563 4246 
+Q 4461 4160 4282 4160 
+Q 4160 4160 4051 4211 
+Q 3942 4262 3821 4358 
+L 3648 4493 
+Q 3597 4461 3552 4406 
+Q 3507 4352 3456 4282 
+Q 3334 4102 3273 3824 
+Q 3213 3546 3226 3040 
+L 4109 3040 
+L 4109 2701 
+L 3238 2701 
+L 3238 1344 
+Q 3238 1088 3241 835 
+Q 3245 582 3251 326 
+L 3827 230 
+L 3827 0 
+L 2176 0 
+L 2176 230 
+L 2682 320 
+Q 2688 576 2691 832 
+Q 2694 1088 2694 1344 
+L 2694 2701 
+L 1293 2701 
+L 1293 1344 
+Q 1293 1088 1296 835 
+Q 1299 582 1306 326 
+L 1875 230 
+L 1875 0 
+L 230 0 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#SourceSerif4-Regular-5"/>
+      <use xlink:href="#SourceSerif4-Regular-24" transform="translate(71 0)"/>
+      <use xlink:href="#SourceSerif4-Regular-1a5" transform="translate(100.796875 0)"/>
+      <use xlink:href="#SourceSerif4-Regular-20" transform="translate(165.09375 0)"/>
+      <use xlink:href="#SourceSerif4-Regular-2d" transform="translate(216.09375 0)"/>
+      <use xlink:href="#SourceSerif4-Regular-20" transform="translate(257.390625 0)"/>
+      <use xlink:href="#SourceSerif4-Regular-29" transform="translate(308.390625 0)"/>
+      <use xlink:href="#SourceSerif4-Regular-1e" transform="translate(368.984375 0)"/>
+      <use xlink:href="#SourceSerif4-Regular-20" transform="translate(417.78125 0)"/>
+      <use xlink:href="#SourceSerif4-Regular-1" transform="translate(468.78125 0)"/>
+      <use xlink:href="#SourceSerif4-Regular-21" transform="translate(492.078125 0)"/>
+      <use xlink:href="#SourceSerif4-Regular-2d" transform="translate(527.484375 0)"/>
+      <use xlink:href="#SourceSerif4-Regular-2a" transform="translate(568.78125 0)"/>
+      <use xlink:href="#SourceSerif4-Regular-28" transform="translate(623.6875 0)"/>
+      <use xlink:href="#SourceSerif4-Regular-1" transform="translate(713.78125 0)"/>
+      <use xlink:href="#SourceSerif4-Regular-2d" transform="translate(737.078125 0)"/>
+      <use xlink:href="#SourceSerif4-Regular-1c" transform="translate(778.28125 0)"/>
+      <use xlink:href="#SourceSerif4-Regular-29" transform="translate(828.6875 0)"/>
+      <use xlink:href="#SourceSerif4-Regular-1f" transform="translate(889.28125 0)"/>
+      <use xlink:href="#SourceSerif4-Regular-2a" transform="translate(945.984375 0)"/>
+      <use xlink:href="#SourceSerif4-Regular-28" transform="translate(1000.890625 0)"/>
+      <use xlink:href="#SourceSerif4-Regular-1" transform="translate(1090.984375 0)"/>
+      <use xlink:href="#SourceSerif4-Regular-21" transform="translate(1114.28125 0)"/>
+      <use xlink:href="#SourceSerif4-Regular-2a" transform="translate(1148.1875 0)"/>
+      <use xlink:href="#SourceSerif4-Regular-2d" transform="translate(1203.09375 0)"/>
+      <use xlink:href="#SourceSerif4-Regular-20" transform="translate(1244.390625 0)"/>
+      <use xlink:href="#SourceSerif4-Regular-2e" transform="translate(1295.390625 0)"/>
+      <use xlink:href="#SourceSerif4-Regular-2f" transform="translate(1338.796875 0)"/>
      </g>
     </g>
    </g>
    <g id="matplotlib.axis_4">
     <g id="ytick_11">
-     <g id="line2d_55"/>
+     <g id="line2d_76"/>
+     <g id="line2d_77"/>
     </g>
     <g id="ytick_12">
-     <g id="line2d_56"/>
+     <g id="line2d_78"/>
+     <g id="line2d_79"/>
     </g>
     <g id="ytick_13">
-     <g id="line2d_57"/>
+     <g id="line2d_80"/>
+     <g id="line2d_81"/>
     </g>
     <g id="ytick_14">
-     <g id="line2d_58"/>
+     <g id="line2d_82"/>
+     <g id="line2d_83"/>
     </g>
     <g id="ytick_15">
-     <g id="line2d_59"/>
+     <g id="line2d_84"/>
+     <g id="line2d_85"/>
     </g>
     <g id="ytick_16">
-     <g id="line2d_60"/>
+     <g id="line2d_86"/>
+     <g id="line2d_87"/>
     </g>
     <g id="ytick_17">
-     <g id="line2d_61"/>
+     <g id="line2d_88"/>
+     <g id="line2d_89"/>
     </g>
     <g id="ytick_18">
-     <g id="line2d_62"/>
+     <g id="line2d_90"/>
+     <g id="line2d_91"/>
     </g>
     <g id="ytick_19">
-     <g id="line2d_63"/>
+     <g id="line2d_92"/>
+     <g id="line2d_93"/>
     </g>
     <g id="ytick_20">
-     <g id="line2d_64"/>
+     <g id="line2d_94"/>
+     <g id="line2d_95"/>
     </g>
    </g>
-   <g id="line2d_65">
-    <path d="M 528.878429 317.23952 
-L 528.878429 27.61 
-" clip-path="url(#paac510193e)" style="fill: none; stroke: #545a66; stroke-width: 0.9"/>
+   <g id="patch_8">
+    <path d="M 315.619115 267.305511 
+L 315.619115 27.085402 
+" style="fill: none; stroke: #1a1d23; stroke-width: 0.7; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="line2d_66">
-    <path d="M 339.283902 297.745225 
-L 396.54217 297.745225 
-" clip-path="url(#paac510193e)" style="fill: none; stroke: #8a909c; stroke-width: 1.6"/>
+   <g id="patch_9">
+    <path d="M 519.59952 267.305511 
+L 519.59952 27.085402 
+" style="fill: none; stroke: #1a1d23; stroke-width: 0.7; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="line2d_67">
-    <path d="M 374.394865 269.896233 
-L 429.833563 269.896233 
-" clip-path="url(#paac510193e)" style="fill: none; stroke: #8a909c; stroke-width: 1.6"/>
+   <g id="patch_10">
+    <path d="M 315.619115 267.305511 
+L 519.59952 267.305511 
+" style="fill: none; stroke: #1a1d23; stroke-width: 0.7; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="line2d_68">
-    <path d="M 385.497131 242.047241 
-L 453.264327 242.047241 
-" clip-path="url(#paac510193e)" style="fill: none; stroke: #8a909c; stroke-width: 1.6"/>
+   <g id="patch_11">
+    <path d="M 315.619115 27.085402 
+L 519.59952 27.085402 
+" style="fill: none; stroke: #1a1d23; stroke-width: 0.7; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="line2d_69">
-    <path d="M 442.990212 214.198248 
-L 497.548494 214.198248 
-" clip-path="url(#paac510193e)" style="fill: none; stroke: #8a909c; stroke-width: 1.6"/>
+   <g id="LineCollection_11">
+    <path d="M 324.890951 251.13685 
+L 379.078526 251.13685 
+" clip-path="url(#p0f18992cd1)" style="fill: none; stroke: #1a1d23; stroke-width: 0.9"/>
    </g>
-   <g id="line2d_70">
-    <path d="M 445.497237 186.349256 
-L 507.21797 186.349256 
-" clip-path="url(#paac510193e)" style="fill: none; stroke: #8a909c; stroke-width: 1.6"/>
-   </g>
-   <g id="line2d_71">
-    <path d="M 448.062022 158.500264 
-L 508.957657 158.500264 
-" clip-path="url(#paac510193e)" style="fill: none; stroke: #8a909c; stroke-width: 1.6"/>
-   </g>
-   <g id="line2d_72">
-    <path d="M 462.379216 130.651272 
-L 519.583667 130.651272 
-" clip-path="url(#paac510193e)" style="fill: none; stroke: #8a909c; stroke-width: 1.6"/>
-   </g>
-   <g id="line2d_73">
-    <path d="M 472.214313 102.802279 
-L 526.735214 102.802279 
-" clip-path="url(#paac510193e)" style="fill: none; stroke: #8a909c; stroke-width: 1.6"/>
-   </g>
-   <g id="line2d_74">
-    <path d="M 481.981086 74.953287 
-L 535.228932 74.953287 
-" clip-path="url(#paac510193e)" style="fill: none; stroke: #1a1d23; stroke-width: 1.6"/>
-   </g>
-   <g id="patch_5">
-    <path d="M 329.48665 317.23952 
-L 545.026184 317.23952 
-" style="fill: none; stroke: #d2d6de; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
-   </g>
-   <g id="line2d_75">
-    <g clip-path="url(#paac510193e)">
-     <use xlink:href="#m4d69bac82e" x="367.799365" y="297.745225" style="fill: #8a909c; stroke: #8a909c; stroke-width: 1.4"/>
+   <g id="line2d_96">
+    <g clip-path="url(#p0f18992cd1)">
+     <use xlink:href="#macc0a10bcb" x="324.890951" y="251.13685" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.9"/>
     </g>
    </g>
-   <g id="line2d_76">
-    <g clip-path="url(#paac510193e)">
-     <use xlink:href="#m4d69bac82e" x="402.173695" y="269.896233" style="fill: #8a909c; stroke: #8a909c; stroke-width: 1.4"/>
+   <g id="line2d_97">
+    <g clip-path="url(#p0f18992cd1)">
+     <use xlink:href="#macc0a10bcb" x="379.078526" y="251.13685" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.9"/>
     </g>
    </g>
-   <g id="line2d_77">
-    <g clip-path="url(#paac510193e)">
-     <use xlink:href="#m4d69bac82e" x="419.4969" y="242.047241" style="fill: #8a909c; stroke: #8a909c; stroke-width: 1.4"/>
+   <g id="LineCollection_12">
+    <path d="M 358.118956 228.038762 
+L 410.584543 228.038762 
+" clip-path="url(#p0f18992cd1)" style="fill: none; stroke: #1a1d23; stroke-width: 0.9"/>
+   </g>
+   <g id="line2d_98">
+    <g clip-path="url(#p0f18992cd1)">
+     <use xlink:href="#macc0a10bcb" x="358.118956" y="228.038762" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.9"/>
     </g>
    </g>
-   <g id="line2d_78">
-    <g clip-path="url(#paac510193e)">
-     <use xlink:href="#m4d69bac82e" x="469.795774" y="214.198248" style="fill: #8a909c; stroke: #8a909c; stroke-width: 1.4"/>
+   <g id="line2d_99">
+    <g clip-path="url(#p0f18992cd1)">
+     <use xlink:href="#macc0a10bcb" x="410.584543" y="228.038762" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.9"/>
     </g>
    </g>
-   <g id="line2d_79">
-    <g clip-path="url(#paac510193e)">
-     <use xlink:href="#m4d69bac82e" x="474.893753" y="186.349256" style="fill: #8a909c; stroke: #8a909c; stroke-width: 1.4"/>
+   <g id="LineCollection_13">
+    <path d="M 368.62582 204.940675 
+L 432.758742 204.940675 
+" clip-path="url(#p0f18992cd1)" style="fill: none; stroke: #1a1d23; stroke-width: 0.9"/>
+   </g>
+   <g id="line2d_100">
+    <g clip-path="url(#p0f18992cd1)">
+     <use xlink:href="#macc0a10bcb" x="368.62582" y="204.940675" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.9"/>
     </g>
    </g>
-   <g id="line2d_80">
-    <g clip-path="url(#paac510193e)">
-     <use xlink:href="#m4d69bac82e" x="478.54774" y="158.500264" style="fill: #8a909c; stroke: #8a909c; stroke-width: 1.4"/>
+   <g id="line2d_101">
+    <g clip-path="url(#p0f18992cd1)">
+     <use xlink:href="#macc0a10bcb" x="432.758742" y="204.940675" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.9"/>
     </g>
    </g>
-   <g id="line2d_81">
-    <g clip-path="url(#paac510193e)">
-     <use xlink:href="#m4d69bac82e" x="490.030772" y="130.651272" style="fill: #8a909c; stroke: #8a909c; stroke-width: 1.4"/>
+   <g id="LineCollection_14">
+    <path d="M 423.035616 181.842588 
+L 474.668002 181.842588 
+" clip-path="url(#p0f18992cd1)" style="fill: none; stroke: #1a1d23; stroke-width: 0.9"/>
+   </g>
+   <g id="line2d_102">
+    <g clip-path="url(#p0f18992cd1)">
+     <use xlink:href="#macc0a10bcb" x="423.035616" y="181.842588" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.9"/>
     </g>
    </g>
-   <g id="line2d_82">
-    <g clip-path="url(#paac510193e)">
-     <use xlink:href="#m4d69bac82e" x="500.554934" y="102.802279" style="fill: #8a909c; stroke: #8a909c; stroke-width: 1.4"/>
+   <g id="line2d_103">
+    <g clip-path="url(#p0f18992cd1)">
+     <use xlink:href="#macc0a10bcb" x="474.668002" y="181.842588" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.9"/>
     </g>
    </g>
-   <g id="line2d_83">
-    <g clip-path="url(#paac510193e)">
-     <use xlink:href="#mb7c306eb01" x="508.478427" y="74.953287" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 1.4"/>
+   <g id="LineCollection_15">
+    <path d="M 425.408192 158.7445 
+L 483.818915 158.7445 
+" clip-path="url(#p0f18992cd1)" style="fill: none; stroke: #1a1d23; stroke-width: 0.9"/>
+   </g>
+   <g id="line2d_104">
+    <g clip-path="url(#p0f18992cd1)">
+     <use xlink:href="#macc0a10bcb" x="425.408192" y="158.7445" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.9"/>
+    </g>
+   </g>
+   <g id="line2d_105">
+    <g clip-path="url(#p0f18992cd1)">
+     <use xlink:href="#macc0a10bcb" x="483.818915" y="158.7445" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.9"/>
+    </g>
+   </g>
+   <g id="LineCollection_16">
+    <path d="M 427.835431 135.646413 
+L 485.465305 135.646413 
+" clip-path="url(#p0f18992cd1)" style="fill: none; stroke: #1a1d23; stroke-width: 0.9"/>
+   </g>
+   <g id="line2d_106">
+    <g clip-path="url(#p0f18992cd1)">
+     <use xlink:href="#macc0a10bcb" x="427.835431" y="135.646413" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.9"/>
+    </g>
+   </g>
+   <g id="line2d_107">
+    <g clip-path="url(#p0f18992cd1)">
+     <use xlink:href="#macc0a10bcb" x="485.465305" y="135.646413" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.9"/>
+    </g>
+   </g>
+   <g id="LineCollection_17">
+    <path d="M 441.384811 112.548325 
+L 495.521455 112.548325 
+" clip-path="url(#p0f18992cd1)" style="fill: none; stroke: #1a1d23; stroke-width: 0.9"/>
+   </g>
+   <g id="line2d_108">
+    <g clip-path="url(#p0f18992cd1)">
+     <use xlink:href="#macc0a10bcb" x="441.384811" y="112.548325" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.9"/>
+    </g>
+   </g>
+   <g id="line2d_109">
+    <g clip-path="url(#p0f18992cd1)">
+     <use xlink:href="#macc0a10bcb" x="495.521455" y="112.548325" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.9"/>
+    </g>
+   </g>
+   <g id="LineCollection_18">
+    <path d="M 450.692463 89.450238 
+L 502.289473 89.450238 
+" clip-path="url(#p0f18992cd1)" style="fill: none; stroke: #1a1d23; stroke-width: 0.9"/>
+   </g>
+   <g id="line2d_110">
+    <g clip-path="url(#p0f18992cd1)">
+     <use xlink:href="#macc0a10bcb" x="450.692463" y="89.450238" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.9"/>
+    </g>
+   </g>
+   <g id="line2d_111">
+    <g clip-path="url(#p0f18992cd1)">
+     <use xlink:href="#macc0a10bcb" x="502.289473" y="89.450238" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.9"/>
+    </g>
+   </g>
+   <g id="LineCollection_19">
+    <path d="M 459.935455 66.352151 
+L 510.327683 66.352151 
+" clip-path="url(#p0f18992cd1)" style="fill: none; stroke: #1a1d23; stroke-width: 0.9"/>
+   </g>
+   <g id="line2d_112">
+    <g clip-path="url(#p0f18992cd1)">
+     <use xlink:href="#macc0a10bcb" x="459.935455" y="66.352151" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.9"/>
+    </g>
+   </g>
+   <g id="line2d_113">
+    <g clip-path="url(#p0f18992cd1)">
+     <use xlink:href="#macc0a10bcb" x="510.327683" y="66.352151" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.9"/>
     </g>
    </g>
    <g id="text_26">
-    <!-- Reference -->
-    <g style="fill: #2350b8" transform="translate(535.226808 49.764295) scale(0.095 -0.095)">
-     <use xlink:href="#IBMPlexSans-32"/>
-     <use xlink:href="#IBMPlexSans-9" transform="translate(62.5 0)"/>
-     <use xlink:href="#IBMPlexSans-a" transform="translate(117.40625 0)"/>
-     <use xlink:href="#IBMPlexSans-9" transform="translate(149.40625 0)"/>
-     <use xlink:href="#IBMPlexSans-18" transform="translate(204.3125 0)"/>
-     <use xlink:href="#IBMPlexSans-9" transform="translate(240.515625 0)"/>
-     <use xlink:href="#IBMPlexSans-14" transform="translate(295.421875 0)"/>
-     <use xlink:href="#IBMPlexSans-7" transform="translate(352.21875 0)"/>
-     <use xlink:href="#IBMPlexSans-9" transform="translate(401.921875 0)"/>
+    <!-- Hollow: interval includes 0 -->
+    <g style="fill: #8a909c" transform="translate(321.738527 43.616005) scale(0.09 -0.09)">
+     <defs>
+      <path id="SourceSerif4-Regular-9" d="M 2957 4026 
+L 2957 4288 
+L 4762 4288 
+L 4762 4026 
+L 4173 3955 
+Q 4166 3546 4163 3130 
+Q 4160 2714 4160 2298 
+L 4160 1984 
+Q 4160 1574 4163 1161 
+Q 4166 749 4173 333 
+L 4762 262 
+L 4762 0 
+L 2957 0 
+L 2957 262 
+L 3546 333 
+Q 3558 742 3558 1168 
+Q 3558 1594 3558 2042 
+L 1491 2042 
+Q 1491 1555 1494 1139 
+Q 1498 723 1504 326 
+L 2086 262 
+L 2086 0 
+L 282 0 
+L 282 262 
+L 870 333 
+Q 883 736 883 1152 
+Q 883 1568 883 1984 
+L 883 2298 
+Q 883 2714 883 3130 
+Q 883 3546 870 3955 
+L 282 4026 
+L 282 4288 
+L 2086 4288 
+L 2086 4026 
+L 1504 3962 
+Q 1498 3552 1494 3139 
+Q 1491 2726 1491 2342 
+L 3558 2342 
+Q 3558 2765 3558 3165 
+Q 3558 3565 3546 3955 
+L 2957 4026 
+z
+" transform="scale(0.015625)"/>
+      <path id="SourceSerif4-Regular-32" d="M 3654 2790 
+L 3654 3040 
+L 4826 3040 
+L 4826 2790 
+L 4480 2707 
+L 3546 -38 
+L 3309 -38 
+L 2477 2234 
+L 1632 -38 
+L 1395 -38 
+L 365 2726 
+L 0 2790 
+L 0 3040 
+L 1459 3040 
+L 1459 2790 
+L 960 2714 
+L 1619 755 
+L 2336 2714 
+L 1862 2790 
+L 1862 3040 
+L 3277 3040 
+L 3277 2790 
+L 2803 2707 
+L 3526 755 
+L 4128 2701 
+L 3654 2790 
+z
+" transform="scale(0.015625)"/>
+      <path id="SourceSerif4-Regular-1e1" d="M 960 -83 
+Q 768 -83 637 51 
+Q 506 186 506 371 
+Q 506 563 637 697 
+Q 768 832 960 832 
+Q 1152 832 1283 697 
+Q 1414 563 1414 371 
+Q 1414 186 1283 51 
+Q 1152 -83 960 -83 
+z
+M 960 2061 
+Q 768 2061 637 2195 
+Q 506 2330 506 2515 
+Q 506 2707 637 2841 
+Q 768 2976 960 2976 
+Q 1152 2976 1283 2841 
+Q 1414 2707 1414 2515 
+Q 1414 2330 1283 2195 
+Q 1152 2061 960 2061 
+z
+" transform="scale(0.015625)"/>
+      <path id="SourceSerif4-Regular-31" d="M 1958 2790 
+L 1958 3040 
+L 3174 3040 
+L 3174 2790 
+L 2822 2707 
+L 1786 -38 
+L 1510 -38 
+L 346 2726 
+L 0 2790 
+L 0 3040 
+L 1549 3040 
+L 1549 2790 
+L 986 2707 
+L 1766 659 
+L 2477 2701 
+L 1958 2790 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#SourceSerif4-Regular-9"/>
+     <use xlink:href="#SourceSerif4-Regular-2a" transform="translate(76.796875 0)"/>
+     <use xlink:href="#SourceSerif4-Regular-27" transform="translate(130.703125 0)"/>
+     <use xlink:href="#SourceSerif4-Regular-27" transform="translate(160.5 0)"/>
+     <use xlink:href="#SourceSerif4-Regular-2a" transform="translate(190.296875 0)"/>
+     <use xlink:href="#SourceSerif4-Regular-32" transform="translate(245.203125 0)"/>
+     <use xlink:href="#SourceSerif4-Regular-1e1" transform="translate(321.609375 0)"/>
+     <use xlink:href="#SourceSerif4-Regular-1" transform="translate(351.609375 0)"/>
+     <use xlink:href="#SourceSerif4-Regular-24" transform="translate(374.90625 0)"/>
+     <use xlink:href="#SourceSerif4-Regular-29" transform="translate(404.703125 0)"/>
+     <use xlink:href="#SourceSerif4-Regular-2f" transform="translate(464.796875 0)"/>
+     <use xlink:href="#SourceSerif4-Regular-20" transform="translate(497.296875 0)"/>
+     <use xlink:href="#SourceSerif4-Regular-2d" transform="translate(548.296875 0)"/>
+     <use xlink:href="#SourceSerif4-Regular-31" transform="translate(591.59375 0)"/>
+     <use xlink:href="#SourceSerif4-Regular-1c" transform="translate(640.5 0)"/>
+     <use xlink:href="#SourceSerif4-Regular-27" transform="translate(691.40625 0)"/>
+     <use xlink:href="#SourceSerif4-Regular-1" transform="translate(721.203125 0)"/>
+     <use xlink:href="#SourceSerif4-Regular-24" transform="translate(744.5 0)"/>
+     <use xlink:href="#SourceSerif4-Regular-29" transform="translate(774.296875 0)"/>
+     <use xlink:href="#SourceSerif4-Regular-1e" transform="translate(834.890625 0)"/>
+     <use xlink:href="#SourceSerif4-Regular-27" transform="translate(882.59375 0)"/>
+     <use xlink:href="#SourceSerif4-Regular-30" transform="translate(911.390625 0)"/>
+     <use xlink:href="#SourceSerif4-Regular-1f" transform="translate(968.6875 0)"/>
+     <use xlink:href="#SourceSerif4-Regular-20" transform="translate(1025.390625 0)"/>
+     <use xlink:href="#SourceSerif4-Regular-2e" transform="translate(1076.390625 0)"/>
+     <use xlink:href="#SourceSerif4-Regular-1" transform="translate(1119.796875 0)"/>
+     <use xlink:href="#SourceSerif4-Regular-1ac" transform="translate(1143.09375 0)"/>
     </g>
    </g>
    <g id="text_27">
-    <!-- Dark: gap not distinguishable -->
-    <g style="fill: #545a66" transform="translate(335.952836 44.074745) scale(0.09 -0.09)">
+    <!-- (b) -->
+    <g style="fill: #1a1d23" transform="translate(315.619115 18.596) scale(0.11 -0.11)">
      <defs>
-      <path id="IBMPlexSans-11" d="M 544 4736 
-L 1056 4736 
-L 1056 1734 
-L 1082 1734 
-L 1587 2298 
-L 2522 3302 
-L 3142 3302 
-L 1920 1997 
-L 3264 0 
-L 2643 0 
-L 1549 1683 
-L 1056 1178 
-L 1056 0 
-L 544 0 
-L 544 4736 
+      <path id="SourceSerif4-Regular-1d" d="M 192 0 
+L 192 230 
+L 672 314 
+Q 678 557 681 841 
+Q 685 1126 685 1344 
+L 685 4154 
+L 160 4218 
+L 160 4448 
+L 1139 4736 
+L 1229 4685 
+L 1203 3770 
+L 1203 2630 
+Q 1434 2886 1680 3004 
+Q 1926 3123 2189 3123 
+Q 2528 3123 2803 2937 
+Q 3078 2752 3241 2400 
+Q 3405 2048 3405 1549 
+Q 3405 1056 3232 688 
+Q 3059 320 2761 118 
+Q 2464 -83 2086 -83 
+Q 1862 -83 1638 13 
+Q 1414 109 1203 371 
+L 1152 -64 
+L 192 0 
 z
-" transform="scale(0.015625)"/>
-      <path id="IBMPlexSans-63" d="M 934 -77 
-Q 730 -77 637 25 
-Q 544 128 544 294 
-L 544 378 
-Q 544 544 637 646 
-Q 730 749 934 749 
-Q 1139 749 1232 646 
-Q 1325 544 1325 378 
-L 1325 294 
-Q 1325 128 1232 25 
-Q 1139 -77 934 -77 
-z
-M 934 2553 
-Q 730 2553 637 2655 
-Q 544 2758 544 2924 
-L 544 3008 
-Q 544 3174 637 3276 
-Q 730 3379 934 3379 
-Q 1139 3379 1232 3276 
-Q 1325 3174 1325 3008 
-L 1325 2924 
-Q 1325 2758 1232 2655 
-Q 1139 2553 934 2553 
-z
-" transform="scale(0.015625)"/>
-      <path id="IBMPlexSans-16" d="M 544 3302 
-L 1056 3302 
-L 1056 2765 
-L 1082 2765 
-Q 1210 3078 1456 3228 
-Q 1702 3379 2048 3379 
-Q 2355 3379 2604 3257 
-Q 2854 3136 3030 2912 
-Q 3206 2688 3299 2368 
-Q 3392 2048 3392 1651 
-Q 3392 1254 3299 934 
-Q 3206 614 3030 390 
-Q 2854 166 2604 44 
-Q 2355 -77 2048 -77 
-Q 1376 -77 1082 538 
-L 1056 538 
-L 1056 -1280 
-L 544 -1280 
-L 544 3302 
-z
-M 1907 384 
-Q 2342 384 2592 656 
-Q 2842 928 2842 1370 
-L 2842 1933 
-Q 2842 2374 2592 2646 
-Q 2342 2918 1907 2918 
-Q 1734 2918 1577 2870 
-Q 1421 2822 1305 2739 
-Q 1190 2656 1123 2537 
-Q 1056 2419 1056 2285 
-L 1056 1056 
-Q 1056 896 1123 771 
-Q 1190 646 1305 560 
-Q 1421 474 1577 429 
-Q 1734 384 1907 384 
-z
-" transform="scale(0.015625)"/>
-      <path id="IBMPlexSans-e" d="M 544 4736 
-L 1056 4736 
-L 1056 2765 
-L 1082 2765 
-Q 1203 3046 1424 3212 
-Q 1645 3379 2016 3379 
-Q 2528 3379 2825 3049 
-Q 3123 2720 3123 2118 
-L 3123 0 
-L 2611 0 
-L 2611 2029 
-Q 2611 2918 1862 2918 
-Q 1709 2918 1565 2880 
-Q 1421 2842 1305 2765 
-Q 1190 2688 1123 2569 
-Q 1056 2451 1056 2291 
-L 1056 0 
-L 544 0 
-L 544 4736 
-z
-" transform="scale(0.015625)"/>
-      <path id="IBMPlexSans-6" d="M 544 4736 
-L 1056 4736 
-L 1056 2765 
-L 1082 2765 
-Q 1210 3078 1456 3228 
-Q 1702 3379 2048 3379 
-Q 2355 3379 2604 3257 
-Q 2854 3136 3030 2912 
-Q 3206 2688 3299 2368 
-Q 3392 2048 3392 1651 
-Q 3392 1254 3299 934 
-Q 3206 614 3030 390 
-Q 2854 166 2604 44 
-Q 2355 -77 2048 -77 
-Q 1376 -77 1082 538 
-L 1056 538 
-L 1056 0 
-L 544 0 
-L 544 4736 
-z
-M 1907 384 
-Q 2342 384 2592 656 
-Q 2842 928 2842 1370 
-L 2842 1933 
-Q 2842 2374 2592 2646 
-Q 2342 2918 1907 2918 
-Q 1734 2918 1577 2870 
-Q 1421 2822 1305 2739 
-Q 1190 2656 1123 2537 
-Q 1056 2419 1056 2285 
-L 1056 1056 
-Q 1056 896 1123 771 
-Q 1190 646 1305 560 
-Q 1421 474 1577 429 
-Q 1734 384 1907 384 
+M 2016 2758 
+Q 1869 2758 1677 2681 
+Q 1485 2605 1222 2387 
+L 1222 634 
+Q 1421 448 1613 365 
+Q 1805 282 1984 282 
+Q 2323 282 2576 579 
+Q 2829 877 2829 1498 
+Q 2829 2112 2601 2435 
+Q 2374 2758 2016 2758 
 z
 " transform="scale(0.015625)"/>
      </defs>
-     <use xlink:href="#IBMPlexSans-24"/>
-     <use xlink:href="#IBMPlexSans-4" transform="translate(67.09375 0)"/>
-     <use xlink:href="#IBMPlexSans-18" transform="translate(120.5 0)"/>
-     <use xlink:href="#IBMPlexSans-11" transform="translate(157.203125 0)"/>
-     <use xlink:href="#IBMPlexSans-63" transform="translate(209.90625 0)"/>
-     <use xlink:href="#IBMPlexSans-3" transform="translate(239.109375 0)"/>
-     <use xlink:href="#IBMPlexSans-b" transform="translate(262.703125 0)"/>
-     <use xlink:href="#IBMPlexSans-4" transform="translate(315.203125 0)"/>
-     <use xlink:href="#IBMPlexSans-16" transform="translate(368.609375 0)"/>
-     <use xlink:href="#IBMPlexSans-3" transform="translate(426.609375 0)"/>
-     <use xlink:href="#IBMPlexSans-14" transform="translate(450.203125 0)"/>
-     <use xlink:href="#IBMPlexSans-15" transform="translate(507 0)"/>
-     <use xlink:href="#IBMPlexSans-1a" transform="translate(563 0)"/>
-     <use xlink:href="#IBMPlexSans-3" transform="translate(598.09375 0)"/>
-     <use xlink:href="#IBMPlexSans-8" transform="translate(621.6875 0)"/>
-     <use xlink:href="#IBMPlexSans-f" transform="translate(679.6875 0)"/>
-     <use xlink:href="#IBMPlexSans-19" transform="translate(704.6875 0)"/>
-     <use xlink:href="#IBMPlexSans-1a" transform="translate(752.6875 0)"/>
-     <use xlink:href="#IBMPlexSans-f" transform="translate(787.78125 0)"/>
-     <use xlink:href="#IBMPlexSans-14" transform="translate(812.78125 0)"/>
-     <use xlink:href="#IBMPlexSans-b" transform="translate(869.578125 0)"/>
-     <use xlink:href="#IBMPlexSans-1b" transform="translate(921.96875 0)"/>
-     <use xlink:href="#IBMPlexSans-f" transform="translate(978.765625 0)"/>
-     <use xlink:href="#IBMPlexSans-19" transform="translate(1003.765625 0)"/>
-     <use xlink:href="#IBMPlexSans-e" transform="translate(1052.46875 0)"/>
-     <use xlink:href="#IBMPlexSans-4" transform="translate(1109.265625 0)"/>
-     <use xlink:href="#IBMPlexSans-6" transform="translate(1162.671875 0)"/>
-     <use xlink:href="#IBMPlexSans-12" transform="translate(1220.671875 0)"/>
-     <use xlink:href="#IBMPlexSans-9" transform="translate(1247.875 0)"/>
-    </g>
-    <!-- from zero at 95% -->
-    <g style="fill: #545a66" transform="translate(335.952836 55.774745) scale(0.09 -0.09)">
-     <defs>
-      <path id="IBMPlexSans-20" d="M 211 0 
-L 211 429 
-L 2086 2854 
-L 269 2854 
-L 269 3302 
-L 2707 3302 
-L 2707 2918 
-L 794 448 
-L 2758 448 
-L 2758 0 
-L 211 0 
-z
-" transform="scale(0.015625)"/>
-     </defs>
-     <use xlink:href="#IBMPlexSans-a"/>
-     <use xlink:href="#IBMPlexSans-18" transform="translate(32.40625 0)"/>
-     <use xlink:href="#IBMPlexSans-15" transform="translate(68.609375 0)"/>
-     <use xlink:href="#IBMPlexSans-13" transform="translate(124.609375 0)"/>
-     <use xlink:href="#IBMPlexSans-3" transform="translate(211.90625 0)"/>
-     <use xlink:href="#IBMPlexSans-20" transform="translate(235.5 0)"/>
-     <use xlink:href="#IBMPlexSans-9" transform="translate(280.90625 0)"/>
-     <use xlink:href="#IBMPlexSans-18" transform="translate(335.8125 0)"/>
-     <use xlink:href="#IBMPlexSans-15" transform="translate(372.015625 0)"/>
-     <use xlink:href="#IBMPlexSans-3" transform="translate(428.015625 0)"/>
-     <use xlink:href="#IBMPlexSans-4" transform="translate(451.609375 0)"/>
-     <use xlink:href="#IBMPlexSans-1a" transform="translate(505.015625 0)"/>
-     <use xlink:href="#IBMPlexSans-3" transform="translate(540.109375 0)"/>
-     <use xlink:href="#IBMPlexSans-46" transform="translate(563.703125 0)"/>
-     <use xlink:href="#IBMPlexSans-42" transform="translate(623.703125 0)"/>
-     <use xlink:href="#IBMPlexSans-8d" transform="translate(683.703125 0)"/>
+     <use xlink:href="#SourceSerif4-Regular-1fe"/>
+     <use xlink:href="#SourceSerif4-Regular-1d" transform="translate(33.90625 0)"/>
+     <use xlink:href="#SourceSerif4-Regular-1ff" transform="translate(90.515625 0)"/>
     </g>
    </g>
-   <g id="text_28">
-    <!-- Gap to the selected model -->
-    <g style="fill: #1a1d23" transform="translate(329.48665 17.61) scale(0.115 -0.115)">
-     <defs>
-      <path id="IBMPlexSans-SmBld-27" d="M 3373 691 
-L 3347 691 
-Q 3290 365 2986 144 
-Q 2682 -77 2176 -77 
-Q 1779 -77 1443 70 
-Q 1107 218 860 509 
-Q 614 800 473 1229 
-Q 333 1658 333 2221 
-Q 333 2784 477 3216 
-Q 621 3648 883 3942 
-Q 1146 4237 1510 4390 
-Q 1875 4544 2323 4544 
-Q 2925 4544 3347 4281 
-Q 3770 4019 4013 3526 
-L 3328 3123 
-Q 3206 3411 2966 3603 
-Q 2726 3795 2323 3795 
-Q 1824 3795 1526 3491 
-Q 1229 3187 1229 2592 
-L 1229 1875 
-Q 1229 1286 1529 979 
-Q 1830 672 2336 672 
-Q 2534 672 2707 720 
-Q 2880 768 3008 864 
-Q 3136 960 3213 1101 
-Q 3290 1242 3290 1434 
-L 3290 1722 
-L 2413 1722 
-L 2413 2432 
-L 4102 2432 
-L 4102 0 
-L 3373 0 
-L 3373 691 
-z
-" transform="scale(0.015625)"/>
-      <path id="IBMPlexSans-SmBld-16" d="M 474 3341 
-L 1293 3341 
-L 1293 2790 
-L 1318 2790 
-Q 1408 3078 1657 3248 
-Q 1907 3418 2240 3418 
-Q 2880 3418 3216 2966 
-Q 3552 2515 3552 1677 
-Q 3552 832 3216 377 
-Q 2880 -77 2240 -77 
-Q 1907 -77 1660 96 
-Q 1414 269 1318 557 
-L 1293 557 
-L 1293 -1280 
-L 474 -1280 
-L 474 3341 
-z
-M 1978 602 
-Q 2298 602 2496 813 
-Q 2694 1024 2694 1382 
-L 2694 1958 
-Q 2694 2317 2496 2531 
-Q 2298 2746 1978 2746 
-Q 1683 2746 1488 2598 
-Q 1293 2451 1293 2208 
-L 1293 1146 
-Q 1293 883 1488 742 
-Q 1683 602 1978 602 
-z
-" transform="scale(0.015625)"/>
-      <path id="IBMPlexSans-SmBld-e" d="M 474 4736 
-L 1293 4736 
-L 1293 2784 
-L 1325 2784 
-Q 1427 3053 1648 3235 
-Q 1869 3418 2259 3418 
-Q 2778 3418 3053 3078 
-Q 3328 2739 3328 2112 
-L 3328 0 
-L 2509 0 
-L 2509 2029 
-Q 2509 2387 2381 2566 
-Q 2253 2746 1958 2746 
-Q 1830 2746 1712 2710 
-Q 1594 2675 1501 2608 
-Q 1408 2541 1350 2441 
-Q 1293 2342 1293 2208 
-L 1293 0 
-L 474 0 
-L 474 4736 
-z
-" transform="scale(0.015625)"/>
-      <path id="IBMPlexSans-SmBld-13" d="M 474 0 
-L 474 3341 
-L 1293 3341 
-L 1293 2784 
-L 1325 2784 
-Q 1421 3046 1632 3232 
-Q 1843 3418 2221 3418 
-Q 2566 3418 2816 3251 
-Q 3066 3085 3187 2746 
-L 3200 2746 
-Q 3290 3027 3555 3222 
-Q 3821 3418 4224 3418 
-Q 4717 3418 4982 3078 
-Q 5248 2739 5248 2112 
-L 5248 0 
-L 4429 0 
-L 4429 2029 
-Q 4429 2746 3891 2746 
-Q 3770 2746 3658 2710 
-Q 3546 2675 3459 2608 
-Q 3373 2541 3321 2441 
-Q 3270 2342 3270 2208 
-L 3270 0 
-L 2451 0 
-L 2451 2029 
-Q 2451 2746 1914 2746 
-Q 1798 2746 1686 2710 
-Q 1574 2675 1488 2608 
-Q 1402 2541 1347 2441 
-Q 1293 2342 1293 2208 
-L 1293 0 
-L 474 0 
-z
-" transform="scale(0.015625)"/>
-     </defs>
-     <use xlink:href="#IBMPlexSans-SmBld-27"/>
-     <use xlink:href="#IBMPlexSans-SmBld-4" transform="translate(71.203125 0)"/>
-     <use xlink:href="#IBMPlexSans-SmBld-16" transform="translate(127.109375 0)"/>
-     <use xlink:href="#IBMPlexSans-SmBld-3" transform="translate(187.109375 0)"/>
-     <use xlink:href="#IBMPlexSans-SmBld-1a" transform="translate(210.703125 0)"/>
-     <use xlink:href="#IBMPlexSans-SmBld-15" transform="translate(247.703125 0)"/>
-     <use xlink:href="#IBMPlexSans-SmBld-3" transform="translate(304 0)"/>
-     <use xlink:href="#IBMPlexSans-SmBld-1a" transform="translate(327.59375 0)"/>
-     <use xlink:href="#IBMPlexSans-SmBld-e" transform="translate(365 0)"/>
-     <use xlink:href="#IBMPlexSans-SmBld-9" transform="translate(423.796875 0)"/>
-     <use xlink:href="#IBMPlexSans-SmBld-3" transform="translate(479.59375 0)"/>
-     <use xlink:href="#IBMPlexSans-SmBld-19" transform="translate(503.1875 0)"/>
-     <use xlink:href="#IBMPlexSans-SmBld-9" transform="translate(553.09375 0)"/>
-     <use xlink:href="#IBMPlexSans-SmBld-12" transform="translate(608.890625 0)"/>
-     <use xlink:href="#IBMPlexSans-SmBld-9" transform="translate(638.296875 0)"/>
-     <use xlink:href="#IBMPlexSans-SmBld-7" transform="translate(694.09375 0)"/>
-     <use xlink:href="#IBMPlexSans-SmBld-1a" transform="translate(745.390625 0)"/>
-     <use xlink:href="#IBMPlexSans-SmBld-9" transform="translate(782.390625 0)"/>
-     <use xlink:href="#IBMPlexSans-SmBld-8" transform="translate(838.1875 0)"/>
-     <use xlink:href="#IBMPlexSans-SmBld-3" transform="translate(898.1875 0)"/>
-     <use xlink:href="#IBMPlexSans-SmBld-13" transform="translate(921.78125 0)"/>
-     <use xlink:href="#IBMPlexSans-SmBld-15" transform="translate(1010.578125 0)"/>
-     <use xlink:href="#IBMPlexSans-SmBld-8" transform="translate(1066.875 0)"/>
-     <use xlink:href="#IBMPlexSans-SmBld-9" transform="translate(1126.875 0)"/>
-     <use xlink:href="#IBMPlexSans-SmBld-12" transform="translate(1182.671875 0)"/>
+   <g id="line2d_114">
+    <g clip-path="url(#p0f18992cd1)">
+     <use xlink:href="#m9a55cdd90b" x="351.877164" y="251.13685" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.9"/>
+    </g>
+   </g>
+   <g id="line2d_115">
+    <g clip-path="url(#p0f18992cd1)">
+     <use xlink:href="#m9a55cdd90b" x="384.408039" y="228.038762" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.9"/>
+    </g>
+   </g>
+   <g id="line2d_116">
+    <g clip-path="url(#p0f18992cd1)">
+     <use xlink:href="#m9a55cdd90b" x="400.802222" y="204.940675" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.9"/>
+    </g>
+   </g>
+   <g id="line2d_117">
+    <g clip-path="url(#p0f18992cd1)">
+     <use xlink:href="#m9a55cdd90b" x="448.403628" y="181.842588" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.9"/>
+    </g>
+   </g>
+   <g id="line2d_118">
+    <g clip-path="url(#p0f18992cd1)">
+     <use xlink:href="#m9a55cdd90b" x="453.228208" y="158.7445" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.9"/>
+    </g>
+   </g>
+   <g id="line2d_119">
+    <g clip-path="url(#p0f18992cd1)">
+     <use xlink:href="#m9a55cdd90b" x="456.686236" y="135.646413" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.9"/>
+    </g>
+   </g>
+   <g id="line2d_120">
+    <g clip-path="url(#p0f18992cd1)">
+     <use xlink:href="#m9a55cdd90b" x="467.553447" y="112.548325" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.9"/>
+    </g>
+   </g>
+   <g id="line2d_121">
+    <g clip-path="url(#p0f18992cd1)">
+     <use xlink:href="#m9a55cdd90b" x="477.51321" y="89.450238" style="fill: #1a1d23; stroke: #1a1d23; stroke-width: 0.9"/>
+    </g>
+   </g>
+   <g id="line2d_122">
+    <g clip-path="url(#p0f18992cd1)">
+     <use xlink:href="#m8feda80f14" x="485.011775" y="66.352151" style="fill: #ffffff; stroke: #1a1d23; stroke-width: 0.9"/>
     </g>
    </g>
   </g>
  </g>
  <defs>
-  <clipPath id="p73b8155d2f">
-   <rect x="95.59" y="27.61" width="215.539533" height="289.62952"/>
+  <clipPath id="pc404507c59">
+   <rect x="94.939063" y="27.085402" width="203.980405" height="240.220109"/>
   </clipPath>
-  <clipPath id="paac510193e">
-   <rect x="329.48665" y="27.61" width="215.539533" height="289.62952"/>
+  <clipPath id="p0f18992cd1">
+   <rect x="315.619115" y="27.085402" width="203.980405" height="240.220109"/>
   </clipPath>
  </defs>
 </svg>

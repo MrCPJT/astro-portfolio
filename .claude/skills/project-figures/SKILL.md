@@ -54,22 +54,22 @@ Use the module, never raw matplotlib defaults.
 ```python
 import cpjtfig as cf
 
-cf.use()
+cf.use()                            # Source Serif 4, LaTeX structure
 fig, ax = cf.figure(cf.TILE)        # 4:3; cf.WIDE for two panels
-cf.xgrid(ax)
 cf.zero_line(ax)
-cf.interval(ax, y, est, lo, hi, color=cf.ACCENT)
+cf.interval(ax, y, est, lo, hi, color=cf.V.accent, marker="s")
+cf.categorical(ax)
 ax.xaxis.set_major_formatter(cf.signed(0))
 cf.save(fig, OUT / "name.svg")
 ```
 
-- One accent (`cf.ACCENT`, the site blue) for the element the caption is about. Everything else in `cf.INK`, `cf.MUTED` or `cf.SUBTLE`. Use `cf.CONTRAST` only when two series both carry meaning.
-- No in-figure title. The tile shows the title and caption. Short panel titles are fine for two-panel figures.
-- Label series directly next to the data. Use a legend only when direct labels collide.
-- Axis labels say the quantity and unit in plain words. Tick labels use a true minus sign and a sign for differences.
-- Light vertical gridlines only on the value axis. No box, no top or right spine.
-- No gradients, shadows, emoji, rounded bars or value labels on every mark.
-- Text stays at 9 pt or larger so it reads in the dialog view.
+- LaTeX paper conventions. Boxed axes, inward ticks on all four sides, capped error bars, `(a)`/`(b)` panel labels via `cf.panel_label`.
+- Type is Source Serif 4, the site's heading and body face, in the site ink. `cf.use("latex")` switches to Computer Modern.
+- No in-figure titles or subtitles. The tile shows the title and caption.
+- One accent (`cf.V.accent`, the site blue) with a square marker for the element the caption is about. Everything else in `cf.V.ink`. Hollow markers mark a secondary state (selection set, tied with reference).
+- Reference ranges use `cf.band` (dashed rules). Null values use `cf.zero_line`.
+- Legends only when direct labels would collide. Axis labels give the quantity and unit in brackets, e.g. `Neutral accuracy (%)`.
+- No gridlines, gradients, shadows or value labels on every mark.
 
 ## 6. Build and check
 
