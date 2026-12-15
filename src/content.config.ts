@@ -73,6 +73,8 @@ const site = defineCollection({
     name: z.string(),
     tagline: z.string(),
     intro: z.string(),
+    /** The short bio under the homepage subtitle. */
+    bio: z.string().optional(),
   }),
 });
 
