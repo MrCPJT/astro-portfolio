@@ -32,6 +32,7 @@
     "@astrojs/rss": "^4.0.19",
     "@astrojs/sitemap": "^3.7.6",
     "@astrojs/solid-js": "^7.1.6",
+    "@vercel/analytics": "^2.0.1",
     "astro": "^7.4.13",
     "astro-pagefind": "^2.0.1",
     "autoprefixer": "^10.7.0",
