@@ -737,22 +737,6 @@ article .katex-display {
   background-color: var(--color-border);
 }
 
-.project-body .project-section[data-section="results"],
-.project-body .project-section[data-section="technical-notes"] {
-  border: 1px solid var(--color-border);
-  border-radius: 0.5rem;
-  padding: 1.25rem 1.5rem;
-}
-
-.project-body .project-section[data-section="results"] {
-  background-color: var(--color-surface);
-}
-
-.project-body .project-section[data-section="technical-notes"] {
-  background-color: var(--color-surface-muted);
-  font-size: 0.9rem;
-}
-
 /* A section break, such as the one between a project's summary and its
    full write-up, prints as three centred dots. */
 
@@ -835,27 +819,14 @@ html.dark .project-body .figure-dark {
   font-size: 1.08em;
 }
 
-/* Notebook layout: open sections, so text, equations and figures run on. */
-.project-notebook .project-section[data-section="results"],
-.project-notebook .project-section[data-section="technical-notes"] {
-  border: 0;
-  border-radius: 0;
-  padding: 0;
-  background-color: transparent;
-}
-
-.project-notebook .project-section[data-section="technical-notes"] {
-  font-size: inherit;
-}
-
 /* The cost table is reference material, so it sets small and tight. */
 
-.project-notebook .project-section[data-section="technical-notes"] table {
+.project-body .project-section[data-section="technical-notes"] table {
   font-size: 0.8125rem;
   line-height: 1.4;
 }
 
-.project-notebook .project-section[data-section="technical-notes"] :is(th, td) {
+.project-body .project-section[data-section="technical-notes"] :is(th, td) {
   padding: 0.3rem 0.75rem 0.3rem 0;
 }
 
@@ -966,7 +937,7 @@ html.dark .project-body .figure-dark {
 }
 
 /* Takeaways: a blockquote states the one thing to remember from a result. */
-.project-notebook blockquote {
+.project-body blockquote {
   margin: 1.25rem 0;
   border-left: 3px solid var(--color-primary);
   padding: 0.1rem 0 0.1rem 1rem;
@@ -976,41 +947,41 @@ html.dark .project-body .figure-dark {
   quotes: none;
 }
 
-.project-notebook blockquote p::before,
-.project-notebook blockquote p::after {
+.project-body blockquote p::before,
+.project-body blockquote p::after {
   content: none;
 }
 
 /* Question subheads */
-.project-notebook h3 {
+.project-body h3 {
   margin: 2rem 0 0.5rem;
   font-size: 1.05rem;
   font-weight: 600;
 }
 
 /* Appendix code, folded by default */
-.project-notebook details {
+.project-body details {
   margin: 1rem 0;
   border: 1px solid var(--color-border);
   border-radius: 0.5rem;
   background-color: var(--color-surface);
 }
 
-.project-notebook details > summary {
+.project-body details > summary {
   cursor: pointer;
   padding: 0.6rem 1rem;
   font-weight: 500;
 }
 
-.project-notebook details[open] > summary {
+.project-body details[open] > summary {
   border-bottom: 1px solid var(--color-border);
 }
 
-.project-notebook details > :not(summary) {
+.project-body details > :not(summary) {
   margin: 0.75rem 1rem;
 }
 
-.project-notebook details pre {
+.project-body details pre {
   margin: 0.75rem 1rem;
 }
 
@@ -1040,23 +1011,30 @@ html.theme-switching *::after {
   opacity: 0.6;
 }
 
-/* Pixel scene under a draft project's title. */
+/* Animated pixel scene under a project's title. */
 
 .project-hero {
   margin: 2.5rem 0;
 }
 
-/* Each chart sits on its own panel, with the caption below the panel. The
-   charts are drawn on the panel colour, so the panel must stay. */
+/* Each figure sits on its own panel, with the caption below the panel.
+   Themed charts are drawn on the panel colour. A figure with one version
+   only was drawn for white, so its panel is white in both themes. */
 
-.project-boxed-figures .project-figure:not(.pixel-scene) img {
+.project-body .project-figure:not(.pixel-scene) img {
   padding: 0.5rem;
   border: 1px solid var(--color-border);
   border-radius: 0.5rem;
   background-color: var(--color-surface);
 }
 
-.project-boxed-figures .project-figure:not(.pixel-scene) figcaption {
+.project-body
+  .project-figure:not(.pixel-scene)
+  img:not(.figure-light, .figure-dark) {
+  background-color: #fff;
+}
+
+.project-body .project-figure:not(.pixel-scene) figcaption {
   margin-top: 0.5rem;
   font-size: 0.8125rem;
 }
