@@ -19,13 +19,7 @@ interface Props {
 
 const { project, title } = Astro.props;
 const { data } = project;
-const { Content, headings } = await render(project);
-
-// The footnote list sits under the page's own Appendix heading.
-
-const contents = headings.filter(
-  (heading) => heading.depth === 2 && heading.slug !== "footnote-label",
-);
+const { Content } = await render(project);
 
 // Reading time counts the prose up to the appendix, without markup, maths
 // or link targets, since readers skip the appendix and references.
@@ -103,14 +97,16 @@ const meta = [
     </Animation>
     <Animation delay={0.2}>
       <div class="desktop:flex desktop:gap-8" data-project-columns>
-        <ProjectSidebar
-          startDate={data.startDate}
-          endDate={data.endDate}
-          technologies={data.technologies}
-          link={data.link}
-          headings={contents}
-          meta={!data.narrative}
-        />
+        {
+          !data.narrative && (
+            <ProjectSidebar
+              startDate={data.startDate}
+              endDate={data.endDate}
+              technologies={data.technologies}
+              link={data.link}
+            />
+          )
+        }
         <div class="min-w-0 flex-1">
           {
             data.highlights && (
