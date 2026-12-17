@@ -7,7 +7,9 @@ import solidJs from "@astrojs/solid-js";
 import pagefind from "astro-pagefind";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
+import { minDark, minLight } from "./src/app/utils/codeThemes.mjs";
 import { rehypeCallouts } from "./src/app/utils/rehypeCallouts.mjs";
+import { rehypeFigures } from "./src/app/utils/rehypeFigures.mjs";
 import { rehypeProjectSections } from "./src/app/utils/rehypeProjectSections.mjs";
 import inlineEdit from "./src/app/inline-edit/integration.mjs";
 
@@ -34,19 +36,24 @@ export default defineConfig({
   markdown: {
     processor: unified({
       remarkPlugins: [remarkMath],
-      rehypePlugins: [rehypeKatex, rehypeCallouts, rehypeProjectSections],
+      rehypePlugins: [
+        rehypeKatex,
+        rehypeCallouts,
+        rehypeFigures,
+        rehypeProjectSections,
+      ],
     }),
 
-    // Both themes are emitted as CSS variables. global.css picks one by the
-    // site theme and sets the block's background.
+    // Both themes are emitted as CSS variables, and global.css picks one by
+    // the site theme. Lines never soft-wrap, so indentation always holds.
 
     shikiConfig: {
       themes: {
-        light: "gruvbox-light-medium",
-        dark: "gruvbox-dark-medium",
+        light: minLight,
+        dark: minDark,
       },
       defaultColor: false,
-      wrap: true,
+      wrap: false,
     },
   },
 });

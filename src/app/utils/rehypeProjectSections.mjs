@@ -11,7 +11,7 @@ const slugify = (value) =>
 /** Wraps each h2 and the content after it in a section, for project pages only. */
 export function rehypeProjectSections() {
   return (tree, file) => {
-    if (!file.path?.includes("/src/content/projects/")) return;
+    if (!/\/src\/content\/(projects|drafts)\//.test(file.path ?? "")) return;
 
     const children = [];
     let current = null;
@@ -33,6 +33,29 @@ export function rehypeProjectSections() {
       } else {
         children.push(node);
       }
+    }
+
+    // The appendix folds away behind its own heading.
+
+    for (const section of children) {
+      if (section.properties?.dataSection !== "appendix") continue;
+      const [heading, ...rest] = section.children;
+      section.children = [
+        {
+          type: "element",
+          tagName: "details",
+          properties: { className: ["project-appendix"] },
+          children: [
+            {
+              type: "element",
+              tagName: "summary",
+              properties: {},
+              children: [heading],
+            },
+            ...rest,
+          ],
+        },
+      ];
     }
 
     tree.children = children;

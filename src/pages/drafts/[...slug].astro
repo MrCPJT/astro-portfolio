@@ -1,0 +1,19 @@
+---
+import { getCollection } from "astro:content";
+import ProjectPage from "@/components/project/ProjectPage.astro";
+
+// Drafts are layout prototypes, so they exist only in dev.
+
+export async function getStaticPaths() {
+  if (import.meta.env.PROD) return [];
+  const drafts = await getCollection("drafts");
+  return drafts.map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+---
+
+<ProjectPage project={project} title={`Draft: ${project.data.title}`} />

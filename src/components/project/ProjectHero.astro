@@ -1,0 +1,23 @@
+---
+// Pixel-art scene that opens a narrative project page, scaled with square
+// pixels.
+
+interface Props {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
+const { src, alt, width, height } = Astro.props;
+---
+
+<figure class="project-hero">
+  <img
+    class="block h-auto w-full rounded-lg [image-rendering:pixelated]"
+    src={src}
+    width={width}
+    height={height}
+    alt={alt}
+  />
+</figure>
