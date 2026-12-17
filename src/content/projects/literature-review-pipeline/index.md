@@ -4,13 +4,12 @@ company: "Independent research"
 startDate: "2026-10-16"
 domain: "LLM agents and evaluation"
 pinned: true
-notebook: true
-narrative: true
 summary: "Mina runs a systematic literature review end to end with agents, from search and screening to a validated draft, in rounds. Each stage is measured against expert-labelled benchmarks."
 thumbnail: "/sprites/projects/literature-review-pipeline.png"
 hero:
-  src: "/figures/projects/literature-review-pipeline/mina-library.webp"
-  alt: "A fox reads by lamplight as one robot brings a stack of papers and another checks a page with a magnifying glass."
+  src: "/figures/projects/literature-review-pipeline/hero.webp"
+  still: "/figures/projects/literature-review-pipeline/hero.png"
+  alt: "By lamplight, a fox reads an open book while one robot brings a stack of papers and another checks a page with a magnifying glass."
   width: 368
   height: 88
 technologies: ["Python", "Claude Code", "SQLite", "GitHub Actions"]

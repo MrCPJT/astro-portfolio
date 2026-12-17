@@ -1,5 +1,4 @@
 ---
-import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
 import { Tag } from "@/components/common/Tag";
 import { formatPeriod } from "@/app/utils/formatPeriod";
@@ -28,7 +27,6 @@ const {
 } = project.data;
 
 const Heading = `h${level}` as "h2" | "h3";
-const cover = project.data.highlights?.[0];
 const full = variant === "full";
 const tile = variant === "tile";
 
@@ -62,20 +60,6 @@ const thumbScale = full ? 6 : 4;
           height={THUMB.height * thumbScale}
           decoding="async"
           class="h-auto max-w-full [image-rendering:pixelated]"
-        />
-      </span>
-    )
-  }
-  {
-    full && !thumbnail && cover && (
-      <span class="mb-4 flex aspect-[4/3] items-center justify-center overflow-hidden rounded bg-white tablet:mb-0 tablet:w-52 tablet:flex-none">
-        <Image
-          src={cover.src}
-          alt=""
-          widths={[320, 640]}
-          sizes="(min-width: 640px) 13rem, 100vw"
-          decoding="async"
-          class="h-full w-full object-contain"
         />
       </span>
     )

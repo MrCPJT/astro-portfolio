@@ -7,58 +7,85 @@ domain: "Epidemic simulation and dynamic network modelling"
 summary: "A third-year project studying how changing network structure affects SIR and SIRS epidemic simulations."
 outcome: "Across 5,450 simulated outbreaks, epidemic risk rose with the number of partners per person and fell with longer partnerships."
 thumbnail: "/sprites/projects/modelling-epidemic-spread-in-a-dynamical-network.png"
-highlights:
-  - src: "./highlights/risk-long-term.png"
-    alt: "Heatmap of the proportion of long-term epidemics by mean degree and mean partnership duration"
-    title: "Long-term risk"
-    caption: "Share of runs ending in a long-term epidemic, by degree and duration."
-  - src: "./highlights/risk-short-term.png"
-    alt: "Heatmap of the proportion of short-term epidemics by mean degree and mean partnership duration"
-    title: "Short-term risk"
-    caption: "Share of runs where infections peak above 20 % of the population."
-  - src: "./highlights/population-size.png"
-    alt: "Heatmap of the proportion of long-term epidemics by mean degree and number of nodes"
-    title: "Population size"
-    caption: "Mean degree matters far more than the number of nodes."
-  - src: "./highlights/sirs-waves.png"
-    alt: "Time series of susceptible, infected and recovered counts in the SIRS model, showing repeated waves"
-    title: "SIRS waves"
-    caption: "With waning immunity, infection returns in repeated waves."
+hero:
+  src: "/figures/projects/modelling-epidemic-spread-in-a-dynamical-network/hero.webp"
+  still: "/figures/projects/modelling-epidemic-spread-in-a-dynamical-network/hero.png"
+  alt: "At a field station, a fox watches contacts change on a pinboard. Portraits turn from blue to coral as infection spreads, then green on recovery."
+  width: 368
+  height: 88
 technologies:
   ["R", "EpiModel", "SIR/SIRS", "dynamic networks", "sensitivity analysis"]
 link: "https://github.com/MrCPJT/Modelling-Epidemic-Spread-in-a-Dynamical-Network"
 ---
 
-## Project Overview
+## Project Summary
 
-This project studied how network structure can affect epidemic outcomes in SIR and SIRS simulations. Rather than modelling a population as a static or uniformly mixed group, the project used dynamic network simulation to explore how contact structure changes the spread of infection.
+The simplest epidemic models assume everyone in a population is equally likely to meet everyone else. Real contact runs through partnerships that form, last a while and break, and the shape of that network decides how far an infection can travel.
 
-## Problem
+This third-year project at the University of Exeter simulated outbreaks on networks whose partnerships change over time, and varied how many partners each person has and how long partnerships last. Across 5,450 simulated outbreaks, epidemic risk rose with the number of partners per person and fell with longer partnerships.
 
-Network assumptions can strongly influence epidemic simulations. The project investigated how changing network parameters affects simulated disease spread, and how extending a baseline SIR model into SIRS can increase realism by allowing individuals to become susceptible again.
+---
 
-## Approach
+## Introduction
 
-- Generated probabilistic, non-static networks in R using the EpiModel package.
-- Defined key network and epidemic modelling concepts before building simulations.
-- Ran hundreds of simulations to study how network parameters affected epidemic outcomes.
-- Performed two-dimensional sensitivity analysis across selected model parameters.
-- Extended the baseline SIR formulation by adding an additional susceptible state to create an SIRS model.
-- Used updater-style logic for time-sensitive events and explored disease progression behaviour.
-- Summarised findings with reference to possible real-world implications.
+**Compartment models.** An SIR model splits a population into the susceptible, who can catch the infection, the infected and the recovered, and tracks how people move between the three. The SIRS variant lets recovered people lose their immunity and become susceptible again, which allows an infection to return.
+
+**Why the network matters.** The classic SIR equations assume homogeneous mixing, where any two people are equally likely to meet. In practice an infection can only pass along a contact, so who is connected to whom limits where it can go. A network that changes over time adds a second effect, because a partnership that ends before the infection crosses it blocks that route.
+
+**Tools for dynamic networks.** EpiModel, an R package, simulates epidemics on networks whose partnerships form and dissolve at set rates [[1]](#ref-1). Two parameters describe such a network. Mean degree is the average number of partners a person has at any moment, and mean partnership duration is how long a partnership lasts on average.
+
+**This project.** The project uses EpiModel to measure how mean degree, partnership duration and population size change the risk of an epidemic, and then extends the model to SIRS to look at what happens when immunity wanes.
+
+## Method
+
+Each simulation ran for 1,000 daily steps from one infected person, on a network generated by EpiModel with default values drawn from earlier studies. Infection passed along a partnership with probability 0.05 per act, at 9.6 acts per partnership per day, and infected people recovered at a rate of 0.05 per day.
+
+Each network setting was run 10 times, giving 5,450 simulations across the saved sweeps. Each sweep varied two parameters at once and held the rest fixed. Every run was then classed by its outcome. An outbreak was short-term if infections peaked above 20 % of the population, and long-term if more people had been infected or recovered than remained susceptible on day 1,000.
+
+The SIRS extension added waning immunity at a rate of 1/90 per day, so a recovered person stays immune for 90 days on average. It split the population into two groups of 500 people with different connectivity, and an updater function scheduled events at set times to stand for lockdowns, vaccination and new variants.
 
 ## Results
 
-Each simulation ran for 1,000 daily steps from one infected person, with a transmission probability of 0.05, an act rate of 9.6 and a recovery rate of 0.05. Each network setting was run 10 times, giving 5,450 simulations across the saved sweeps. An outbreak was short-term if infections peaked above 20 % of the population, and long-term if more people had been infected or recovered than remained susceptible on day 1,000.
+### Connectivity and duration
 
-On a 100-person network, connectivity mattered most. Averaged over partnership durations, the share of runs ending in a long-term epidemic rose from 1 % at a mean of 0.5 partners to 61 % at 1.5. Longer partnerships lowered it, from 54 % at a mean duration of 10 days to about 10 % at 100 days. Population size from 100 to 1,000 had a minimal effect.
+On a 100-person network, connectivity mattered most. Averaged over partnership durations, the share of runs ending in a long-term epidemic rose from 1 % at a mean of 0.5 partners to 61 % at 1.5. Longer partnerships lowered it, from 54 % at a mean duration of 10 days to about 10 % at 100 days, since people change partners less often.
 
-The SIRS extension added waning immunity (1/90 per day), two groups of 500 people with different connectivity, and scheduled changes for lockdowns, vaccination and variants. Infection was still present on day 1,000 in 28 of the 30 runs, with 8 % to 12 % of the population infected on average.
+![Heatmap of the share of runs ending in a long-term epidemic by mean degree and mean partnership duration on a 100-node network, rising with degree and falling with duration](/figures/projects/modelling-epidemic-spread-in-a-dynamical-network/risk-long-term-light.svg "Share of runs ending in a long-term epidemic, by degree and duration.")
+
+![Heatmap of the share of runs with a short-term epidemic by mean degree and mean partnership duration on a 100-node network](/figures/projects/modelling-epidemic-spread-in-a-dynamical-network/risk-short-term-light.svg "Share of runs where infections peak above 20 % of the population.")
+
+### Population size
+
+Raising the population from 100 to 1,000 people had a minimal effect. Mean degree mattered far more than the number of nodes.
+
+![Heatmap of the share of runs ending in a long-term epidemic by mean degree and network size from 100 to 1,000 nodes, changing with degree and barely with size](/figures/projects/modelling-epidemic-spread-in-a-dynamical-network/population-size-light.svg "Mean degree matters far more than the number of nodes.")
+
+### Waning immunity
+
+With waning immunity, infection came back in repeated waves and did not die out. It was still present on day 1,000 in 28 of the 30 runs, with 8 % to 12 % of the population infected on average.
+
+![Susceptible, infected and recovered counts over 1,000 days in the SIRS model, mean of 10 runs with 10th to 90th percentile bands, showing repeated waves of infection](/figures/projects/modelling-epidemic-spread-in-a-dynamical-network/sirs-waves-light.svg "With waning immunity, infection returns in repeated waves.")
+
+## Limitations
+
+1. <span id="limitation-1"></span>Each setting ran only 10 times, so each share in the sweeps is rough ([Method](#method)).
+2. <span id="limitation-2"></span>The transmission, act and recovery rates were fixed at one set of values, so the results hold for one kind of infection ([Method](#method)).
+3. <span id="limitation-3"></span>The networks were never compared with a homogeneous-mixing model, so the size of the network's effect is not measured directly ([Introduction](#introduction)).
+4. <span id="limitation-4"></span>The SIRS runs stand for lockdowns, vaccination and variants with scheduled events, not with data from a real outbreak ([Waning immunity](#waning-immunity)).
 
 ## Next Steps
 
-A natural next step would be to formalise the sensitivity analysis outputs into a reproducible report and compare dynamic-network results against simpler homogeneous-mixing simulations.
+The project has ended, so these steps describe where the work would go next. Each limitation above has a matching step.
+
+1. More runs per setting would narrow each share, and cost only computing time.
+2. Repeating the sweeps across a range of transmission and recovery rates would show which results hold for other infections.
+3. Running the same settings with homogeneous mixing would measure what the network adds, and turning the sweeps into a reproducible report would make that comparison easy to rerun.
+4. Fitting the SIRS events to case data from a real outbreak would test whether the waves match what happened.
 
 ## Technical Notes
 
-The repository contains the README and supporting project material, with the full detail kept in the linked PDF noted by the project. The core technical stack centred on R and EpiModel for stochastic network-based epidemic simulation.
+The repository holds the scripts for every sweep, the saved simulation outputs and the full project report as a PDF. The work used R and EpiModel for stochastic simulation on dynamic networks.
+
+## References
+
+1. <span id="ref-1"></span>Jenness, S. M., Goodreau, S. M. and Morris, M. (2018). EpiModel: an R package for mathematical modeling of infectious disease over networks. _Journal of Statistical Software_, 84(8), 1–47. [doi:10.18637/jss.v084.i08](https://doi.org/10.18637/jss.v084.i08)

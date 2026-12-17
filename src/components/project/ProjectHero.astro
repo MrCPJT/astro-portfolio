@@ -1,23 +1,27 @@
 ---
-// Pixel-art scene that opens a narrative project page, scaled with square
-// pixels.
+// Animated pixel-art scene under a project's title, drawn with square
+// pixels. Readers who ask for reduced motion get the still frame.
 
 interface Props {
   src: string;
+  still: string;
   alt: string;
   width: number;
   height: number;
 }
 
-const { src, alt, width, height } = Astro.props;
+const { src, still, alt, width, height } = Astro.props;
 ---
 
 <figure class="project-hero">
-  <img
-    class="block h-auto w-full rounded-lg [image-rendering:pixelated]"
-    src={src}
-    width={width}
-    height={height}
-    alt={alt}
-  />
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset={still} />
+    <img
+      class="block h-auto w-full rounded-lg [image-rendering:pixelated]"
+      src={src}
+      width={width}
+      height={height}
+      alt={alt}
+    />
+  </picture>
 </figure>
