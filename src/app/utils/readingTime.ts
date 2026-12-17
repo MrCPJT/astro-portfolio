@@ -6,5 +6,5 @@ export default function readingTime(content: string): string {
 
   const minutes = Math.max(1, Math.ceil(wordCount / wordsPerMinute));
 
-  return minutes === 1 ? "1 min read" : `${minutes} mins read`;
+  return `${minutes} min read`;
 }

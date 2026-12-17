@@ -102,6 +102,9 @@ importers:
       prettier-plugin-astro:
         specifier: ^0.14.1
         version: 0.14.1
+      shiki:
+        specifier: 4.6.0
+        version: 4.6.0
       yaml:
         specifier: ^2.9.1
         version: 2.9.1

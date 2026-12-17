@@ -22,6 +22,8 @@
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "format:code": "node scripts/format-code-blocks.mjs --write",
+    "format:code:check": "node scripts/format-code-blocks.mjs",
     "notebook:convert": "node scripts/convert-notebook.mjs",
     "test": "node --test src/app/inline-edit/"
   },
@@ -58,6 +60,7 @@
     "micromark-extension-gfm": "^3.0.0",
     "prettier": "^3.4.2",
     "prettier-plugin-astro": "^0.14.1",
+    "shiki": "4.6.0",
     "yaml": "^2.9.1"
   }
 }
