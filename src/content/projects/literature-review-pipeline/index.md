@@ -19,7 +19,7 @@ technologies: ["Python", "Claude Code", "SQLite", "GitHub Actions"]
 
 Ask an AI agent for a literature review and you get one in minutes, fluent and fully cited. What you can't see is what it missed. The review reads just as well whether the search found every key paper or a third of them.
 
-Mina is a pipeline of Claude agents that writes systematic reviews in rounds, and it measures each stage against expert decisions so that the gaps show up as numbers. Its screener matches the best published model on 16,242 abstracts labelled by epidemiologists, for $5.67 in total. Tracing the papers it lost changed what I worked on next.
+Mina is a pipeline of Claude agents that writes systematic reviews in rounds, and it scores each stage, against expert decisions where they exist, so that the gaps show up as numbers. Its screener matches the best published model on 16,242 abstracts labelled by epidemiologists, for $5.67 in total. Tracing where key papers were lost showed that most go missing after screening, which changed what I worked on next.
 
 ---
 
@@ -31,17 +31,17 @@ Mina is a pipeline of Claude agents that writes systematic reviews in rounds, an
 
 **Automation so far.** Active-learning tools such as ASReview rank abstracts so a reviewer reads the likely includes first [[2]](#ref-2), but a person still reads them and decides when to stop. Large language models can screen on their own. GPT-4 roughly matched human screeners on some datasets, yet its agreement fell to between none and moderate once chance and class imbalance were taken into account [[3]](#ref-3). Writing is weaker still, and in short reviews written by ChatGPT, 55 % of GPT-3.5's citations and 18 % of GPT-4's were made up [[4]](#ref-4). Agents built on retrieval, such as PaperQA2, ground their answers in real papers and match experts on summary tasks [[5]](#ref-5). AgentSLR goes furthest, running the whole review with agents and scoring it against reviews curated by epidemiologists [[6]](#ref-6).
 
-**Where Mina fits.** These systems are scored on the papers they keep or on the text they write. None of them follows the papers that matter through each stage to see where they are lost. Mina is a review pipeline built around that measurement. Every stage is scored against expert decisions, every change must clear a rule written before its first run, and each round estimates how many relevant papers it has still not found.
+**Where Mina fits.** These systems are scored on the papers they keep or on the text they write. None of them follows the papers that matter through each stage to see where they are lost. Mina is a review pipeline built around that measurement. Each stage has its own score, every change must clear a rule written before its first run, and each round estimates how many relevant papers it has still not found.
 
 ## Method
 
-Mina works in rounds. Each round searches Semantic Scholar, OpenAlex, arXiv and the web, screens the abstracts against a written rubric, follows citations out from the strongest papers, reads the full text of what passes and writes a draft. A claim reaches the draft only if its quote appears in the paper and a verifier agent agrees the sentence says no more than the quote. The gaps the draft cannot fill become the next round's queries.
+Mina works in rounds. Each round searches Semantic Scholar, OpenAlex, arXiv and the web, screens the abstracts against a written rubric and follows citations out from the strongest papers. It reads the full text of the papers that pass, up to a set number a round, picks which of those the draft may use (triage) and writes the draft. A claim reaches the draft only if its quote appears in the paper and a verifier agent finds that the quote supports it, at least in part. The gaps the draft cannot fill become the next round's queries.
 
 Running the loop is the easy part. Measuring it is harder, because each stage needs something to be scored against.
 
 ![The four stages on a line. Search is scored against key papers from held-out surveys, screening against 16,242 abstracts labelled by experts, reading against AgentSLR extraction labels, and writing against quote checks and a verifier agent](/figures/projects/literature-review-pipeline/measures-light.svg "What each stage is scored against.")
 
-For screening the answer is known. AgentSLR's epidemiologists made an include or exclude call on each of 16,242 abstracts across seven pathogens [[6]](#ref-6), so the screener can be scored as a classifier against their calls. The same release holds the experts' extraction sheets, so reading is scored the same way. Search and the finished review have no labels like these. They are scored against key papers instead, the studies cited by published surveys on the same question, which Mina never sees while it runs.
+For screening the answer is known. AgentSLR's epidemiologists made an include or exclude call on each of 16,242 abstracts across seven pathogens [[6]](#ref-6), so the screener can be scored as a classifier against their calls. The same release holds the experts' extraction sheets, so reading is scored the same way. Search and the finished review have no labels like these. They are scored against key papers, the studies cited by published surveys on the same question. Those surveys are held out, meaning kept apart from the review they score.
 
 Model output varies from run to run. Ten passes of one screener prompt over the same 300 abstracts differed by up to 7 percentage points, which is enough to hide most of the changes worth testing or to fake one. So each change runs several times, is reported with an interval, and is judged against a rule fixed before its first run.
 
@@ -77,31 +77,31 @@ Four finished reviews were scored against 67 key papers from held-out surveys, a
 
 ![Key papers left after each stage of the pipeline, across four finished reviews: 67 key papers, 49 found by search, 46 passed screening, 19 read and 10 cited](/figures/projects/literature-review-pipeline/key-flow-light.svg "Totals across four finished reviews. Dashed outlines mark what each stage lost.")
 
-Reading more does not fix this on its own. Reading 30 more of the papers that passed screening added 1.33 of 17 wanted findings to a review, against a bar of 3 set beforehand. What gets read matters more than how much.
+Reading more does not fix this on its own. For one review I marked 17 findings from its held-out survey that the review ought to state. Reading 30 more of the papers that passed screening added 1.33 of them on average, against a bar of 3 set beforehand.
 
 ### Search
 
-Rewriting each query three ways recovered 40.6 % of the expert includes the stock search missed, the only design to clear its bar of a third. PubMed with MeSH terms came close at 33.2 %, and running the same queries ten times deeper reached 26.8 %.
+To compare search designs I borrowed the screening labels and counted how many of the papers the experts included (expert includes) each one found. The stock search, eight plain queries, found 9 %. Rewriting each query three ways recovered 40.6 % of the ones it missed, the only one of the four designs to clear the bar of a third. PubMed with MeSH terms, its fixed subject headings, came close at 33.2 %, and running the stock queries ten times deeper reached 26.8 %.
 
 ![Share of the missed expert includes each search design recovered: rewriting each query three ways 40.6 %, PubMed with MeSH terms 33.2 %, the same queries ten times deeper 26.8 % and plain PubMed 6.5 %, against a bar of one third](/figures/projects/literature-review-pipeline/query-arms-light.svg "Median of three passes. The dashed line marks the bar of a third, set before the test.")
 
 ### Screening
 
-On all 16,242 abstracts the screener scored a macro F1 of 0.77, level with the best model in the AgentSLR paper, for $5.67. Macro F1 averages the include and exclude classes, so a screener cannot score well by passing everything. The two get there in opposite ways. Mina keeps 83 % of expert includes to that model's 59 %, and the best published model rejects more of the papers the experts rejected.
+On all 16,242 abstracts the screener scored a macro F1 of 0.77, level with the best model in the AgentSLR paper, for $5.67. F1 runs from 0 to 1 and is high only when a screener finds most of a class and puts little else in it. Macro F1 averages it over the include and exclude classes, so a screener cannot score well by passing everything. Mina and the best model reach 0.77 in opposite ways. Mina keeps 83 % of expert includes to that model's 59 %, and the best published model rejects more of the papers the experts rejected.
 
-That trade explains where Mina falls behind. The screener is told to pass any abstract it is unsure about, because a wrong exclusion loses a paper for good while a wrong pass costs one more read. On Ebola, SARS and Zika many abstracts sit on that line, so Mina passes more of the papers the experts left out and macro F1 counts that against it. The cost is small downstream, since the screener passes 734 of the 745 papers the experts kept after reading the full text. The comparison is also not exact, because the paper ran its models with more reasoning and its labels are public.
+That trade explains why Mina falls behind on three of the seven pathogens, Ebola, SARS and Zika. The screener is told to pass any abstract it is unsure about, because a wrong exclusion loses a paper for good while a wrong pass costs one more read. On those three many abstracts leave the screener unsure, so Mina passes more of the papers the experts left out and macro F1 counts that against it. In return Mina loses little that matters later, since the screener passes 734 of the 745 papers the experts kept after reading the full text. The comparison is also not exact, because the paper ran its models with more reasoning and its labels are public.
 
 ![Macro F1 by pathogen for Mina's screener, with 95 % intervals, against the best published model. Mina is ahead on Nipah, Marburg and Lassa, level on MERS, and behind on SARS, Ebola and Zika](/figures/projects/literature-review-pipeline/pathogens-light.svg "Scored against expert include and exclude decisions. Lines show Mina's 95 % intervals.")
 
-Larger batches cost recall. At 30 abstracts a call the screener excluded 15 more expert includes a pass than at 15, so the cap stays at 15 ([Appendix A](#a-the-batch-size-rule)).
+Sending the screener more abstracts in one call can lose relevant papers. At 30 a call it wrongly excluded about 15 more of the 417 expert includes per pass than at 15, and 60 was inconclusive, so the cap stays at 15 ([Appendix A](#a-the-batch-size-rule)).
 
 ### Reading
 
-The extractor pulls structured fields out of each paper's full text, scored against the extraction sheets in the AgentSLR release. On the same model it trails AgentSLR's own method slightly, with a field F1 of 0.614 against 0.658 on 140 papers. The whole gap sits in two fields, whether a paper's code is available and whether its model is stochastic. When a paper does not say, Mina's extractor records nothing, as its rules ask, while the experts recorded an answer. Reading a blank as "no" closes most of the gap with no new model call. Mina flags which kinds of data a paper holds about as well or better, at $0.018 a paper for everything.
+The extractor pulls structured fields out of each paper's full text, scored against the extraction sheets in the AgentSLR release. On the same model it trails AgentSLR's own method slightly, with a field F1 of 0.614 against 0.658 on 140 papers. The whole gap sits in two fields, whether a paper's code is available and whether the disease model it describes is stochastic, meaning it has randomness built in. When a paper does not say, Mina's extractor records nothing, as its rules ask, while the experts recorded an answer. Reading a blank as "no" closes most of the gap with no new model call. Mina flags which kinds of data a paper holds about as well or better, at $0.018 a paper for everything.
 
 ### Writing
 
-The verifier was tested on claims whose right answer is known by construction. It caught all 200 claims whose passage had been turned around and all 100 claims set beside another paper's passage. It was also too strict on claims it had passed before, flagging 10 % of its rulings on them against a limit of 5 %. Of the 15 claims it flagged, ten were flagged in one pass only, which is run-to-run noise. The other five were flagged in both passes, and each flag names a detail the sentence adds to its passage, so the earlier verdicts on them were too lenient.
+The verifier was run twice on claims whose right answer is known by construction. Both times it caught all 100 claims whose passage had been edited to contradict them and all 50 claims set beside another paper's passage. It was also too strict on 100 claims it had passed before, flagging 10 % of its rulings on them against a limit of 5 %. Of the 15 claims it flagged, ten were flagged in one pass only, which is run-to-run noise. The other five were flagged in both passes, which suggests the earlier verdicts on them were too lenient, and most of the flags name a detail the sentence adds to its passage.
 
 ## Limitations
 
@@ -131,12 +131,12 @@ Reproducing the benchmarks needs the AgentSLR labels from the paper's release [[
 | Screen the same with Sonnet    | Sonnet          | per 1,000 abstracts | $5.11              |
 | Batch-size test, one pass      | Haiku           | 1,257 abstracts     | \$0.41 to \$0.68   |
 | Query rewrites, all runs       | Haiku           | 12 queries a run    | $0.13              |
-| Extract claims, one pass       | Sonnet          | 30 papers           | \$10.50 to \$11.22 |
-| Write one review draft         | Sonnet or Opus  | one review          | $1.57 (median)     |
-| Score four finished reviews    | Opus            | 20 calls            | $9.13              |
+| Extract claims, one pass       | Sonnet          | 30 papers           | \$10.15 to \$11.22 |
+| Write one review draft         | Opus            | one review          | $2.80 (median)     |
+| Score four finished reviews    | Opus and Fable  | 20 calls            | $9.13              |
 | Read-more test, three arms     | Sonnet and Opus | 142 calls           | $59.36             |
 
-The full log holds 465 runs between 9 November and 1 December 2026, at $490.85 in all.
+The full log holds 847 runs between 9 November and 1 December 2026, at $746.74 in all.
 
 ## Appendix
 

@@ -32,12 +32,12 @@ BOXES = {
     "pages": (0.7, 2.1, 1.05, 0.32, "Notebook pages"),
     "meta": (0.7, 1.65, 1.05, 0.32, "Meta Kaggle"),
     "store": (2.3, 2.1, 1.0, 0.62, "SQLite store"),
-    "lineage": (3.9, 2.35, 1.0, 0.32, "Lineage"),
-    "bundles": (3.9, 1.85, 1.0, 0.32, "Bundles"),
+    "bundles": (3.95, 2.1, 1.0, 0.32, "Bundles"),
     "report": (5.55, 2.1, 1.0, 0.42, "Report\n(fixed rules)"),
-    "brief": (0.7, 0.45, 1.05, 0.42, "Briefing"),
-    "haiku": (2.3, 0.45, 1.0, 0.42, "Haiku\nsubagents"),
-    "claude": (5.55, 0.45, 1.0, 0.42, "Claude\nsynthesis"),
+    "haiku": (2.08, 0.45, 1.0, 0.42, "Haiku\nsubagents"),
+    "lineage": (3.3, 0.45, 0.8, 0.32, "Lineage"),
+    "digest": (4.4, 0.45, 0.8, 0.32, "Digest"),
+    "claude": (5.55, 0.45, 1.0, 0.42, "Claude\nbriefing"),
 }
 MODELS = {"haiku", "claude"}
 
@@ -48,18 +48,19 @@ ARROWS = [
     ("api", "e", 0, "store", "w", 0.2),
     ("pages", "e", 0, "store", "w", 0),
     ("meta", "e", 0, "store", "w", -0.2),
-    ("store", "e", 0.15, "lineage", "w", 0),
-    ("store", "e", -0.15, "bundles", "w", 0),
-    ("lineage", "e", 0, "report", "w", 0.1),
-    ("bundles", "e", 0, "report", "w", -0.1),
-    ("brief", "e", 0, "haiku", "w", 0),
-    ("haiku", "n", 0, "store", "s", 0),
+    ("store", "e", 0, "bundles", "w", 0),
+    ("bundles", "e", 0, "report", "w", 0),
+    ("store", "s", -0.35, "haiku", "n", -0.13),
+    ("haiku", "n", 0.13, "store", "s", -0.09),
+    ("store", "s", 0.35, "lineage", "n", 0),
+    ("lineage", "e", 0, "digest", "w", 0),
+    ("digest", "e", 0, "claude", "w", 0),
     ("report", "s", 0, "claude", "n", 0),
 ]
 
 LANES = [
     (3.1, "Every six hours, no language model"),
-    (1.0, "/catchup session"),
+    (0.92, "/catchup session"),
 ]
 
 
@@ -143,28 +144,22 @@ def pipeline(t):
             zorder=1,
         )
 
-    # Labels on the two arrows that cross between the lanes.
+    # Labels on the arrows between the store and the subagents.
 
-    ax.text(
-        2.38,
-        1.2,
-        "claims",
-        ha="left",
-        va="center",
-        fontsize=8.5,
-        color=t["muted"],
-        bbox={"fc": t["bg"], "ec": "none", "pad": 1},
-    )
-    ax.text(
-        5.63,
-        1.2,
-        "read",
-        ha="left",
-        va="center",
-        fontsize=8.5,
-        color=t["muted"],
-        bbox={"fc": t["bg"], "ec": "none", "pad": 1},
-    )
+    for x, y, label, ha in (
+        (1.9, 0.92, "posts", "right"),
+        (2.26, 0.92, "claims", "left"),
+    ):
+        ax.text(
+            x,
+            y,
+            label,
+            ha=ha,
+            va="center",
+            fontsize=8.5,
+            color=t["muted"],
+            bbox={"fc": t["bg"], "ec": "none", "pad": 1},
+        )
     return fig
 
 
