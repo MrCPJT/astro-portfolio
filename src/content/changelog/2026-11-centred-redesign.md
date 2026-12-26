@@ -13,6 +13,6 @@ draft: false
 - Made images enlarge on click.[^yan]
 - Replaced the walking dinosaurs with a campfire scene: a blossom tree, the fox and a black cat.
 - Added an editor that works on the page in development, for rewriting text in place and leaving comments.
-- Added the Mina and Kintel projects.
+- Added the Kintel project and renamed the literature review pipeline to Mina.
 
 [^yan]: Borrowed from [Eugene Yan's site](https://eugeneyan.com/).

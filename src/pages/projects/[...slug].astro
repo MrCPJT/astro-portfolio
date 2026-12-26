@@ -29,7 +29,7 @@ const { project, moreProjects } = Astro.props;
     <MoreEntries
       heading="More projects"
       entries={moreProjects.map((entry) => ({
-        href: `/projects/${entry.id}`,
+        href: `/projects/${entry.id}/`,
         title: entry.data.title,
       }))}
     />

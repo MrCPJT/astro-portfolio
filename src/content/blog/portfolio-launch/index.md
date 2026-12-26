@@ -1,6 +1,6 @@
 ---
 title: "How I Built This Site"
-summary: "Why I wanted a site of my own, where its warm, pixel-art look comes from, and how building it with Claude Code let taste lead where front-end skill would have held me back."
+summary: "Why I wanted a site of my own, where its pixel-art look comes from, and how building it with Claude Code let taste lead where front-end skill would have held me back."
 date: 2026-05-31
 tags: ["portfolio", "astro", "web design"]
 categories: "meta"
@@ -23,33 +23,33 @@ Astro Fox is a clean, dark developer blog. It ships with a home page, a blog, a 
 
 _The original theme, as shown on the [live demo](https://jtfox.dev/)._
 
-This is how the site looked when it launched:
+This is an early version, with the first logo, an origami crane:
 
-![The home page of this site at launch, with a crane logo, an orange accent rule beside the name, and a career timeline](./current.jpg)
+![The home page of this site in early October 2026, with a crane logo, an orange accent rule beside the name, and a career timeline](./current.jpg)
 
-_The site at launch in May 2026._
+_The site in early October 2026._
 
-And this is how it looks now:
+And this is how it looked a month later:
 
 ![The home page of this site in November 2026, with a pixel-art fox logo, an orange accent rule beside the name, and a career timeline that groups roles by organisation](./now.jpg)
 
 _The site in November 2026, captured at tablet width._
 
-The bones are the same in all three, since the fixed header, the narrow reading column and the search button come from the theme. Almost everything on top of them changed, and it changed in small steps. The crane logo became a pixel-art fox, and the timeline now groups each role under its organisation. I expect the version you are reading to keep moving too.
+The bones are the same in all three, since the fixed header, the narrow reading column and the search button come from the theme. Almost everything on top of them changed, and it changed in small steps. The crane logo became a pixel-art fox, and the timeline now groups each role under its organisation. It has kept moving since. The colours are now cool grey and blue, the timeline sits on the About page, and a campfire scene has replaced the animals that walked along the footer.
 
 ## Comfy and cosy
 
-The look I wanted was comfortable and cosy. That is where the warm orange accent comes from, because I love warm lighting, and it sits on a dark brown-grey rather than the cool navy the theme started with.
+The look I wanted was comfortable and cosy. That is where the first warm orange accent came from, because I love warm lighting, and it sat on a dark brown-grey rather than the cool navy the theme started with. The palette has since cooled to grey and blue.
 
-The pixel art comes from two places. I've always loved nature, and I've always loved the pixel art in games like Terraria. The fox in the header, the animals that walk along the footer and the little thumbnail on each project card are all drawn pixel by pixel in that spirit.
+The pixel art comes from two places. I've always loved nature, and I've always loved the pixel art in games like Terraria. The fox in the header, the campfire scene in the footer and the little thumbnail on each project card are all drawn pixel by pixel in that spirit.
 
-Against that, the project pages are plain on purpose. Each one opens with what the project does and what came of it, and the figures sit near the top, so the warmth stays in the frame and out of the way of the work.
+Against that, the project pages are plain on purpose. The warmth stays in the frame and out of the way of the work.
 
 ## Taste first, code second
 
 Most of this site was built in sessions with Claude Code, Anthropic's coding agent. I'm not a front-end developer by nature, and on my earlier attempts the programming was always the bottleneck. I would know what I wanted a page to feel like long before I could make it do that.
 
-With an agent doing most of the typing, that order flipped. I could describe a palette, a layout or the walk of a footer animal, look at the result and push it closer to what I had in mind, without first spending a weekend learning how CSS grid behaves. It let me spend my time on the creative side, which is the part I was missing.
+With an agent doing most of the typing, that order flipped. I could describe a palette, a layout or the flick of a tail, look at the result and push it closer to what I had in mind, without first spending a weekend learning how CSS grid behaves. It let me spend my time on the creative side, which is the part I was missing.
 
 It is also one example of how much I now lean on agentic tools in general. Two of the projects on this site, Mina and Kintel, are agent pipelines of their own. Even the way I edit the site has changed. In development I can click any piece of text to rewrite it in place, or leave a comment on part of a page for Claude to pick up in its next session.
 
@@ -63,7 +63,7 @@ What I want to get better at is being intentional, so that each explanation is c
 
 For anyone who wants to do something similar, these are the changes that mattered most.
 
-- **Fewer pages.** The theme came with Home, Blog, Log and About, and I briefly added Projects and Resume. Several overlapped, so I cut back to Home, Projects, Blog and Resume, and each one now has a single job.
+- **Fewer pages.** The theme came with Home, Blog, Log and About, and I briefly added Projects and Resume. Several overlapped, so at launch I cut back to give each page a single job. The header now reads Home, Writings, Projects and About.
 - **Colour in one file.** The theme's Tailwind classes point at a handful of CSS custom properties, so recolouring the whole site meant editing `src/app/styles/global.css`. Dark mode redefines the same names, which means no component needs to know which theme is active.
 - **Content as data.** Posts, projects, the homepage text and the career timeline are Astro content collections, and each one checks its fields against a schema when the site builds. A typo in a date fails the build before it can ship a broken card.
 - **Notebooks become posts.** A small script runs `nbconvert` on a Jupyter notebook and turns it into a draft post with its figures, which I then edit down.

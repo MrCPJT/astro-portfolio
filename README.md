@@ -1,12 +1,12 @@
 # Connor Tynan Data Science Portfolio
 
-Personal portfolio website for data science work, live at [cpjt.dev](https://cpjt.dev). It hosts a career timeline, project case studies, a resume, and longer-form writing, including posts converted from Jupyter notebooks.
+Personal portfolio website for data science work, live at [cpjt.dev](https://cpjt.dev). It hosts a career timeline, project case studies, a resume, and longer-form writing. A script converts Jupyter notebooks into draft posts.
 
 Built with [Astro](https://astro.build/) from the [Astro Fox](https://astro.build/themes/details/astro-fox/) theme.
 
 ## Tech Stack
 
-- Astro with Markdown and MDX content collections (`blog`, `projects`)
+- Astro with Markdown and MDX content collections (`blog`, `projects`, `changelog`, `site`, `papers`, `timeline`)
 - SolidJS for the interactive blog list and tag filter
 - Tailwind CSS, with the colour palette defined as CSS variables in `src/app/styles/global.css`
 - Pagefind search (the index only exists after a build) and an RSS feed
@@ -36,9 +36,13 @@ corepack pnpm run notebook:convert -- notebooks/source/sample-model-diagnostics.
 ```text
 src/content/blog/        Blog posts, writing, and notebook-derived articles
 src/content/projects/    Data science case studies
-src/app/static/          Site constants, featured projects, roles and education
-src/pages/index.astro    Home page (hero, timeline, featured projects, latest posts)
-src/pages/resume.astro   Resume download page
+src/content/changelog/   Changelog entries
+src/content/site/        Home and About copy
+src/content/timeline.yaml  Roles and education
+src/content/papers.yaml  Recent papers
+src/app/static/          Site constants
+src/pages/index.astro    Home page (introduction, papers, newest projects, latest writing)
+src/pages/about.astro    About page, with the timeline and resume download
 public/resume/           Downloadable resume PDF
 notebooks/source/        Original Jupyter notebooks
 notebooks/published/     Optional reviewed conversion outputs
@@ -49,8 +53,8 @@ docs/                    Project and content workflow notes
 
 Where to change common things:
 
-- Roles, education and skills on the home page: `src/app/static/experience.ts`.
-- Featured projects on the home page: `FEATURED_PROJECTS` in `src/app/static/consts.ts`.
+- Roles and education: `src/content/timeline.yaml`.
+- Home and About copy: `src/content/site/home.md`.
 - Colours: the `--color-*` variables in `src/app/styles/global.css`, for light and dark mode.
 
 Blog posts require frontmatter like:

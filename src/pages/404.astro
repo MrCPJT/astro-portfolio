@@ -4,6 +4,7 @@ import Animation from "@/app/components/Animation.astro";
 ---
 
 <Layout
+  searchable={false}
   title="Page not found | Connor Tynan"
   description="The page you were looking for does not exist."
 >
@@ -12,7 +13,7 @@ import Animation from "@/app/components/Animation.astro";
       <h1 class="text-3xl font-bold text-[var(--color-text)]">
         Page not found
       </h1>
-      <p class="text-[var(--color-text-muted)]">
+      <p class="reading-text text-[var(--color-text-muted)]">
         That page does not exist or has moved.
       </p>
       <p class="flex flex-wrap items-center gap-3 pt-2">
@@ -23,13 +24,13 @@ import Animation from "@/app/components/Animation.astro";
           Home
         </a>
         <a
-          href="/projects"
+          href="/projects/"
           class="button-secondary inline-flex items-center rounded-md border px-4 py-2 text-sm font-medium transition-colors"
         >
           Projects
         </a>
         <a
-          href="/blog"
+          href="/blog/"
           class="button-secondary inline-flex items-center rounded-md border px-4 py-2 text-sm font-medium transition-colors"
         >
           Writings
