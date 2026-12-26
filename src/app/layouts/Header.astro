@@ -40,6 +40,19 @@ const isCurrent = (href: string) =>
         <Search />
         <button
           type="button"
+          class="keycap"
+          aria-label="Serif text"
+          aria-pressed="false"
+          title="Switch between sans and serif text"
+          data-font-toggle
+        >
+          <span class="keycap-face keycap-face-icon" aria-hidden="true">
+            <span class="font-glyph font-glyph-sans">Aa</span>
+            <span class="font-glyph font-glyph-serif">Aa</span>
+          </span>
+        </button>
+        <button
+          type="button"
           class="keycap theme-toggle"
           aria-label="Toggle colour theme"
           aria-pressed="false"
@@ -280,6 +293,22 @@ const isCurrent = (href: string) =>
     }
   }
 
+  /* The glyph shows the font a click switches to, as the theme key does. */
+
+  .font-glyph {
+    font-size: 1.125rem;
+    line-height: 1;
+  }
+
+  .font-glyph-serif {
+    font-family: var(--font-serif);
+  }
+
+  :global(html:not([data-font="serif"])) .font-glyph-sans,
+  :global(html[data-font="serif"]) .font-glyph-serif {
+    display: none;
+  }
+
   /*
    * Pixel sun and moon from public/sprites/*-toggle.png: 3 frames of 11×11,
    * drawn at 2x. The icon shows the mode a click switches to. Hover or focus
@@ -331,5 +360,6 @@ const isCurrent = (href: string) =>
 
 <script>
   import "@/app/scripts/theme";
+  import "@/app/scripts/readingFont";
   import "@/app/scripts/navigation";
 </script>

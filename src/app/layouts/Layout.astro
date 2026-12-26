@@ -29,6 +29,9 @@ const { title, description, type, searchable = true } = Astro.props;
 
       document.documentElement.classList.toggle("dark", theme === "dark");
       document.documentElement.dataset.theme = theme;
+
+      document.documentElement.dataset.font =
+        localStorage.getItem("font") === "serif" ? "serif" : "sans";
     </script>
     <BaseHead title={title} description={description} type={type} />
   </head>

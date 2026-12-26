@@ -14,7 +14,7 @@ export function BlogCard(props: BlogCardProps) {
     >
       <h2 class="text-xl font-medium">{post.title}</h2>
 
-      <p class="mt-3 line-clamp-2 text-sm text-[var(--color-text-muted)]">
+      <p class="reading-text mt-3 line-clamp-2 text-sm text-[var(--color-text-muted)]">
         {post.summary}
       </p>
     </a>
