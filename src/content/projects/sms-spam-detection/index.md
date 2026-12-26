@@ -5,7 +5,7 @@ startDate: "2023-11-01"
 endDate: "2023-12-31"
 domain: "Natural language processing and cloud deployment"
 summary: "A machine learning project that classifies SMS messages as spam or legitimate text, then packages the trained model for serverless inference on AWS."
-outcome: "An SGD classifier reached 97.9 % accuracy and a spam F1 of 0.919 on 1,115 held-out messages, then shipped as a Docker image behind AWS Lambda and API Gateway."
+outcome: "An SGD classifier reached 97.9 % accuracy and a spam F1 of 0.919 on 1,115 held-out messages. A version of it, scored differently, shipped as a Docker image behind AWS Lambda and API Gateway."
 thumbnail: "/sprites/projects/sms-spam-detection.png"
 hero:
   src: "/figures/projects/sms-spam-detection/hero.webp"
@@ -30,7 +30,7 @@ link: "https://github.com/MrCPJT/SMS-Spam-Detection"
 
 Spam texts range from nuisance adverts to scams that cost people money, and a filter has to stop them without losing the messages people want. A model that scores well in a notebook still protects no one until something can call it.
 
-This project trained an SMS spam filter and took it through to a working service. The best of six models reached 97.9 % accuracy on 1,115 held-out messages and an F1 of 0.919 for spam, where 1 is perfect. A version of it then shipped as a Docker image behind AWS Lambda and API Gateway.
+This project trained an SMS spam filter and took it through to a working service. The best of six models reached 97.9 % accuracy on 1,115 held-out messages and an F1 of 0.919 for spam, where 1 is perfect, although some held-out messages also appeared in training. A version of it then shipped as a Docker image behind AWS Lambda and API Gateway.
 
 ---
 
@@ -48,11 +48,11 @@ This project trained an SMS spam filter and took it through to a working service
 
 Messages were explored with `pandas` and `matplotlib`, then prepared for modelling. Each message was split into words, reduced to dictionary forms, cleared of common words that carry no signal and turned into a vector of word counts, which ignores word order and gives less weight to words found in many messages.
 
-The messages were split at random into 60 % for training, 20 % for validation and 20 % held out, so the last two sets hold 1,115 messages each. Six `scikit-learn` models were trained with default settings and compared on the validation set. The best was tuned on the training and validation messages together, guided by a grid search, which tries every combination of listed settings, then scored on the held-out set.
+The messages were split at random into 60 % for training, 20 % for validation and 20 % held out, so the last two sets hold 1,115 messages each. Six `scikit-learn` models were trained with default settings and compared on the validation set. For the best one, a grid search, which tries every combination of listed settings, was run on the training and validation messages together. The final model kept the loss function the search picked but not its other settings. It was trained on those same messages and scored on the held-out set.
 
-The trained model was saved with `pickle` and packaged with its inference code into a Docker image, which holds everything needed to run it. The image was pushed to Elastic Container Registry (ECR), the image store of Amazon Web Services (AWS), and run on AWS Lambda, a service that runs code on request without a server to manage. API Gateway gave the function an HTTPS address that other programs can call.
+A separate script retrained the model for deployment, and that copy was saved with `pickle` and packaged with its inference code into a Docker image, which holds everything needed to run it. The image was pushed to Elastic Container Registry (ECR), the image store of Amazon Web Services (AWS), and run on AWS Lambda, a service that runs code on request without a server to manage. API Gateway gave the function an HTTPS address that other programs can call.
 
-![Diagram of the deployment pipeline from notebook to Docker image, Amazon ECR, AWS Lambda and API Gateway](/figures/projects/sms-spam-detection/deployment-pipeline-light.svg "A Docker image on ECR, run by Lambda behind API Gateway.")
+![Diagram of the deployment pipeline from training script to Docker image, Amazon ECR, AWS Lambda and API Gateway](/figures/projects/sms-spam-detection/deployment-pipeline-light.svg "A Docker image on ECR, run by Lambda behind API Gateway.")
 
 ## Results
 
@@ -68,7 +68,9 @@ All six models scored 97–98 % accuracy on the validation set, and a model that
 
 ### The final model
 
-The tuned SGD model reached 97.9 % accuracy and an F1 of 0.919 on the held-out messages. The untuned model scored 97.8 % and 0.912, so tuning gained only one or two more correct answers in 1,115.
+The final SGD model reached 97.9 % accuracy and an F1 of 0.919 on the held-out messages. The untuned model scored 97.8 % and 0.912, so tuning gained only one or two more correct answers in 1,115.
+
+The data holds 403 duplicate rows, which were not removed before the split. As a result, 130 of the 1,115 held-out messages, including 32 of the 150 spam ones, have identical text in the messages used for training. The scores are therefore likely to be higher than they would be on wholly unseen messages.
 
 ### The service
 
@@ -80,6 +82,8 @@ A test call to the deployed Lambda function took about 109 ms after an 8.5 s col
 2. <span id="limitation-2"></span>The model counts words and ignores their order, and tuning it gained almost nothing, so any real improvement probably needs another kind of model ([The final model](#the-final-model)).
 3. <span id="limitation-3"></span>The cold start adds 8.5 s to the first call after a quiet spell ([The service](#the-service)).
 4. <span id="limitation-4"></span>Nothing watches the model once deployed, so a change in what spam looks like would go unnoticed.
+5. <span id="limitation-5"></span>Duplicate messages sit on both sides of the split, so the held-out scores are not a clean test on unseen text ([The final model](#the-final-model)).
+6. <span id="limitation-6"></span>The deployed model is a separate refit that receives uncleaned text, and it was not scored in that form ([The service](#the-service)).
 
 ## Next Steps
 
@@ -89,6 +93,8 @@ The project has ended, so these steps describe how a maintained version would di
 2. Models that read word order are the next thing to compare, since tuning the current one gained little.
 3. Keeping one copy of the function warm would remove the cold start, at a small running cost.
 4. A light monitoring loop would track the share of messages flagged and the number flagged by mistake, send the mistakes for review and trigger retraining when either moves.
+5. Removing duplicate messages before the split and scoring again would give a cleaner figure.
+6. The service should apply the same cleaning as training, and the deployed model should then be scored directly.
 
 ## Technical Notes
 

@@ -59,11 +59,11 @@ MODELS = [
     ("Logistic\nregression", 0.81),
 ]
 
-# The route from notebook to endpoint. Dockerfile, lambda_function.py and
-# the README's deployment section.
+# The route from training script to endpoint. model.py, Dockerfile,
+# lambda_function.py and the README's deployment section.
 
 STAGES = [
-    ("Notebook", "clean text,\ntrain SGD"),
+    ("Training script", "clean text,\ntrain SGD"),
     ("Docker image", "model and\nhandler"),
     ("Amazon ECR", "image\nregistry"),
     ("AWS Lambda", "runs the\ncontainer"),
@@ -199,7 +199,7 @@ def model_comparison(t):
 
 
 def deployment_pipeline(t):
-    """The five stages from notebook to endpoint on one line."""
+    """The five stages from training script to endpoint on one line."""
     width = 6.4
     fig = plt.figure(figsize=(width, 2.0))
     ax = fig.add_axes((0, 0, 1, 1))

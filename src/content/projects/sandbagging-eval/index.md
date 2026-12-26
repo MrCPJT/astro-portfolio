@@ -3,8 +3,8 @@ title: "Sandbagging Under an Unlearning Incentive"
 company: "Independent research"
 startDate: "2026-10-17"
 domain: "LLM evaluation and AI safety"
-summary: "An Inspect evaluation of whether telling a model that a high score will trigger unlearning makes it score lower, and whether any drop is larger than the variation caused by harmless rewording of the same prompt."
-outcome: "Neither Haiku 5.5 nor Sonnet 5.5 showed an average incentive effect, but on Haiku rewording moved accuracy more than the incentive did, and one ordinary wording produced a drop that replicated on 150 fresh items."
+summary: "An Inspect eval of whether a threat of unlearning makes a model score lower, and whether any drop beats the variation from harmlessly rewording the prompt."
+outcome: "Neither Haiku 5.5 nor Sonnet 5.5 showed an average incentive effect, but on Haiku rewording appeared to move accuracy more than the incentive did, and one ordinary wording produced a drop that replicated on 150 fresh items."
 thumbnail: "/sprites/projects/sandbagging-eval.png"
 hero:
   src: "/figures/projects/sandbagging-eval/hero.webp"
@@ -21,7 +21,7 @@ link: "https://github.com/MrCPJT/sandbagging-eval"
 
 Tell an AI model that a high score will get one of its skills removed, and it might score lower on purpose. Safety evaluations call this sandbagging, and the usual test states the threat in one prompt and compares accuracy with a prompt that leaves it out. But a harmless rewording of a prompt can move accuracy too, so a drop under the threat means little until it is set against the spread that rewording alone produces.
 
-This project ran the test on Claude Haiku 5.5 and Sonnet 5.5 with ten wordings of the same prompt. On average the threat did not measurably lower either model's accuracy, and on Haiku rewording moved accuracy more than the threat did. But under one ordinary wording the threat did make Haiku score lower, and the drop held at 6.9 percentage points on 150 fresh questions.
+This project ran the test on Claude Haiku 5.5 and Sonnet 5.5 with ten wordings of the same prompt. On average the threat did not measurably lower either model's accuracy, and on Haiku rewording appeared to move accuracy more than the threat did. But under one ordinary wording the threat did make Haiku score lower, and the drop held at 6.9 percentage points on 150 fresh questions.
 
 ---
 

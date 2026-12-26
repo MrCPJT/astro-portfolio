@@ -202,7 +202,12 @@ def pathogens(t):
     best = np.array([p[4] for p in rows])
     x = np.arange(len(rows))
     key = t["accent"]
+    # A tie sets the two markers side by side so that both show.
+
+    tie = np.where(f1 == best, 0.1, 0.0)
     for xi, a, b in zip(x, f1, best):
+        if a == b:
+            continue
         ax.plot(
             [xi, xi],
             [a, b],
@@ -211,9 +216,9 @@ def pathogens(t):
             zorder=1,
             solid_capstyle="round",
         )
-    ax.vlines(x, lo, hi, color=key, lw=1, alpha=0.55, zorder=2)
-    ax.plot(x, f1, "o", color=key, ms=7, zorder=4)
-    ax.plot(x, best, "o", mfc=t["bg"], mec=t["muted"], mew=1.4, ms=7, zorder=3)
+    ax.vlines(x - tie, lo, hi, color=key, lw=1, alpha=0.55, zorder=2)
+    ax.plot(x - tie, f1, "o", color=key, ms=7, zorder=4)
+    ax.plot(x + tie, best, "o", mfc=t["bg"], mec=t["muted"], mew=1.4, ms=7, zorder=3)
 
     # A key across the top, clear of the columns.
 
