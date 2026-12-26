@@ -95,6 +95,7 @@ const en = {
     filterLabel: "Filter posts by tag",
     clear: "Clear",
     more: "More posts",
+    updated: (date: string) => `Updated ${date}`,
     comments: "Comments",
   },
   changelog: {
@@ -207,6 +208,7 @@ const ja: typeof en = {
     filterLabel: "タグで記事を絞り込む",
     clear: "解除",
     more: "ほかの記事",
+    updated: (date: string) => `${date}更新`,
     comments: "コメント",
   },
   changelog: {

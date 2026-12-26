@@ -11,6 +11,10 @@ const format = (
     timeZone: "UTC",
   }).format(date);
 
+/** Formats a day such as "31 May 2026", or "2026年5月31日" in Japanese. */
+export const formatDate = (date: Date, locale: Locale) =>
+  format(date, locale, { day: "numeric", month: "short", year: "numeric" });
+
 const month = (date: Date, locale: Locale) =>
   format(date, locale, { month: "short" });
 

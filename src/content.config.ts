@@ -2,14 +2,28 @@ import { defineCollection } from "astro:content";
 import { file, glob } from "astro/loaders";
 import { z } from "astro/zod";
 
+/**
+ * Animated pixel-art scene under a title. src is the animation and still the
+ * frame shown to readers who ask for reduced motion, both paths under public/.
+ */
+const heroSchema = z.object({
+  src: z.string(),
+  still: z.string(),
+  alt: z.string(),
+  width: z.number(),
+  height: z.number(),
+});
+
 const blogSchema = z.object({
   title: z.string(),
   summary: z.string(),
   tags: z.array(z.string()),
   categories: z.string(),
-  image: z.string().optional(),
   draft: z.boolean().optional(),
   date: z.coerce.date(),
+  /** The day of the last real change to the text. */
+  updated: z.coerce.date().optional(),
+  hero: heroSchema.optional(),
   /** A quote shown under the title, before the post begins. */
   epigraph: z
     .object({ text: z.string(), source: z.string().optional() })
@@ -34,20 +48,7 @@ const projectSchema = z.object({
   image: z.string().optional(),
   /** Pixel-art thumbnail, 32×24, under public/sprites/projects/. */
   thumbnail: z.string().optional(),
-  /**
-   * Animated pixel-art scene under the title. src is the animation and
-   * still the frame shown to readers who ask for reduced motion, both
-   * paths under public/.
-   */
-  hero: z
-    .object({
-      src: z.string(),
-      still: z.string(),
-      alt: z.string(),
-      width: z.number(),
-      height: z.number(),
-    })
-    .optional(),
+  hero: heroSchema.optional(),
   technologies: z.array(z.string()),
   link: z.string().optional(),
   /** Lists the project ahead of unpinned ones on the projects page. */
