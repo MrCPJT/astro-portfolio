@@ -7,7 +7,7 @@ import { LINKS } from "@/app/config/route";
 const pathname = Astro.url.pathname;
 
 const isCurrent = (href: string) =>
-  pathname === href || pathname.startsWith(`${href}/`);
+  href === "/" ? pathname === href : pathname.startsWith(href);
 ---
 
 <div class="scroll-sentinel" data-scroll-sentinel aria-hidden="true"></div>
@@ -41,7 +41,7 @@ const isCurrent = (href: string) =>
         <button
           type="button"
           class="keycap theme-toggle"
-          aria-label="Toggle color theme"
+          aria-label="Toggle colour theme"
           aria-pressed="false"
           data-theme-toggle
         >

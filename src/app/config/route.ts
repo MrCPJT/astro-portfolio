@@ -10,14 +10,14 @@ export const LINKS: Link[] = [
   },
   {
     title: "Writings",
-    href: "/blog",
+    href: "/blog/",
   },
   {
     title: "Projects",
-    href: "/projects",
+    href: "/projects/",
   },
   {
     title: "About",
-    href: "/about",
+    href: "/about/",
   },
 ];

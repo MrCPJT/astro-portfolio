@@ -36,7 +36,8 @@ const tags = post.data.tags || [];
 ---
 
 <Layout
-  title={post.data.title}
+  type="article"
+  title={`${post.data.title} | Connor Tynan`}
   description={post.data.summary || `${post.data.title} | Connor Tynan`}
 >
   <div class="pt-12">
@@ -104,7 +105,7 @@ const tags = post.data.tags || [];
       <MoreEntries
         heading="More posts"
         entries={post.morePosts.map((entry) => ({
-          href: `/blog/${entry.id}`,
+          href: `/blog/${entry.id}/`,
           title: entry.data.title,
         }))}
       />

@@ -18,7 +18,7 @@ export default defineConfig({
   site: "https://cpjt.dev",
 
   redirects: {
-    "/resume": "/about",
+    "/resume": "/about/",
   },
 
   // CSS goes inline in each page, so the first paint waits on no request.
@@ -27,6 +27,10 @@ export default defineConfig({
     format: "directory",
     inlineStylesheets: "always",
   },
+
+  // The security policy blocks data: URLs, so no asset is inlined as one.
+
+  vite: { build: { assetsInlineLimit: 0 } },
 
   // Keeps the space between adjacent inline elements.
 

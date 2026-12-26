@@ -9,6 +9,6 @@ Hi! My name is Connor and I am a data scientist working at the UK's National Phy
 
 At work I quantify uncertainty in measurement data across a variety of domains, including medical imaging (MRI), photovoltaics, quantum RNG, and cell biology. The fields have little in common, but the question of how much we can trust our results is always the same, and that is what I love about it.
 
-A current interest of mine is how agents can be used to synthesise information, form hypotheses, and ultimately progress towards an "AI scientist". Currently, I am working on Mina, an open-source agentic SLR tool, and Kintel, an open-source tool for collecting a Kaggle competition's forum, notebooks, and leaderboard into a database that users can query.
+A current interest of mine is how agents can be used to synthesise information, form hypotheses, and ultimately progress towards an "AI scientist". Currently, I am working on Mina, an agentic SLR tool, and Kintel, a tool for collecting a Kaggle competition's forum, notebooks and leaderboard into a database that users can query.
 
 In my free time, I enjoy exploring London's green spaces with my partner, building up my running mileage, and messing around with computers. I'm also interested in Japanese and Russian literature and try to read a few books a year.

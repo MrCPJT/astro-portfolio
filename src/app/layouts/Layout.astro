@@ -7,9 +7,14 @@ import ScrollToTop from "../components/ScrollToTop.astro";
 interface Props {
   title: string;
   description?: string;
+  type?: "website" | "article";
+
+  // Search covers the page text unless this is off.
+
+  searchable?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, type, searchable = true } = Astro.props;
 ---
 
 <!doctype html>
@@ -25,14 +30,17 @@ const { title, description } = Astro.props;
       document.documentElement.classList.toggle("dark", theme === "dark");
       document.documentElement.dataset.theme = theme;
     </script>
-    <BaseHead title={title} description={description} />
+    <BaseHead title={title} description={description} type={type} />
   </head>
 
   <body
     class="min-h-screen flex flex-col bg-[var(--color-background)] text-[var(--color-text)]"
   >
     <Header />
-    <main class="shell mx-auto px-4 pt-24 flex-1 w-full">
+    <main
+      class="shell mx-auto px-4 pt-24 flex-1 w-full"
+      data-pagefind-body={searchable ? true : undefined}
+    >
       <slot />
     </main>
     <Footer />
