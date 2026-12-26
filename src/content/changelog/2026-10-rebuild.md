@@ -1,6 +1,6 @@
 ---
-period: "1–17 October 2026"
-date: 2026-10-17
+period: "1–18 October 2026"
+date: 2026-10-18
 draft: false
 ---
 
@@ -12,3 +12,7 @@ draft: false
 - Turned the Resume page into a download page and removed the About page.
 - Kept draft posts out of production pages and the RSS feed.
 - Added the sandbagging evaluation project and a new social card.
+
+![The home page in early October 2026, with a crane logo, an orange accent rule beside the name, and a career timeline](./2026-10-rebuild.jpg)
+
+_The home page in early October 2026._

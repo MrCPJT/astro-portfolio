@@ -398,6 +398,24 @@ article img[role="button"] {
   object-fit: contain;
 }
 
+/*
+ * On a narrow screen a fitted figure is no bigger than it was on the page. It
+ * opens at twice the window's width instead, and the reader pans across it.
+ */
+
+@media (max-width: 40rem) {
+  .figure-zoom {
+    overflow: auto;
+  }
+
+  .figure-zoom img {
+    width: 200vw;
+    max-width: none;
+    height: auto;
+    min-height: 100%;
+  }
+}
+
 html:has(.figure-zoom[open]) {
   overflow: hidden;
 }
