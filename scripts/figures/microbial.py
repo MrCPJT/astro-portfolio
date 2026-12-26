@@ -5,6 +5,10 @@
 """Figures for the microbial interactions project page.
 
     uv run scripts/figures/microbial.py
+    uv run scripts/figures/microbial.py ja
+
+The second form draws the Japanese versions into a ja/ folder. It needs macOS
+for the Japanese font.
 
 The numbers come from the Mathematically-Modelling-Microbial-Interactions
 repository. Bacterial counts are copied from its Experimental Data
@@ -23,7 +27,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 import matplotlib.pyplot as plt
 import numpy as np
-from house import REPO, render
+from house import REPO, render, translator
 from matplotlib.lines import Line2D
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 from scipy.integrate import solve_ivp
@@ -99,6 +103,40 @@ TITLES = {
     "phase-planes": "Phase planes of the four fitted co-culture models",
 }
 
+# Japanese for the labels above and in the figures below.
+
+JAPANESE = {
+    "Bacterial counts grown alone and in co-culture": "単独培養と共培養での細菌数",
+    "Fitted model against co-culture data, four cases": "共培養のデータと当てはめたモデル（4つのケース）",
+    "Phase planes of the four fitted co-culture models": "当てはめた4つの共培養モデルの相平面",
+    "S. aureus": "黄色ブドウ球菌",
+    "P. aeruginosa": "緑膿菌",
+    "Alone": "単独培養",
+    "Co-culture": "共培養",
+    "Hour": "時間",
+    "Bacteria per mL": "1 mLあたりの細菌数",
+    "Case {}": "ケース{}",
+    "Count relative to hour 0": "0時間目に対する比",
+    "Mean data": "平均データ",
+    "S. aureus, relative to hour 0": "黄色ブドウ球菌（0時間目に対する比）",
+    "P. aeruginosa, relative to hour 0": "緑膿菌（0時間目に対する比）",
+    "Model trajectory": "モデルの軌道",
+    "S. aureus nullcline": "黄色ブドウ球菌のヌルクライン",
+    "P. aeruginosa nullcline": "緑膿菌のヌルクライン",
+    "Stable node": "安定結節点",
+    "Saddle": "鞍点",
+    "Unstable node": "不安定結節点",
+    "Fit to mono-culture data": "単独培養のデータに当てはめる",
+    "growth rates and self-limiting terms": "増殖率と自己抑制項",
+    "then fit to co-culture data, refitting": "次に、共培養のデータに当てはめ直す",
+    "cross terms only": "相互作用項のみ",
+    "cross terms and\ngrowth rates": "相互作用項と\n増殖率",
+    "cross terms and\nself-limiting terms": "相互作用項と\n自己抑制項",
+    "all six\nparameters": "6つの\nパラメーターすべて",
+}
+
+tr = translator(JAPANESE)
+
 
 def _rhs(p):
     """The two-species generalised Lotka-Volterra model, report eq. 11-12."""
@@ -150,7 +188,7 @@ def _powers(ax):
 
 def _suptitle(fig, t, name):
     fig.suptitle(
-        TITLES[name],
+        tr(TITLES[name]),
         fontsize=12.5,
         fontweight="semibold",
         color=t["ink"],
@@ -191,18 +229,18 @@ def co_culture_data(t):
                 color=c,
                 ms=3.5,
                 lw=1.6 if culture == "co" else 1.3,
-                label=label,
+                label=tr(label),
             )
         ax.set_yscale("log")
-        ax.set_title(name, fontsize=10.5, color=t["ink"], loc="left")
+        ax.set_title(tr(name), fontsize=10.5, color=t["ink"], loc="left")
         ax.set_xticks(range(0, 14, 2))
         ax.set_xlim(-0.5, 13.5)
-        ax.set_xlabel("Hour")
+        ax.set_xlabel(tr("Hour"))
         ax.minorticks_off()
     axes[0].set_ylim(1e5, 1e13)
     axes[0].set_yticks([1e6, 1e8, 1e10, 1e12])
     _powers(axes[0])
-    axes[0].set_ylabel("Bacteria per mL")
+    axes[0].set_ylabel(tr("Bacteria per mL"))
     axes[0].legend(loc="upper left", handlelength=1.6)
     return _finish(fig, axes, t, "co-culture-data")
 
@@ -215,17 +253,19 @@ def model_fits(t):
     for case, p in CASES.items():
         tt, (y1, y2) = _solve(p)
         z = 3 if case == CHOSEN else 2
-        axes[0].plot(tt, y1, **style[case], zorder=z, label=f"Case {case}")
+        axes[0].plot(
+            tt, y1, **style[case], zorder=z, label=tr("Case {}").format(case)
+        )
         axes[1].plot(tt, y2, **style[case], zorder=z)
     for ax, data in zip(axes, (CO_SA, CO_PA)):
         ax.plot(HOURS, data, "x", color=t["ink"], ms=5, mew=1.2, zorder=4)
         ax.set_xlim(0, 13.4)
         ax.set_xticks(range(0, 14, 2))
-        ax.set_xlabel("Hour")
-    axes[0].set_title(SPECIES["sa"], fontsize=10.5, loc="left")
-    axes[1].set_title(SPECIES["pa"], fontsize=10.5, loc="left")
+        ax.set_xlabel(tr("Hour"))
+    axes[0].set_title(tr(SPECIES["sa"]), fontsize=10.5, loc="left")
+    axes[1].set_title(tr(SPECIES["pa"]), fontsize=10.5, loc="left")
     axes[0].set_ylim(0, 500)
-    axes[0].set_ylabel("Count relative to hour 0")
+    axes[0].set_ylabel(tr("Count relative to hour 0"))
     axes[1].set_yscale("log")
     axes[1].set_ylim(0.5, 3e6)
     axes[1].minorticks_off()
@@ -235,7 +275,7 @@ def model_fits(t):
     handles.append(
         Line2D([], [], ls="", marker="x", color=t["ink"], ms=5, mew=1.2)
     )
-    labels.append("Mean data")
+    labels.append(tr("Mean data"))
     axes[0].legend(
         handles, labels, loc="upper left", fontsize=9, handlelength=2.2
     )
@@ -335,21 +375,21 @@ def phase_planes(t):
         ax.xaxis.set_major_formatter(_short)
         ax.yaxis.set_major_formatter(_short)
         ax.set_title(
-            f"Case {case}",
+            tr("Case {}").format(case),
             fontsize=10.5,
             loc="left",
             color=t["accent"] if case == CHOSEN else t["ink"],
         )
     for ax in axes[1]:
-        ax.set_xlabel("S. aureus, relative to hour 0")
+        ax.set_xlabel(tr("S. aureus, relative to hour 0"))
     for ax in axes[:, 0]:
-        ax.set_ylabel("P. aeruginosa, relative to hour 0")
+        ax.set_ylabel(tr("P. aeruginosa, relative to hour 0"))
 
     # One key for all four panels, along the bottom.
 
     dot = {"ls": "", "marker": "o", "ms": 6.5, "mew": 1.3}
     handles = [
-        Line2D([], [], color=t["accent"], lw=2, label="Model trajectory"),
+        Line2D([], [], color=t["accent"], lw=2, label=tr("Model trajectory")),
         Line2D(
             [],
             [],
@@ -358,20 +398,22 @@ def phase_planes(t):
             color=t["ink"],
             ms=4.5,
             mew=1.1,
-            label="Mean data",
+            label=tr("Mean data"),
         ),
-        Line2D([], [], color=t["muted"], lw=1.2, label="S. aureus nullcline"),
+        Line2D(
+            [], [], color=t["muted"], lw=1.2, label=tr("S. aureus nullcline")
+        ),
         Line2D(
             [],
             [],
             color=t["muted"],
             lw=1.2,
             ls=(0, (4, 2)),
-            label="P. aeruginosa nullcline",
+            label=tr("P. aeruginosa nullcline"),
         ),
-        Line2D([], [], **dot, **marker["stable"], label="Stable node"),
-        Line2D([], [], **dot, **marker["saddle"], label="Saddle"),
-        Line2D([], [], **dot, **marker["unstable"], label="Unstable node"),
+        Line2D([], [], **dot, **marker["stable"], label=tr("Stable node")),
+        Line2D([], [], **dot, **marker["saddle"], label=tr("Saddle")),
+        Line2D([], [], **dot, **marker["unstable"], label=tr("Unstable node")),
     ]
     fig.legend(
         handles=handles,
@@ -434,7 +476,7 @@ def workflow(t):
     ax.text(
         top[0],
         top[1] + 0.1,
-        "Fit to mono-culture data",
+        tr("Fit to mono-culture data"),
         ha="center",
         va="center",
         fontsize=10.5,
@@ -445,7 +487,7 @@ def workflow(t):
     ax.text(
         top[0],
         top[1] - 0.14,
-        "growth rates and self-limiting terms",
+        tr("growth rates and self-limiting terms"),
         ha="center",
         va="center",
         fontsize=9,
@@ -458,7 +500,7 @@ def workflow(t):
     ax.text(
         top[0] + 0.08,
         (top[1] - 0.31 + split) / 2,
-        "then fit to co-culture data, refitting",
+        tr("then fit to co-culture data, refitting"),
         ha="left",
         va="center",
         fontsize=9,
@@ -474,7 +516,7 @@ def workflow(t):
         ax.text(
             x,
             y + 0.2,
-            f"Case {case}",
+            tr("Case {}").format(case),
             ha="center",
             va="center",
             fontsize=10.5,
@@ -485,7 +527,7 @@ def workflow(t):
         ax.text(
             x,
             y - 0.12,
-            what,
+            tr(what),
             ha="center",
             va="center",
             fontsize=9,

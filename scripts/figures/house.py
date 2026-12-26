@@ -8,6 +8,7 @@ one that matches the theme.
 
 from contextlib import contextmanager
 from pathlib import Path
+import sys
 import tempfile
 
 import matplotlib
@@ -17,6 +18,10 @@ import matplotlib.pyplot as plt
 from matplotlib import font_manager
 
 REPO = Path(__file__).resolve().parents[2]
+
+# A script run with "ja" draws its figures in Japanese.
+
+LOCALE = "ja" if "ja" in sys.argv[1:] else "en"
 
 # bg is the colour behind the figure. It fills open markers and is never
 # painted as a background. A highlight tile sits on a card, so it takes the
@@ -66,6 +71,11 @@ BASE = {
 
 FONT = "IBM Plex Sans"
 
+# Japanese glyphs come from macOS's gothic, which is also what the page's own
+# Japanese text uses there. Latin text and numbers stay in IBM Plex Sans.
+
+FONT_JA = "Hiragino Sans"
+
 
 def _load_site_font():
     """Register the site's woff2 fonts with matplotlib, which reads TTF only."""
@@ -91,7 +101,7 @@ def theme(mode: str, surface: str = "page"):
     t = {**INKS[mode], "bg": SURFACES[surface][mode]}
     rc = {
         **BASE,
-        "font.family": FONT,
+        "font.family": [FONT, FONT_JA] if LOCALE == "ja" else FONT,
         "text.color": t["ink"],
         "axes.labelcolor": t["muted"],
         "axes.edgecolor": t["muted"],
@@ -109,8 +119,23 @@ def save(fig, directory: Path, name: str, mode: str):
     plt.close(fig)
 
 
+def translator(japanese: dict[str, str]):
+    """Return a function giving a label in the language being drawn. A label
+    with no Japanese, such as a name, stays as it is."""
+    return lambda s: japanese.get(s, s) if LOCALE == "ja" else s
+
+
+def percent(value: float, digits: int = 0) -> str:
+    """A percentage, set the way the page sets it in each language."""
+    space = "" if LOCALE == "ja" else " "
+    return f"{value:.{digits}f}{space}%"
+
+
 def render(figures: dict, directory: Path, surface: str = "page"):
-    """Draw each figure function in both themes into directory."""
+    """Draw each figure function in both themes into directory. Japanese
+    versions go into a ja/ folder inside it."""
+    if LOCALE == "ja":
+        directory = directory / "ja"
     for name, draw in figures.items():
         for mode in INKS:
             with theme(mode, surface) as t:

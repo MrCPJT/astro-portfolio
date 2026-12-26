@@ -5,6 +5,10 @@
 """Figures for the kintel project page.
 
     uv run scripts/figures/kintel.py
+    uv run scripts/figures/kintel.py ja
+
+The second form draws the Japanese versions into a ja/ folder. It needs macOS
+for the Japanese font.
 
 The pipeline diagram needs no data. It shows the two halves of kintel, a
 scheduled snapshot with no language model and a /catchup session, with the
@@ -19,7 +23,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 
 import matplotlib.pyplot as plt
-from house import REPO, render
+from house import REPO, render, translator
 from matplotlib.patches import Rectangle
 
 BODY = REPO / "public/figures/projects/kintel"
@@ -69,6 +73,26 @@ LANES = [
 
 DIVIDERS = (1.2, 3.02)
 
+# Japanese for the labels above and in the figures below.
+
+JAPANESE = {
+    "Notebook pages": "ノートブック",
+    "SQLite store": "SQLiteの\nストア",
+    "Bundles": "バンドル",
+    "Report\n(fixed rules)": "レポート\n（固定ルール）",
+    "Haiku\nsubagents": "Haikuの\nエージェント",
+    "Lineage": "系譜",
+    "Digest": "ダイジェスト",
+    "Claude\nbriefing": "Claudeの\nブリーフィング",
+    "By hand, once a competition has finished": "コンペティションの終了後に手動で",
+    "Every six hours, no language model": "6時間ごと、言語モデルなし",
+    "/catchup session": "/catchupセッション",
+    "posts": "投稿",
+    "claims": "主張",
+}
+
+tr = translator(JAPANESE)
+
 
 def _edge(name, side, offset):
     """A point on one side of a box, offset from its midpoint."""
@@ -93,7 +117,7 @@ def pipeline(t):
         ax.text(
             x,
             y,
-            label,
+            tr(label),
             ha=ha,
             va="center",
             fontsize=9.5,
@@ -125,7 +149,7 @@ def pipeline(t):
         ax.text(
             x,
             y,
-            label,
+            tr(label),
             ha="center",
             va="center",
             fontsize=9,
@@ -160,7 +184,7 @@ def pipeline(t):
         ax.text(
             x,
             y,
-            label,
+            tr(label),
             ha=ha,
             va="center",
             fontsize=8.5,
