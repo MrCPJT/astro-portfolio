@@ -3,6 +3,8 @@ import fs from "node:fs";
 import Layout from "@/app/layouts/Layout.astro";
 import Animation from "@/app/components/Animation.astro";
 import CareerTimeline from "@/components/about/CareerTimeline.astro";
+import MiscList from "@/components/about/MiscList.astro";
+import { getAllMisc } from "@/app/api/misc";
 import { editBody } from "@/app/inline-edit/editable";
 import { getCollection, getEntry, render } from "astro:content";
 
@@ -15,6 +17,8 @@ const { Content: Bio } = await render(home);
 const timeline = (await getCollection("timeline")).sort(
   (a, b) => b.data.start.getTime() - a.data.start.getTime(),
 );
+
+const misc = await getAllMisc();
 ---
 
 <Layout
@@ -79,5 +83,22 @@ const timeline = (await getCollection("timeline")).sort(
         </div>
       </Animation>
     </section>
+
+    {
+      misc.length > 0 && (
+        <>
+          <hr class="mt-12 border-[var(--color-border)]" />
+
+          <section id="miscellaneous" class="mt-12">
+            <Animation delay={0.3}>
+              <h2 class="mb-4 text-2xl text-[var(--color-text-muted)]">
+                Miscellaneous
+              </h2>
+              <MiscList entries={misc} />
+            </Animation>
+          </section>
+        </>
+      )
+    }
   </Animation>
 </Layout>
