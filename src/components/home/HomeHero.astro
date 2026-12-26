@@ -10,7 +10,7 @@ const home = (await getEntry("site", "home"))!;
   <h1 class="hero-name" {...editField(home.filePath, "name")}>
     {home.data.name}
   </h1>
-  <p class="hero-sub" {...editField(home.filePath, "intro")}>
+  <p class="hero-sub reading-text" {...editField(home.filePath, "intro")}>
     {home.data.intro}
   </p>
   <span class="hero-fox" aria-hidden="true"></span>

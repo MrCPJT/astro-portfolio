@@ -90,7 +90,7 @@ const thumbScale = full ? 6 : 4;
     </span>
     {
       !tile && (
-        <span class="mt-2 block text-sm text-[var(--color-text-muted)]">
+        <span class="reading-text mt-2 block text-sm text-[var(--color-text-muted)]">
           {summary}
         </span>
       )
@@ -101,7 +101,7 @@ const thumbScale = full ? 6 : 4;
           <span class="block text-xs uppercase tracking-wide text-[var(--color-text-muted)]">
             Outcome
           </span>
-          {outcome}
+          <span class="reading-text">{outcome}</span>
         </span>
       )
     }
