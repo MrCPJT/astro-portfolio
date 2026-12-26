@@ -1,9 +1,13 @@
 ---
 import { editField } from "@/app/inline-edit/editable";
-import { getEntry } from "astro:content";
+import { getHome } from "@/app/api/site";
+import { toLocale } from "@/app/i18n/locale";
+import { UI } from "@/app/i18n/ui";
 import HeroConsole from "./HeroConsole.astro";
 
-const home = (await getEntry("site", "home"))!;
+const locale = toLocale(Astro.currentLocale);
+const t = UI[locale].home;
+const home = await getHome(locale);
 ---
 
 <header class="hero">
@@ -17,7 +21,13 @@ const home = (await getEntry("site", "home"))!;
   {
     home.data.bio && (
       <div class="hero-console">
-        <HeroConsole text={home.data.bio} file={home.filePath} field="bio" />
+        <HeroConsole
+          text={home.data.bio}
+          prompt={t.prompt}
+          confirm={t.confirm}
+          file={home.filePath}
+          field="bio"
+        />
       </div>
     )
   }

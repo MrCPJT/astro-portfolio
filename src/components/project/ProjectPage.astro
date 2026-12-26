@@ -6,6 +6,8 @@ import ProjectHero from "@/components/project/ProjectHero.astro";
 import readingTime from "@/app/utils/readingTime";
 import { formatPeriod } from "@/app/utils/formatPeriod";
 import { editBody, editField } from "@/app/inline-edit/editable";
+import { toLocale } from "@/app/i18n/locale";
+import { UI } from "@/app/i18n/ui";
 import "katex/dist/katex.min.css";
 
 // One project page, shared by the live projects and the dev-only drafts.
@@ -18,12 +20,15 @@ interface Props {
 const { project, title } = Astro.props;
 const { data } = project;
 const { Content } = await render(project);
+const locale = toLocale(Astro.currentLocale);
+const t = UI[locale].project;
 
 // Reading time counts the prose up to the appendix, without markup, maths
 // or link targets, since readers skip the appendix and references.
 
 const prose = (project.body ?? "")
-  .split(/^## Appendix/m)[0]
+  .split(/^## (?:Appendix|.*\{#appendix\})/m)[0]
+  .replace(/\{#[\w-]+\}/g, " ")
   .replace(/<[^>]+>/g, " ")
   .replace(/\$\$[\s\S]*?\$\$/g, " ")
   .replace(/\]\([^)]*\)/g, "]")
@@ -32,9 +37,9 @@ const prose = (project.body ?? "")
 // When, for whom and how long to read, in one line under the title.
 
 const meta = [
-  formatPeriod(data.startDate, data.endDate),
+  formatPeriod(data.startDate, data.endDate, locale),
   data.company,
-  readingTime(prose),
+  readingTime(prose, locale),
 ];
 ---
 
@@ -62,7 +67,7 @@ const meta = [
               <>
                 <span aria-hidden="true">•</span>
                 <a href={data.link} class="underline">
-                  Code
+                  {t.code}
                 </a>
               </>
             )

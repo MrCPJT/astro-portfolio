@@ -3,13 +3,13 @@ import { editField } from "@/app/inline-edit/editable";
 
 interface Props {
   text: string;
-  prompt?: string;
+  prompt: string;
 
   /** A command shown as already run, above the prompt. */
   config?: string;
 
   /** The console's reply to the config command. */
-  confirm?: string;
+  confirm: string;
   title?: string;
   file?: string;
   field?: string;
@@ -17,9 +17,9 @@ interface Props {
 
 const {
   text,
-  prompt = "Who is Connor Tynan?",
+  prompt,
   config = "/set temp 0",
-  confirm = "Temperature set to 0.",
+  confirm,
   title = "fox-7b-preview",
   file,
   field,
@@ -72,7 +72,18 @@ const edit = field ? editField(file, field) : {};
         const answer = root.querySelector("[data-console-answer]");
         const text = answer.textContent.trim();
 
-        const words = text.split(/\s+/).map((word) => {
+        // Japanese has no spaces, so the browser's segmenter finds its words.
+
+        const japanese = document.documentElement.lang === "ja";
+        const gap = japanese ? "" : " ";
+        const pieces = japanese
+          ? Array.from(
+              new Intl.Segmenter("ja", { granularity: "word" }).segment(text),
+              ({ segment }) => segment,
+            )
+          : text.split(/\s+/);
+
+        const words = pieces.map((word) => {
           const span = document.createElement("span");
 
           span.className = "w";
@@ -81,7 +92,7 @@ const edit = field ? editField(file, field) : {};
           return span;
         });
 
-        answer.replaceChildren(...words.flatMap((span) => [span, " "]));
+        answer.replaceChildren(...words.flatMap((span) => [span, gap]));
         root.dataset.streaming = "";
 
         let shown = 0;
@@ -113,7 +124,7 @@ const edit = field ? editField(file, field) : {};
 
           // A sentence end holds a little longer than a mid-sentence chunk.
 
-          const pause = /[.!?]$/.test(last.textContent) ? 140 : 0;
+          const pause = /[.!?。]$/.test(last.textContent) ? 140 : 0;
 
           timer = setTimeout(step, 35 + Math.random() * 50 + pause);
         };

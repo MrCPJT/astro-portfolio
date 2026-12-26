@@ -10,6 +10,8 @@ import rehypeKatex from "rehype-katex";
 import { minDark, minLight } from "./src/app/utils/codeThemes.mjs";
 import { rehypeCallouts } from "./src/app/utils/rehypeCallouts.mjs";
 import { rehypeFigures } from "./src/app/utils/rehypeFigures.mjs";
+import { rehypeFootnoteLabels } from "./src/app/utils/rehypeFootnoteLabels.mjs";
+import { rehypeHeadingIds } from "./src/app/utils/rehypeHeadingIds.mjs";
 import { rehypeProjectSections } from "./src/app/utils/rehypeProjectSections.mjs";
 import inlineEdit from "./src/app/inline-edit/integration.mjs";
 
@@ -20,6 +22,10 @@ export default defineConfig({
   redirects: {
     "/resume": "/about/",
   },
+
+  // English pages keep their addresses. Japanese ones sit under /ja/.
+
+  i18n: { defaultLocale: "en", locales: ["en", "ja"] },
 
   // CSS goes inline in each page, so the first paint waits on no request.
 
@@ -36,7 +42,15 @@ export default defineConfig({
 
   compressHTML: true,
 
-  integrations: [mdx(), sitemap(), solidJs(), pagefind(), inlineEdit()],
+  integrations: [
+    mdx(),
+    sitemap({
+      i18n: { defaultLocale: "en", locales: { en: "en", ja: "ja" } },
+    }),
+    solidJs(),
+    pagefind(),
+    inlineEdit(),
+  ],
   markdown: {
     processor: unified({
       remarkPlugins: [remarkMath],
@@ -44,6 +58,8 @@ export default defineConfig({
         rehypeKatex,
         rehypeCallouts,
         rehypeFigures,
+        rehypeFootnoteLabels,
+        rehypeHeadingIds,
         rehypeProjectSections,
       ],
     }),

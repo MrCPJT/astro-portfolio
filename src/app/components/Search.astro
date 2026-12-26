@@ -1,12 +1,16 @@
 ---
 import PixelIcon from "./PixelIcon.astro";
+import { toLocale } from "@/app/i18n/locale";
+import { UI } from "@/app/i18n/ui";
+
+const t = UI[toLocale(Astro.currentLocale)].search;
 ---
 
 <site-search class={Astro.props.class}>
   <button
     data-open-modal
     disabled
-    aria-label="search"
+    aria-label={t.open}
     aria-keyshortcuts="Control+K"
     class="keycap"
   >
@@ -14,24 +18,24 @@ import PixelIcon from "./PixelIcon.astro";
       class="keycap-face max-md:min-w-[34px] max-md:justify-center max-md:px-1.5"
     >
       <PixelIcon name="search" />
-      <span class="hidden md:block">Search</span>
+      <span class="hidden md:block">{t.open}</span>
     </span>
   </button>
 
-  <dialog class="site-search-dialog" aria-label="Search">
+  <dialog class="site-search-dialog" aria-label={t.open}>
     <div class="site-search-box" role="search">
       <input
         type="search"
         class="site-search-input"
-        placeholder="Search the site"
-        aria-label="Search the site"
+        placeholder={t.placeholder}
+        aria-label={t.placeholder}
         autocomplete="off"
         spellcheck="false"
       />
       <p class="site-search-status" role="status" aria-live="polite"></p>
       <ul class="site-search-results"></ul>
       <button type="button" class="site-search-more" hidden>
-        Show more results
+        {t.more}
       </button>
     </div>
   </dialog>

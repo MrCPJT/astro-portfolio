@@ -71,7 +71,7 @@ function updateGiscusTheme(theme: Theme) {
     .querySelectorAll<HTMLIFrameElement>("iframe.giscus-frame")
     .forEach((iframe) => {
       iframe.contentWindow?.postMessage(
-        { giscus: { setConfig: { theme, lang: "en" } } },
+        { giscus: { setConfig: { theme } } },
         GISCUS_ORIGIN,
       );
     });

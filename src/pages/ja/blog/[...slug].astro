@@ -1,0 +1,25 @@
+---
+import PostPage from "@/components/blog/PostPage.astro";
+import { getAllBlogPosts } from "@/app/api/blog";
+import { pickRelated } from "@/app/utils/pickRelated";
+
+// Only translated posts have a page here. The rest are linked in English.
+
+export async function getStaticPaths() {
+  const posts = await getAllBlogPosts("ja");
+
+  return posts
+    .filter((post) => post.locale === "ja")
+    .map((post) => ({
+      params: { slug: post.id },
+      props: {
+        post,
+        morePosts: pickRelated(post, posts, (entry) => entry.data.tags ?? []),
+      },
+    }));
+}
+
+const { post, morePosts } = Astro.props;
+---
+
+<PostPage post={post} morePosts={morePosts} />

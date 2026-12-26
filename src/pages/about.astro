@@ -4,26 +4,27 @@ import Layout from "@/app/layouts/Layout.astro";
 import Animation from "@/app/components/Animation.astro";
 import CareerTimeline from "@/components/about/CareerTimeline.astro";
 import { editBody } from "@/app/inline-edit/editable";
-import { getCollection, getEntry, render } from "astro:content";
+import { getHome, getTimeline } from "@/app/api/site";
+import { toLocale } from "@/app/i18n/locale";
+import { UI } from "@/app/i18n/ui";
+import { render } from "astro:content";
+
+const locale = toLocale(Astro.currentLocale);
+const t = UI[locale].about;
 
 const PDF_PATH = "/resume/connor-tynan-resume.pdf";
 const sizeKb = Math.round(fs.statSync(`public${PDF_PATH}`).size / 1024);
 
-const home = (await getEntry("site", "home"))!;
+const home = await getHome(locale);
 const { Content: Bio } = await render(home);
 
-const timeline = (await getCollection("timeline")).sort(
-  (a, b) => b.data.start.getTime() - a.data.start.getTime(),
-);
+const timeline = await getTimeline(locale);
 ---
 
-<Layout
-  title="About | Connor Tynan"
-  description="Background, experience and resume of Connor Tynan."
->
+<Layout title={t.title} description={t.description}>
   <Animation>
     <section>
-      <h1 class="sr-only">About</h1>
+      <h1 class="sr-only">{t.heading}</h1>
 
       <div data-about-intro>
         {
@@ -48,7 +49,9 @@ const timeline = (await getCollection("timeline")).sort(
 
     <section class="mt-12">
       <Animation delay={0.2}>
-        <h2 class="mb-4 text-2xl text-[var(--color-text-muted)]">Experience</h2>
+        <h2 class="mb-4 text-2xl text-[var(--color-text-muted)]">
+          {t.experience}
+        </h2>
         <CareerTimeline entries={timeline} />
       </Animation>
     </section>
@@ -57,13 +60,13 @@ const timeline = (await getCollection("timeline")).sort(
 
     <section id="resume" class="mt-12">
       <Animation delay={0.25}>
-        <h2 class="mb-4 text-2xl text-[var(--color-text-muted)]">Resume</h2>
+        <h2 class="mb-4 text-2xl text-[var(--color-text-muted)]">{t.resume}</h2>
 
         <div
           class="surface-card flex flex-col gap-4 rounded-lg border p-5 tablet:flex-row tablet:items-center tablet:justify-between"
         >
           <div>
-            <p class="font-semibold">Connor Tynan, resume</p>
+            <p class="font-semibold">{t.resumeName}</p>
             <p class="text-sm text-[var(--color-text-muted)]">
               PDF, {sizeKb} KB
             </p>
@@ -74,7 +77,7 @@ const timeline = (await getCollection("timeline")).sort(
             type="application/pdf"
             class="button-primary inline-flex shrink-0 items-center justify-center rounded-md px-5 py-2.5 text-sm font-medium transition-colors"
           >
-            Download resume
+            {t.download}
           </a>
         </div>
       </Animation>

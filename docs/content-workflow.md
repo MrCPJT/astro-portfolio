@@ -15,6 +15,21 @@ Keep project pages outcome-oriented: problem, data, method, result, limitations,
 - Each has a `period` (the dates as shown), a `date` (the last day, used for sorting) and `draft`. The body is a bullet list with no heading.
 - A draft entry shows in development only. The footer's Changelog link appears once one entry is published.
 
+## Japanese pages
+
+English pages sit at the root and Japanese ones under `/ja/`. The header's language key shows on a page only when it exists in both. Everything else on a Japanese page links to the English version and carries an 英語 tag.
+
+- Homepage and About copy is in `src/content/ja/site/home.md`, and the timeline in `src/content/ja/timeline.yaml`.
+- To translate a project, post or changelog entry, add a file with the same name as the English one under `src/content/ja/projects/`, `blog/` or `changelog/`. Its page, language key and search entry follow from the file.
+- Its frontmatter holds only what is translated, and the rest comes from the English file. A project needs a `title`, a post a `title` and `summary`, and a changelog entry its `period`. A field such as `hero` or `tags` is replaced whole.
+- A Japanese post or changelog entry uses the English one's images, through a path such as `../../blog/<slug>/photo.jpg`.
+- End each heading with its English ID, as in `## 方法 {#method}`. Links, section styles and the folding appendix depend on it.
+- Put a full-width space after a bold run-in heading. Markdown does not close `**…。**` when Japanese text follows straight after it.
+- Interface labels are in `src/app/i18n/ui.ts`, and text that browser scripts write is in `src/app/i18n/scriptText.ts`.
+- `uv run scripts/figures/<name>.py ja` draws a project's Japanese charts into `ja/` beside the English ones. The labels are in the script's `JAPANESE` table, and a label missing from it stays in English.
+
+A change to an English page does not reach its translation, so edit both.
+
 ## Project pages
 
 Every project page uses one layout:

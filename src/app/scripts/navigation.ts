@@ -1,5 +1,5 @@
-// Header state. The page keys are a drop-down below 768px, and the fox swaps
-// to its head on a key once the page scrolls. Both states are attributes on
+// Header state. The page, font and theme keys are a drop-down below 768px, and
+// the fox swaps to its head on a key once the page scrolls. Both states are attributes on
 // the header, which a client-side page swap replaces, so each page starts
 // closed and re-reads the scroll position.
 //

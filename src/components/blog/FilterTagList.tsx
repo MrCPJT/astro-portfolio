@@ -1,7 +1,9 @@
 import { For, Show, type Accessor } from "solid-js";
+import type { FilterLabels } from "@/components/blog/types";
 
 interface FilterTagListProps {
   tags: string[];
+  labels: FilterLabels;
   /** Posts on screen carrying each tag. A tag left out matches none. */
   counts: Record<string, number>;
   selectedTagsSignal: Accessor<string[]>;
@@ -21,14 +23,14 @@ export function FilterTagList(props: FilterTagListProps) {
   return (
     <div>
       <div class="mb-2 flex items-baseline justify-between text-sm">
-        <p class="text-[var(--color-text-muted)]">Filter by tag</p>
+        <p class="text-[var(--color-text-muted)]">{props.labels.filter}</p>
         <Show when={props.selectedTagsSignal().length > 0}>
           <button
             type="button"
             class="link-accent hover:underline"
             onClick={props.onClear}
           >
-            Clear
+            {props.labels.clear}
           </button>
         </Show>
       </div>
@@ -36,7 +38,7 @@ export function FilterTagList(props: FilterTagListProps) {
       <div
         class="grid grid-cols-[repeat(auto-fill,minmax(9.5rem,1fr))] gap-2"
         role="group"
-        aria-label="Filter posts by tag"
+        aria-label={props.labels.filterLabel}
       >
         <For each={props.tags}>
           {(tag) => (

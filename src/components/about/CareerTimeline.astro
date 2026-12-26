@@ -1,6 +1,9 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import { editField } from "@/app/inline-edit/editable";
+import { toLocale } from "@/app/i18n/locale";
+import { UI } from "@/app/i18n/ui";
+import { joinPeriod } from "@/app/utils/formatPeriod";
 import TimelineDot from "./TimelineDot.astro";
 
 type Entry = CollectionEntry<"timeline">;
@@ -10,14 +13,17 @@ interface Props {
 }
 
 const { entries } = Astro.props;
+const locale = toLocale(Astro.currentLocale);
+const t = UI[locale];
 
 const formatDate = (date: Date) =>
-  new Intl.DateTimeFormat("en-GB", { month: "short", year: "numeric" }).format(
-    date,
-  );
+  new Intl.DateTimeFormat(t.dateLocale, {
+    month: "short",
+    year: "numeric",
+  }).format(date);
 
 const formatSpan = (start: Date, end?: Date) =>
-  `${formatDate(start)} – ${end ? formatDate(end) : "Present"}`;
+  joinPeriod(formatDate(start), end ? formatDate(end) : t.present, locale);
 
 // Consecutive entries at the same organisation share one timeline item:
 // the organisation in bold, then each role beneath it.
@@ -50,7 +56,7 @@ const groupSpan = (roles: Entry[]) => {
             {first.logo && (
               <img
                 src={first.logo}
-                alt={`${first.organisation} logo`}
+                alt={t.about.logo(first.organisation)}
                 width="72"
                 height="72"
                 loading="lazy"

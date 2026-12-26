@@ -1,0 +1,44 @@
+---
+import Animation from "@/app/components/Animation.astro";
+import MoreEntries from "@/components/common/MoreEntries.astro";
+import ProjectPage from "@/components/project/ProjectPage.astro";
+import { getAllProjects } from "@/app/api/projects";
+import { localePath } from "@/app/i18n/locale";
+import { UI } from "@/app/i18n/ui";
+import { pickRelated } from "@/app/utils/pickRelated";
+
+// Only translated projects have a page here. The rest are linked in English.
+
+export async function getStaticPaths() {
+  const projects = await getAllProjects("ja");
+
+  return projects
+    .filter((project) => project.locale === "ja")
+    .map((project) => ({
+      params: { slug: project.id },
+      props: {
+        project,
+        moreProjects: pickRelated(
+          project,
+          projects,
+          (entry) => entry.data.technologies,
+        ),
+      },
+    }));
+}
+
+const { project, moreProjects } = Astro.props;
+---
+
+<ProjectPage project={project} title={`${project.data.title} | Connor Tynan`}>
+  <Animation delay={0.3}>
+    <MoreEntries
+      heading={UI.ja.project.more}
+      entries={moreProjects.map((entry) => ({
+        href: localePath(entry.locale, `/projects/${entry.id}/`),
+        title: entry.data.title,
+        locale: entry.locale,
+      }))}
+    />
+  </Animation>
+</ProjectPage>

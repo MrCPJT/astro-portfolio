@@ -99,6 +99,12 @@ test("finds the block that matches rendered text", () => {
   assert.equal(list.text, "- one\n- two");
 });
 
+test("finds a heading by its text and keeps its fixed ID", () => {
+  const source = "---\ntitle: x\n---\n\n## 方法 {#method}\n\n本文。\n";
+  const block = findBlock(source, "x.md", ["方法"]);
+  assert.equal(block.text, "## 方法 {#method}");
+});
+
 test("replaces, splits and removes blocks", () => {
   const { start, end, text } = findBlock(MD, "x.md", ["A heading"]);
 

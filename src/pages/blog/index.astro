@@ -4,35 +4,48 @@ import Animation from "@/app/components/Animation.astro";
 import BlogPage from "@/components/blog/BlogPage";
 import type { BlogPostSummary } from "@/components/blog/types";
 import { getAllBlogPosts } from "@/app/api/blog";
+import { localePath, toLocale } from "@/app/i18n/locale";
+import { UI } from "@/app/i18n/ui";
+
+const locale = toLocale(Astro.currentLocale);
+const t = UI[locale].writings;
 
 // The island is hydrated from these props, so they carry only what a card
 // shows. Passing whole entries would ship every post body to the browser.
 
-const posts: BlogPostSummary[] = (await getAllBlogPosts()).map(
-  ({ id, data }) => ({
-    slug: id,
+const posts: BlogPostSummary[] = (await getAllBlogPosts(locale)).map(
+  ({ id, data, locale: language }) => ({
+    href: localePath(language, `/blog/${id}/`),
     title: data.title,
     summary: data.summary,
     tags: data.tags,
+    language,
+    note: language === locale ? undefined : UI[locale].inEnglish,
   }),
 );
 
 const allTags = [...new Set(posts.flatMap((post) => post.tags))].sort();
 ---
 
-<Layout
-  title="Writings | Connor Tynan"
-  description="Writing on data science, AI evaluation and building this site."
->
+<Layout title={t.title} description={t.description}>
   <Animation>
     <section class="space-y-6">
-      <h1 class="text-3xl font-bold text-[var(--color-text)]">Writings</h1>
+      <h1 class="text-3xl font-bold text-[var(--color-text)]">{t.heading}</h1>
 
       <hr class="border-[var(--color-border)]" />
 
       {/* The island has display: contents, so this div takes the spacing. */}
       <div>
-        <BlogPage posts={posts} allTags={allTags} client:load />
+        <BlogPage
+          posts={posts}
+          allTags={allTags}
+          labels={{
+            filter: t.filter,
+            filterLabel: t.filterLabel,
+            clear: t.clear,
+          }}
+          client:load
+        />
       </div>
     </section>
   </Animation>

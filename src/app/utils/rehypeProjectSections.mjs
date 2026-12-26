@@ -8,10 +8,14 @@ const slugify = (value) =>
     .replace(/[^\w\s-]/g, "")
     .replace(/\s+/g, "-");
 
-/** Wraps each h2 and the content after it in a section, for project pages only. */
+/**
+ * Wraps each h2 and the content after it in a section, for project pages only.
+ * The section is named after the heading's fixed ID, or its text if it has none.
+ */
 export function rehypeProjectSections() {
   return (tree, file) => {
-    if (!/\/src\/content\/(projects|drafts)\//.test(file.path ?? "")) return;
+    if (!/\/src\/content\/(ja\/)?(projects|drafts)\//.test(file.path ?? ""))
+      return;
 
     const children = [];
     let current = null;
@@ -23,7 +27,7 @@ export function rehypeProjectSections() {
           tagName: "section",
           properties: {
             className: ["project-section"],
-            dataSection: slugify(text(node)),
+            dataSection: node.properties.id ?? slugify(text(node)),
           },
           children: [node],
         };

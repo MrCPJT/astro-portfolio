@@ -2,6 +2,14 @@
 import FooterScene from "../components/FooterScene.astro";
 import { getChangelog } from "@/app/api/changelog";
 import { SCHOLAR_URL } from "@/app/api/papers";
+import { localePath, toLocale } from "@/app/i18n/locale";
+import { linkTo } from "@/app/i18n/pages";
+import { UI } from "@/app/i18n/ui";
+import EnglishNote from "../components/EnglishNote.astro";
+
+const locale = toLocale(Astro.currentLocale);
+const t = UI[locale].footer;
+const changelog = await linkTo("/changelog/", locale);
 
 const today = new Date();
 
@@ -13,7 +21,7 @@ const hasChangelog = (await getChangelog()).length > 0;
 // with clear space between it and the page content.
 
 const LINKS = [
-  { title: "RSS", href: "/rss.xml" },
+  { title: "RSS", href: localePath(locale, "/rss.xml") },
   { title: "LinkedIn", href: "https://www.linkedin.com/in/cpjt" },
   { title: "GitHub", href: "https://github.com/MrCPJT" },
   { title: "Scholar", href: SCHOLAR_URL },
@@ -38,16 +46,17 @@ const LINKS = [
             <>
               <span aria-hidden="true"> · </span>
               <a
-                href="/changelog/"
+                href={changelog.href}
                 class="link-accent underline underline-offset-2"
               >
-                Changelog
+                {t.changelog}
               </a>
+              <EnglishNote target={changelog.locale} />
             </>
           )
         }
       </p>
-      <nav class="flex gap-5 text-sm" aria-label="Elsewhere">
+      <nav class="flex gap-5 text-sm" aria-label={t.elsewhere}>
         {
           LINKS.map(({ href, title }) => (
             <a
