@@ -19,7 +19,7 @@ technologies:
     "Stan",
     "Hamiltonian Monte Carlo",
     "MCMC",
-    "generalized Lotka-Volterra",
+    "generalised Lotka-Volterra",
     "MATCONT",
   ]
 link: "https://github.com/MrCPJT/Mathematically-Modelling-Microbial-Interactions"

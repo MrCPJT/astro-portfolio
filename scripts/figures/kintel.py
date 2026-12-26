@@ -7,7 +7,8 @@
     uv run scripts/figures/kintel.py
 
 The pipeline diagram needs no data. It shows the two halves of kintel, a
-scheduled snapshot with no language model and a /catchup session. The
+scheduled snapshot with no language model and a /catchup session, with the
+manual Meta Kaggle load above them. The
 diagram sits on a panel in the page, so it is drawn on the panel colour and
 saved as name-light.svg and name-dark.svg.
 """
@@ -23,14 +24,14 @@ from matplotlib.patches import Rectangle
 
 BODY = REPO / "public/figures/projects/kintel"
 
-WIDTH, HEIGHT = 6.4, 3.3
+WIDTH, HEIGHT = 6.4, 4.05
 
 # Box centres, widths and heights in inches. Model boxes take the accent.
 
 BOXES = {
     "api": (0.7, 2.55, 1.05, 0.32, "Kaggle API"),
     "pages": (0.7, 2.1, 1.05, 0.32, "Notebook pages"),
-    "meta": (0.7, 1.65, 1.05, 0.32, "Meta Kaggle"),
+    "meta": (2.3, 3.3, 1.0, 0.32, "Meta Kaggle"),
     "store": (2.3, 2.1, 1.0, 0.62, "SQLite store"),
     "bundles": (3.95, 2.1, 1.0, 0.32, "Bundles"),
     "report": (5.55, 2.1, 1.0, 0.42, "Report\n(fixed rules)"),
@@ -47,7 +48,7 @@ MODELS = {"haiku", "claude"}
 ARROWS = [
     ("api", "e", 0, "store", "w", 0.2),
     ("pages", "e", 0, "store", "w", 0),
-    ("meta", "e", 0, "store", "w", -0.2),
+    ("meta", "s", 0, "store", "n", 0),
     ("store", "e", 0, "bundles", "w", 0),
     ("bundles", "e", 0, "report", "w", 0),
     ("store", "s", -0.35, "haiku", "n", -0.13),
@@ -59,9 +60,14 @@ ARROWS = [
 ]
 
 LANES = [
-    (3.1, "Every six hours, no language model"),
-    (0.92, "/catchup session"),
+    (3.75, 0.18, "left", "By hand, once a competition has finished"),
+    (2.8, WIDTH - 0.18, "right", "Every six hours, no language model"),
+    (0.92, 0.18, "left", "/catchup session"),
 ]
+
+# Dashed rules between the lanes.
+
+DIVIDERS = (1.2, 3.02)
 
 
 def _edge(name, side, offset):
@@ -76,31 +82,32 @@ def _edge(name, side, offset):
 
 
 def pipeline(t):
-    """The scheduled snapshot above, the on-demand session below."""
+    """The manual load, the scheduled snapshot and the on-demand session."""
     fig = plt.figure(figsize=(WIDTH, HEIGHT))
     ax = fig.add_axes((0, 0, 1, 1))
     ax.set_xlim(0, WIDTH)
     ax.set_ylim(0, HEIGHT)
     ax.axis("off")
 
-    for y, label in LANES:
+    for y, x, ha, label in LANES:
         ax.text(
-            0.18,
+            x,
             y,
             label,
-            ha="left",
+            ha=ha,
             va="center",
             fontsize=9.5,
             fontweight="semibold",
             color=t["muted"],
         )
-    ax.plot(
-        [0.18, WIDTH - 0.18],
-        [1.2, 1.2],
-        color=t["grid"],
-        lw=0.9,
-        ls=(0, (3, 3)),
-    )
+    for y in DIVIDERS:
+        ax.plot(
+            [0.18, WIDTH - 0.18],
+            [y, y],
+            color=t["grid"],
+            lw=0.9,
+            ls=(0, (3, 3)),
+        )
 
     for name, (x, y, w, h, label) in BOXES.items():
         model = name in MODELS

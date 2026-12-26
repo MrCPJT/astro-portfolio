@@ -5,7 +5,7 @@ startDate: "2023-10-01"
 endDate: "2023-11-30"
 domain: "Education analytics and multiclass classification"
 summary: "A student outcome prediction project using higher-education enrolment, demographic, socioeconomic, and academic performance data."
-outcome: "Random Forest scored best of ten classifiers on the validation set, with 76 % accuracy and a macro-averaged F1 of 0.68 across three student outcomes."
+outcome: "With all 34 features, Random Forest scored best of ten classifiers on the validation set, with 76 % accuracy and a macro-averaged F1 of 0.68 across three student outcomes."
 thumbnail: "/sprites/projects/student-success-predictor.png"
 hero:
   src: "/figures/projects/student-success-predictor/hero.webp"
@@ -29,7 +29,7 @@ link: "https://github.com/MrCPJT/Student-Success-Predictor"
 
 A student who drops out of university often shows signs of it early, in their grades, their finances or the route they took in. If those signs can be read at enrolment and after the first year, an institution can offer academic, social or financial support before the student leaves.
 
-This project trained ten classifiers to predict whether a student graduates, drops out or is still enrolled when their course should have ended. Random Forest, which pools many decision trees, scored best on students held back from training. It got 76 % of outcomes right, against about 50 % for always predicting graduation, and scored 0.68 out of 1 on macro F1, which weighs the three outcomes equally.
+This project trained ten classifiers to predict whether a student graduates, drops out or is still enrolled when their course should have ended. Random Forest, which pools many decision trees, scored best on students held back from training when all features were used. It got 76 % of outcomes right, against about 50 % for always predicting graduation, and scored 0.68 out of 1 on macro F1, which weighs the three outcomes equally.
 
 ---
 
@@ -41,15 +41,15 @@ This project trained ten classifiers to predict whether a student graduates, dro
 
 **The data.** Realinho and colleagues built a dataset from a Portuguese higher education institution, covering students on degrees from agronomy and design to nursing and management [[1]](#ref-1). It records what was known at enrolment, such as academic path, demographics and economic factors, together with grades at the end of the first and second semesters.
 
-**This project.** The project compares ten classifiers on that dataset, tunes the best one and serves it as a web service.
+**This project.** The project compares ten classifiers on that dataset, retrains the best one and serves it as a web service.
 
 ## Method
 
 The dataset covers 4,424 students with 34 features (the facts recorded about each student) and three outcomes, and it was split 60/20/20 into 2,654 training, 885 validation and 885 test students. Correlation and mutual information, a measure of how much knowing one feature says about the outcome, picked out the 20 weakest features, and every model was trained both with and without them.
 
-Each student's record was turned into a row of numbers with `DictVectorizer` and rescaled to between zero and one, because the Naive Bayes models accept no negative values. Ten classifiers were trained on the training set and compared on the validation set. They were logistic regression, a decision tree, Random Forest, k-nearest neighbours (KNN), stochastic gradient descent (SGD), two support vector classifiers (SVC) and three Naive Bayes (NB) variants. Each was scored on accuracy, cross-validated accuracy, precision, recall, ROC AUC and F1. Precision is how often a predicted outcome was right, recall is the share of students with an outcome who were found, and F1 combines the two. The last four scores were averaged evenly over the three outcomes (macro-averaged), so a small class counts as much as a large one.
+Each student's record was turned into a row of numbers with `DictVectorizer` and rescaled to between zero and one, because the Naive Bayes models accept no negative values. Ten classifiers were trained on the training set and compared on the validation set. They were logistic regression, a decision tree, Random Forest, k-nearest neighbours (KNN), stochastic gradient descent (SGD), two support vector classifiers (SVC) and three Naive Bayes (NB) variants. Each was scored on accuracy, cross-validated accuracy (within the validation set), precision, recall, ROC AUC (from predicted labels, not probabilities) and F1. Precision is how often a predicted outcome was right, recall is the share of students with an outcome who were found, and F1 combines the two. The last four scores were averaged evenly over the three outcomes (macro-averaged), so a small class counts as much as a large one.
 
-The best model was tuned with `GridSearchCV`, which tries every combination of chosen settings, then retrained on the training and validation sets together and checked on the test set. It was served locally with Flask and `waitress` as a web service that returns one predicted outcome per student, packaged with Docker and deployed to AWS Elastic Beanstalk, a cloud host.
+A training script then refitted Random Forest with 300 trees on the training and validation sets together. It was served locally with Flask and `waitress` as a web service that returns one predicted outcome per student, packaged with Docker and deployed to AWS Elastic Beanstalk, a cloud host.
 
 ## Results
 
@@ -67,7 +67,7 @@ On the validation set with all 34 features, Random Forest scored best overall, w
 
 ![Bar chart of macro F1 for ten classifiers, led by Random Forest at 0.68](/figures/projects/student-success-predictor/model-comparison-light.svg "Validation scores for the ten classifiers, trained on all 34 features.")
 
-Dropping the 20 weakest features helped some models, with SVC reaching a macro F1 of 0.69, but took Random Forest from 76 % to 74 % accuracy and from 0.68 to 0.65 on macro F1. I kept Random Forest and all 34 features. On the test set the tuned model scored close to its validation scores, which suggests it was not overfitting.
+Dropping the 20 weakest features helped some models, with SVC reaching a macro F1 of 0.69, but took Random Forest from 76 % to 74 % accuracy and from 0.68 to 0.65 on macro F1. I kept Random Forest and all 34 features.
 
 ## Limitations
 
@@ -76,6 +76,7 @@ Dropping the 20 weakest features helped some models, with SVC reaching a macro F
 3. <span id="limitation-3"></span>The service returns only a predicted outcome, and the probabilities behind it were never calibrated (checked against how often each outcome happened), so there is no clear threshold of risk at which to act ([Method](#method)).
 4. <span id="limitation-4"></span>Nothing checks whether the model errs more for some groups of students than others.
 5. <span id="limitation-5"></span>The cloud service was shut down to avoid ongoing cost, so the model now runs only locally ([Technical Notes](#technical-notes)).
+6. <span id="limitation-6"></span>The served model has 300 trees, more than the one compared here, and the repository records neither its test scores nor a search over its settings ([Method](#method)).
 
 ## Next Steps
 
@@ -86,6 +87,7 @@ The project has ended, so these steps describe what a version for real use would
 3. Calibrating the model's probabilities would let support be tied to a clear threshold, not to a bare class.
 4. A fairness review would compare error rates across groups of students before any use.
 5. The Docker image can be redeployed whenever a live service is needed.
+6. Searching the settings on the training data and recording the test scores would show how good the served model is.
 
 ## Technical Notes
 

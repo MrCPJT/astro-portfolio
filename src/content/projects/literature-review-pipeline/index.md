@@ -4,7 +4,7 @@ company: "Independent research"
 startDate: "2026-10-16"
 domain: "LLM agents and evaluation"
 pinned: true
-summary: "Mina runs a systematic literature review end to end with agents, from search and screening to a validated draft, in rounds. Each stage is measured against expert-labelled benchmarks."
+summary: "Mina is a pipeline of Claude agents that writes systematic reviews in rounds, from search to checked draft, and measures how well each stage does."
 thumbnail: "/sprites/projects/literature-review-pipeline.png"
 hero:
   src: "/figures/projects/literature-review-pipeline/hero.webp"
@@ -27,7 +27,7 @@ Mina is a pipeline of Claude agents that writes systematic reviews in rounds, an
 
 **Systematic reviews.** A systematic review answers a research question from all the evidence on it, not a sample. Reviewers search several databases, screen thousands of titles and abstracts against fixed criteria, read the studies that pass and pool what they report. Clinical guidelines and public health policy are built on these reviews.
 
-**Slow, and blind to gaps.** The work is slow, and the average review takes 67.3 weeks from registration to publication [[1]](#ref-1). Most of that time goes on screening abstracts by hand. But speed is only half the problem, because a review is judged by what it leaves out. A missed study can tilt a pooled result, and nothing in the finished text shows that it is missing.
+**Slow, and blind to gaps.** The work is slow, and the average review takes 67.3 weeks from registration to publication [[1]](#ref-1). But speed is only half the problem, because a review is judged by what it leaves out. A missed study can tilt a pooled result, and nothing in the finished text shows that it is missing.
 
 **Automation so far.** Active-learning tools such as ASReview rank abstracts so a reviewer reads the likely includes first [[2]](#ref-2), but a person still reads them and decides when to stop. Large language models can screen on their own. GPT-4 roughly matched human screeners on some datasets, yet its agreement fell to between none and moderate once chance and class imbalance were taken into account [[3]](#ref-3). Writing is weaker still, and in short reviews written by ChatGPT, 55 % of GPT-3.5's citations and 18 % of GPT-4's were made up [[4]](#ref-4). Agents built on retrieval, such as PaperQA2, ground their answers in real papers and match experts on summary tasks [[5]](#ref-5). AgentSLR goes furthest, running the whole review with agents and scoring it against reviews curated by epidemiologists [[6]](#ref-6).
 
@@ -41,7 +41,7 @@ Running the loop is the easy part. Measuring it is harder, because each stage ne
 
 ![The four stages on a line. Search is scored against key papers from held-out surveys, screening against 16,242 abstracts labelled by experts, reading against AgentSLR extraction labels, and writing against quote checks and a verifier agent](/figures/projects/literature-review-pipeline/measures-light.svg "What each stage is scored against.")
 
-For screening the answer is known. AgentSLR's epidemiologists made an include or exclude call on each of 16,242 abstracts across seven pathogens [[6]](#ref-6), so the screener can be scored as a classifier against their calls. The same release holds the experts' extraction sheets, so reading is scored the same way. Search and the finished review have no labels like these. They are scored against key papers, the studies cited by published surveys on the same question. Those surveys are held out, meaning kept apart from the review they score.
+For screening the answer is known. AgentSLR's epidemiologists made an include or exclude call on each of 16,242 abstracts across seven pathogens [[6]](#ref-6), so the screener can be scored as a classifier against their calls. The same release holds the experts' extraction sheets, so reading is scored the same way. Search and the finished review have no labels like these. They are scored against key papers, the studies that a published survey on the same question cites and that a Sonnet screener also passes against the review's rubric. The survey is held out, meaning the pipeline is told not to build on it. That separation is imperfect, as [Where the key papers go](#where-the-key-papers-go) explains.
 
 Model output varies from run to run. Ten passes of one screener prompt over the same 300 abstracts differed by up to 7 percentage points, which is enough to hide most of the changes worth testing or to fake one. So each change runs several times, is reported with an interval, and is judged against a rule fixed before its first run.
 
@@ -73,7 +73,9 @@ The estimate assumes the two catches are independent. Here they are not, since c
 
 ### Where the key papers go
 
-Four finished reviews were scored against 67 key papers from held-out surveys, and only 10 were cited. Search never found 18 and screening removed 3. The largest loss came after screening, where 27 papers passed and were never read, and triage then dropped 9 more.
+Four finished reviews were scored against 67 key papers from held-out sources (three surveys and one single paper), and only 10 were cited. Search never found 18 and screening removed 3. The largest loss came after screening, where 27 papers passed and were never read, and triage then dropped 9 more.
+
+These figures flatter the pipeline in places. Six of the 67 were seed papers named in a review's brief, including 3 of the 10 cited, so without them the reviews cited 7 of 61. One review had also read its survey before the survey was held out. The pipeline prints the titles of missed key papers too, which can steer the searches of later rounds, and two of the four reviews ran more than one round.
 
 ![Key papers left after each stage of the pipeline, across four finished reviews: 67 key papers, 49 found by search, 46 passed screening, 19 read and 10 cited](/figures/projects/literature-review-pipeline/key-flow-light.svg "Totals across four finished reviews. Dashed outlines mark what each stage lost.")
 
@@ -91,9 +93,9 @@ On all 16,242 abstracts the screener scored a macro F1 of 0.77, level with the b
 
 That trade explains why Mina falls behind on three of the seven pathogens, Ebola, SARS and Zika. The screener is told to pass any abstract it is unsure about, because a wrong exclusion loses a paper for good while a wrong pass costs one more read. On those three many abstracts leave the screener unsure, so Mina passes more of the papers the experts left out and macro F1 counts that against it. In return Mina loses little that matters later, since the screener passes 734 of the 745 papers the experts kept after reading the full text. The comparison is also not exact, because the paper ran its models with more reasoning and its labels are public.
 
-![Macro F1 by pathogen for Mina's screener, with 95 % intervals, against the best published model. Mina is ahead on Nipah, Marburg and Lassa, level on MERS, and behind on SARS, Ebola and Zika](/figures/projects/literature-review-pipeline/pathogens-light.svg "Scored against expert include and exclude decisions. Lines show Mina's 95 % intervals.")
+![Macro F1 by pathogen for Mina's screener, with 95 % intervals, against the best published model. Mina is ahead on Nipah and Marburg, level on Lassa and MERS, and behind on SARS, Ebola and Zika](/figures/projects/literature-review-pipeline/pathogens-light.svg "Scored against expert include and exclude decisions. Lines show Mina's 95 % intervals.")
 
-Sending the screener more abstracts in one call can lose relevant papers. At 30 a call it wrongly excluded about 15 more of the 417 expert includes per pass than at 15, and 60 was inconclusive, so the cap stays at 15 ([Appendix A](#a-the-batch-size-rule)).
+Sending the screener more abstracts in one call can lose relevant papers. At 30 a call it wrongly excluded about 14 more of the 417 expert includes per pass than at 15. A size of 60 passed the test, but a pass above a failed size counts as inconsistent, so the cap stays at 15 ([Appendix A](#a-the-batch-size-rule)).
 
 ### Reading
 
@@ -101,7 +103,7 @@ The extractor pulls structured fields out of each paper's full text, scored agai
 
 ### Writing
 
-The verifier was run twice on claims whose right answer is known by construction. Both times it caught all 100 claims whose passage had been edited to contradict them and all 50 claims set beside another paper's passage. It was also too strict on 100 claims it had passed before, flagging 10 % of its rulings on them against a limit of 5 %. Of the 15 claims it flagged, ten were flagged in one pass only, which is run-to-run noise. The other five were flagged in both passes, which suggests the earlier verdicts on them were too lenient, and most of the flags name a detail the sentence adds to its passage.
+The verifier was run twice on claims whose right answer is known by construction. Both times it caught all 100 claims whose passage had been edited to contradict them and all 50 claims set beside another paper's passage. It also flagged 10 % of its rulings on 100 claims it had passed before, against a limit of 5 %. Of the 15 claims it flagged, ten were flagged in one pass only, which is run-to-run noise. The other five were flagged in both passes, which suggests the earlier verdicts on them were too lenient, and most of the flags name a detail the sentence adds to its passage.
 
 ## Limitations
 
@@ -128,15 +130,15 @@ Reproducing the benchmarks needs the AgentSLR labels from the paper's release [[
 | Benchmark                      | Model           | Size                | Cost               |
 | ------------------------------ | --------------- | ------------------- | ------------------ |
 | Screen every AgentSLR abstract | Haiku           | 16,242 abstracts    | $5.67              |
-| Screen the same with Sonnet    | Sonnet          | per 1,000 abstracts | $5.11              |
+| Screen a sample with Sonnet    | Sonnet          | per 1,000 abstracts | $5.11              |
 | Batch-size test, one pass      | Haiku           | 1,257 abstracts     | \$0.41 to \$0.68   |
-| Query rewrites, all runs       | Haiku           | 12 queries a run    | $0.13              |
+| Query rewrites, all runs       | Haiku           | 57 calls            | $0.13              |
 | Extract claims, one pass       | Sonnet          | 30 papers           | \$10.15 to \$11.22 |
 | Write one review draft         | Opus            | one review          | $2.80 (median)     |
 | Score four finished reviews    | Opus and Fable  | 20 calls            | $9.13              |
 | Read-more test, three arms     | Sonnet and Opus | 142 calls           | $59.36             |
 
-The full log holds 847 runs between 9 November and 1 December 2026, at $746.74 in all.
+The full log holds 847 entries between 9 November and 1 December 2026. Their costs sum to $746.74, which counts some resumed runs more than once.
 
 ## Appendix
 
@@ -149,7 +151,7 @@ $$
 \tag{A1}
 $$
 
-and fails when the whole 95 % interval of $\Delta_b$ lies above zero. A size whose interval spans zero is inconclusive and cannot raise the cap.
+and fails when the whole 95 % interval of $\Delta_b$ lies above zero. The rule also checks the number of papers passed on and guards against outright exclusions. The cap rises to 30 or 60 only if that size passes and so does every smaller size above 15, which is why a pass at 60 beside a failure at 30 leaves it at 15.
 
 ![Expert includes excluded in each pass at 5, 15, 30 and 60 abstracts a call, with the mean marked. All three passes at 30 sit above all six at 15](/figures/projects/literature-review-pipeline/batches-light.svg "Each dot is one pass over 417 expert includes. Bars mark the mean and the dashed line the mean at 15 a call.")
 
@@ -164,6 +166,6 @@ Chapman's estimate assumes a paper's chance of being found by citations does not
 3. <span id="ref-3"></span>Khraisha, Q., Put, S., Kappenberg, J., Warraitch, A. and Hadfield, K. (2024). Can large language models replace humans in systematic reviews? Evaluating GPT-4's efficacy in screening and extracting data from peer-reviewed and grey literature in multiple languages. _Research Synthesis Methods_, 15(4), 616–626. [doi:10.1002/jrsm.1715](https://doi.org/10.1002/jrsm.1715)
 4. <span id="ref-4"></span>Walters, W. H. and Wilder, E. I. (2023). Fabrication and errors in the bibliographic citations generated by ChatGPT. _Scientific Reports_, 13, 14045. [doi:10.1038/s41598-023-41032-5](https://doi.org/10.1038/s41598-023-41032-5)
 5. <span id="ref-5"></span>Skarlinski, M. D. et al. (2024). Language agents achieve superhuman synthesis of scientific knowledge. [arXiv:2409.13740](https://arxiv.org/abs/2409.13740)
-6. <span id="ref-6"></span>Padarha, S. et al. (2026). AgentSLR: Automating systematic literature reviews in epidemiology with agentic AI. [arXiv:2603.22327](https://arxiv.org/abs/2603.22327)
+6. <span id="ref-6"></span>Padarha, S. et al. (2026). Evaluating AI-based scientific knowledge synthesis with epidemiological systematic reviews. [arXiv:2603.22327](https://arxiv.org/abs/2603.22327)
 7. <span id="ref-7"></span>Kastner, M., Straus, S. E., McKibbon, K. A. and Goldsmith, C. H. (2009). The capture–mark–recapture technique can be used as a stopping rule when searching in systematic reviews. _Journal of Clinical Epidemiology_, 62(2), 149–157. [doi:10.1016/j.jclinepi.2008.06.001](https://doi.org/10.1016/j.jclinepi.2008.06.001)
 8. <span id="ref-8"></span>Chapman, D. G. (1951). Some properties of the hypergeometric distribution with applications to zoological sample censuses. _University of California Publications in Statistics_, 1, 131–160.
