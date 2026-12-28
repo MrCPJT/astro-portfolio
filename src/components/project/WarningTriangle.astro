@@ -1,0 +1,55 @@
+---
+// Pixel warning triangle on a 20×18 grid, drawn at 2x like the other icons.
+// It has a deep amber outline and is lit from the left, like the logo fox.
+
+const INK: Record<string, string> = {
+  o: "#9c4f0c",
+  f: "#ffc23d",
+  h: "#ffe9a8",
+  s: "#f09a24",
+  k: "#5a2a08",
+};
+
+const GRID = [
+  ".........oo.........",
+  "........offo........",
+  "........ohso........",
+  ".......ohffso.......",
+  ".......ohffso.......",
+  "......ohffffso......",
+  "......ohfkkfso......",
+  ".....ohffkkffso.....",
+  ".....ohffkkffso.....",
+  "....ohfffkkfffso....",
+  "....ohfffkkfffso....",
+  "...ohffffkkffffso...",
+  "...ohffffffffffso...",
+  "..ohfffffkkfffffso..",
+  "..ohfffffkkfffffso..",
+  ".ohffffffffffffffso.",
+  ".ohffffffffffffffso.",
+  ".oooooooooooooooooo.",
+];
+
+// Each run of one colour in a row becomes one rect.
+
+const rects = GRID.flatMap((row, y) =>
+  [...row.matchAll(/([a-z])\1*/g)].map((run) => ({
+    x: run.index,
+    y,
+    width: run[0].length,
+    fill: INK[run[1]],
+  })),
+);
+---
+
+<svg
+  viewBox="0 0 20 18"
+  width="40"
+  height="36"
+  shape-rendering="crispEdges"
+  aria-hidden="true"
+  class="flex-none"
+>
+  {rects.map((rect) => <rect {...rect} height="1" />)}
+</svg>

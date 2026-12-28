@@ -83,9 +83,9 @@ const en = {
     read: "Read case study",
     otherTags: (count: number) => `+${count} more`,
     progress: {
-      label: "Work in progress.",
+      label: "Work in progress:",
       note: (date: string) =>
-        `This page covers the project up to ${date}, and the results may change as it goes on.`,
+        `This page covers the project up to ${date}, and writing + results may evolve as work continues.`,
     },
   },
   projects: {
@@ -205,9 +205,9 @@ const ja: typeof en = {
     read: "詳しく読む",
     otherTags: (count) => `ほか${count}件`,
     progress: {
-      label: "進行中",
+      label: "進行中：",
       note: (date: string) =>
-        `このページは${date}時点の内容です。プロジェクトが進むにつれて、結果が変わることがあります。`,
+        `このページは${date}時点の内容です。作業が進むにつれて、文章や結果が変わることがあります。`,
     },
   },
   projects: {
