@@ -9,6 +9,8 @@ Use Markdown or MDX for most site content.
 
 Keep project pages outcome-oriented: problem, data, method, result, limitations, and next steps.
 
+The AI usage card at the end of the About page says that Connor writes the English content unless a page says otherwise, so an English page that someone or something else wrote needs to say so. The card's wording is `aiUsage` in `src/app/i18n/ui.ts`.
+
 ## Changelog
 
 - Entries live in `src/content/changelog/<name>.md`, one per era of the site, and show on `/changelog` newest first.
@@ -36,7 +38,7 @@ A change to an English page does not reach its translation, so edit both.
 Every project page uses one layout:
 
 - The line under the title gives the dates, the company and the reading time. The summary feeds the page description and the project card, and the outcome feeds the large card.
-- A project with no `endDate` and an `updated` date gets a note with a warning triangle under its picture. It says the work is in progress and that the page covers it up to that day. Set `updated` to the current day whenever you revise the page or check that it is still up to date.
+- A project with no `endDate` and an `updated` date gets a note with a warning triangle under its picture. It says the page covers work up to and including that day, and that its content is preliminary. Set `updated` to the current day whenever you revise the page or check that it is still up to date.
 - `hero` adds an animated pixel-art scene under the title. `src` is the animation and `still` the frame for readers who ask for reduced motion, both under `public/figures/projects/<slug>/`, with `alt`, `width` and `height`.
 - The body opens with `## Project Summary`, then a `---` line, which prints as three centred dots before the rest of the write-up.
 - Sections run on, with text, equations and figures in the flow.

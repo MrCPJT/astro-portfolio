@@ -2,6 +2,7 @@
 import fs from "node:fs";
 import Layout from "@/app/layouts/Layout.astro";
 import Animation from "@/app/components/Animation.astro";
+import AiUsage from "@/components/about/AiUsage.astro";
 import CareerTimeline from "@/components/about/CareerTimeline.astro";
 import { editBody } from "@/app/inline-edit/editable";
 import { getHome, getTimeline } from "@/app/api/site";
@@ -82,5 +83,7 @@ const timeline = await getTimeline(locale);
         </div>
       </Animation>
     </section>
+
+    <AiUsage />
   </Animation>
 </Layout>

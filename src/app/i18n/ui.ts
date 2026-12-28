@@ -36,6 +36,16 @@ const en = {
     link: "Read the English version of this page here",
   },
   footer: { changelog: "Changelog", elsewhere: "Elsewhere" },
+
+  // The card at the end of the About page. The link goes to the launch post.
+
+  aiUsage: {
+    heading: "AI usage",
+    before: "For this site, all front end was written using agents (see ",
+    link: "launch post",
+    after:
+      " for details). Content in English, unless specified otherwise, is written by myself.",
+  },
   ogImageAlt:
     "Connor Tynan, Data Scientist working on uncertainty quantification",
   home: {
@@ -85,7 +95,7 @@ const en = {
     progress: {
       label: "Work in progress:",
       note: (date: string) =>
-        `This page covers the project up to ${date}, and writing + results may evolve as work continues.`,
+        `This page covers work up to and including ${date}. All content should be assumed preliminary and is expected to evolve as work continues.`,
     },
   },
   projects: {
@@ -158,6 +168,14 @@ const ja: typeof en = {
     link: "このページの英語版はこちら",
   },
   footer: { changelog: "更新履歴", elsewhere: "外部リンク" },
+  aiUsage: {
+    heading: "AIの利用について",
+    before:
+      "このサイトのフロントエンドは、すべてAIエージェントを使って書きました（詳しくは",
+    link: "最初の記事",
+    after:
+      "をご覧ください）。英語のコンテンツは、特に記載がないかぎり、私自身が書いたものです。",
+  },
   ogImageAlt:
     "コナー・タイナン、不確かさの定量化に取り組むデータサイエンティスト",
   home: {
@@ -207,7 +225,7 @@ const ja: typeof en = {
     progress: {
       label: "進行中：",
       note: (date: string) =>
-        `このページは${date}時点の内容です。作業が進むにつれて、文章や結果が変わることがあります。`,
+        `このページは${date}までの作業を対象としています。内容はすべて暫定的なものとお考えください。作業が進むにつれて変わる見込みです。`,
     },
   },
   projects: {
