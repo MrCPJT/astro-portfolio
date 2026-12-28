@@ -28,6 +28,13 @@ const en = {
     more: "Show more results",
   },
   scrollToTop: "Scroll to top",
+
+  // Shown on the Japanese pages only.
+
+  translation: {
+    note: "Japanese content was translated from English using Opus 5.6.",
+    link: "Read the English version of this page here",
+  },
   footer: { changelog: "Changelog", elsewhere: "Elsewhere" },
   ogImageAlt:
     "Connor Tynan, Data Scientist working on uncertainty quantification",
@@ -75,6 +82,11 @@ const en = {
     outcome: "Outcome",
     read: "Read case study",
     otherTags: (count: number) => `+${count} more`,
+    progress: {
+      label: "Work in progress.",
+      note: (date: string) =>
+        `This page covers the project up to ${date}, and the results may change as it goes on.`,
+    },
   },
   projects: {
     heading: "Projects",
@@ -141,6 +153,10 @@ const ja: typeof en = {
     more: "さらに表示",
   },
   scrollToTop: "ページの先頭へ戻る",
+  translation: {
+    note: "日本語のコンテンツは、Opus 5.6を使って英語から翻訳したものです。",
+    link: "このページの英語版はこちら",
+  },
   footer: { changelog: "更新履歴", elsewhere: "外部リンク" },
   ogImageAlt:
     "コナー・タイナン、不確かさの定量化に取り組むデータサイエンティスト",
@@ -188,6 +204,11 @@ const ja: typeof en = {
     outcome: "成果",
     read: "詳しく読む",
     otherTags: (count) => `ほか${count}件`,
+    progress: {
+      label: "進行中",
+      note: (date: string) =>
+        `このページは${date}時点の内容です。プロジェクトが進むにつれて、結果が変わることがあります。`,
+    },
   },
   projects: {
     heading: "プロジェクト",

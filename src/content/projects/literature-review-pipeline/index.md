@@ -2,6 +2,7 @@
 title: "Mina: An End-to-End Agentic SLR Pipeline"
 company: "Independent research"
 startDate: "2026-10-16"
+updated: "2026-12-26"
 domain: "LLM agents and evaluation"
 pinned: true
 summary: "Mina is a pipeline of Claude agents that writes systematic reviews in rounds, from search to checked draft, and measures how well each stage does."

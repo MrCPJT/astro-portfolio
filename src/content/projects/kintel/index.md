@@ -2,6 +2,7 @@
 title: "Kintel: Keeping Up With a Kaggle Competition"
 company: "Independent project"
 startDate: "2026-09-25"
+updated: "2026-12-26"
 domain: "Data engineering and LLM agents"
 summary: "A pipeline that collects a Kaggle competition's forum, notebooks and leaderboard into SQLite, checks notebook scores and uses Claude to brief me on what changed."
 outcome: "It runs unattended on every competition I track, and a catch-up became one report and one briefing to read instead of the whole forum."
