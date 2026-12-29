@@ -9,7 +9,7 @@ Use Markdown or MDX for most site content.
 
 Keep project pages outcome-oriented: problem, data, method, result, limitations, and next steps.
 
-The AI usage card at the end of the About page says that Connor writes the English content unless a page says otherwise, so an English page that someone or something else wrote needs to say so. The card's wording is `aiUsage` in `src/app/i18n/ui.ts`.
+The AI usage card at the end of the About page says that Connor writes the English content, except for some pieces drafted using LLMs and later refined. The card covers every English page, so none of them carries its own notice of how it was written. The card's wording is `aiUsage` in `src/app/i18n/ui.ts`.
 
 ## Changelog
 

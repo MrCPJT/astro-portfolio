@@ -44,7 +44,7 @@ const en = {
     before: "For this site, all front end was written using agents (see ",
     link: "launch post",
     after:
-      " for details). Content in English, unless specified otherwise, is written by myself.",
+      " for details). Content in English is written by myself, except for some pieces drafted using LLMs and later refined.",
   },
   ogImageAlt:
     "Connor Tynan, Data Scientist working on uncertainty quantification",
@@ -174,7 +174,7 @@ const ja: typeof en = {
       "このサイトのフロントエンドは、すべてAIエージェントを使って書きました（詳しくは",
     link: "最初の記事",
     after:
-      "をご覧ください）。英語のコンテンツは、特に記載がないかぎり、私自身が書いたものです。",
+      "をご覧ください）。英語のコンテンツは、LLMで下書きしてから手直しした一部のものを除き、私自身が書いたものです。",
   },
   ogImageAlt:
     "コナー・タイナン、不確かさの定量化に取り組むデータサイエンティスト",
