@@ -23,6 +23,11 @@ draft: true
 ---
 ```
 
+Two more fields are optional:
+
+- `updated` is the day the text last changed in a way a reader would notice. It shows beside the date.
+- `hero` adds an animated pixel-art scene under the title, with the same fields as a project's. The files go in `public/figures/blog/<slug>/`.
+
 Use `draft: true` while writing. Change it to `draft: false` when the post is ready to publish.
 
 ## Suggested structure for the introductory post
@@ -47,12 +52,20 @@ Give readers a sense of your working style: careful analysis, reproducibility, c
 Point readers toward projects, your resume, and future posts.
 ```
 
+## Layout
+
+A post shares its layout with the project pages. The title, the dates and the reading time come first, then the `hero` if there is one.
+
+- Open with a paragraph that says what the post is about, then a line of `---`, which prints as three dots.
+- Give each section a `##` heading.
+
 ## Formatting
 
 `src/content/blog/dummy-style-showcase/index.md` is a draft post that uses every piece of formatting a post supports. Beyond standard Markdown:
 
 - **Callouts.** Open a blockquote with `[!NOTE]`, `[!TIP]` or `[!WARNING]` on its first line.
 - **Questions.** Open a blockquote with `[!QUESTION]`. The first paragraph is the question and the rest is the answer.
+- **Figures.** Put an image on its own line, with its caption in quotes after the path, as in `![Alt text](./photo.jpg "Caption.")`. Figures number themselves.
 - **Maths.** Use `$...$` inline and `$$` on its own lines around a display equation.
 - **Code.** Fenced blocks are highlighted in the site's colours, in both themes.
 

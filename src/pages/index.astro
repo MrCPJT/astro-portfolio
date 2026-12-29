@@ -11,6 +11,7 @@ import EnglishNote from "@/app/components/EnglishNote.astro";
 import { localePath, toLocale } from "@/app/i18n/locale";
 import { linkTo } from "@/app/i18n/pages";
 import { UI } from "@/app/i18n/ui";
+import { formatDate } from "@/app/utils/formatPeriod";
 
 const locale = toLocale(Astro.currentLocale);
 const t = UI[locale];
@@ -29,13 +30,6 @@ const allPosts = await linkTo("/blog/", locale);
 // The section is left out while there are no papers to list.
 
 const papers = await getAllPapers();
-
-const formatDate = (date: Date) =>
-  new Intl.DateTimeFormat(t.dateLocale, {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-  }).format(date);
 ---
 
 <Layout title={t.home.title} description={t.home.description}>
@@ -101,7 +95,7 @@ const formatDate = (date: Date) =>
                     datetime={post.data.date.toISOString()}
                     class="shrink-0 text-sm text-[var(--color-text-muted)]"
                   >
-                    {formatDate(post.data.date)}
+                    {formatDate(post.data.date, locale)}
                   </time>
                 </a>
               </li>

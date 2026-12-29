@@ -1,6 +1,6 @@
 /**
  * Turns a paragraph holding a single image into a numbered figure, on project
- * pages only. The image title becomes the caption.
+ * pages and posts. The image title becomes the caption.
  *
  *   ![Alt text](/figures/x/plot-light.svg "Caption.")
  *
@@ -10,16 +10,19 @@
  *
  * An #illustration suffix marks pixel art. It takes a caption and no number,
  * so figure numbers count data figures only.
+ *
+ * A JPEG is a photo or a screenshot, so it fills its frame with no panel.
  */
 
 const LIGHT = /-light\.(svg|png)$/;
+const PHOTO = /\.jpe?g$/i;
 
 const isBlank = (node) => node.type === "text" && !node.value.trim();
 
 export function rehypeFigures() {
   return (tree, file) => {
     const path = file.path ?? "";
-    if (!/\/src\/content\/(ja\/)?(projects|drafts)\//.test(path)) return;
+    if (!/\/src\/content\/(ja\/)?(projects|drafts|blog)\//.test(path)) return;
 
     const japanese = path.includes("/src/content/ja/");
     const label = (n) => (japanese ? `図${n}` : `Figure ${n}.`);
@@ -58,7 +61,11 @@ export function rehypeFigures() {
               src,
               alt,
               loading: "lazy",
-              className: themed ? ["figure-light"] : [],
+              className: themed
+                ? ["figure-light"]
+                : PHOTO.test(src)
+                  ? ["figure-photo"]
+                  : [],
             },
             children: [],
           },

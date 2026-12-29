@@ -4,8 +4,9 @@ import type { Post } from "@/app/api/blog";
 import Layout from "@/app/layouts/Layout.astro";
 import Animation from "@/app/components/Animation.astro";
 import MoreEntries from "@/components/common/MoreEntries.astro";
+import WriteUpHeader from "@/components/common/WriteUpHeader.astro";
 import readingTime from "@/app/utils/readingTime";
-import { Tag } from "@components/common/Tag";
+import { formatDate } from "@/app/utils/formatPeriod";
 import PostComments from "@/app/components/PostComments.astro";
 import { editBody, editField } from "@/app/inline-edit/editable";
 import { localePath, toLocale } from "@/app/i18n/locale";
@@ -25,9 +26,14 @@ const { Content } = await render(post);
 const locale = toLocale(Astro.currentLocale);
 const t = UI[locale].writings;
 
-const estimatedReadTimeText = readingTime(post.body ?? "", locale);
+// When it was written, when it last changed and how long it takes to read.
 
-const tags = post.data.tags || [];
+const { date, updated } = post.data;
+const meta = [
+  formatDate(date, locale),
+  ...(updated ? [t.updated(formatDate(updated, locale))] : []),
+  readingTime(post.body ?? "", locale),
+];
 ---
 
 <Layout
@@ -35,38 +41,14 @@ const tags = post.data.tags || [];
   title={`${post.data.title} | Connor Tynan`}
   description={post.data.summary || `${post.data.title} | Connor Tynan`}
 >
-  <div class="pt-12">
+  <div>
     <Animation>
-      {
-        post.data.image ? (
-          <div
-            class="relative h-64 mb-8 rounded-lg overflow-hidden"
-            style={`background-image: url(${post.data.image}); background-size: contain; background-position: center; background-repeat: no-repeat; background-color: rgba(0, 0, 0, 0.05);`}
-          >
-            <div class="absolute inset-0 bg-gradient-to-t from-gray-900/80 to-transparent" />
-            <h1 class="absolute bottom-4 left-4 text-2xl font-bold text-white">
-              {post.data.title}
-            </h1>
-          </div>
-        ) : (
-          <h1
-            class="mb-14 text-balance text-center text-[2.5rem] font-bold leading-tight text-[var(--color-text)]"
-            {...editField(post.filePath, "title")}
-          >
-            {post.data.title}
-          </h1>
-        )
-      }
-      <div
-        class="mb-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-2"
-      >
-        <p class="text-md text-[var(--color-text-muted)]">
-          {estimatedReadTimeText}
-        </p>
-        <div class="flex flex-wrap justify-center gap-2">
-          {tags.map((tag) => <Tag>{tag}</Tag>)}
-        </div>
-      </div>
+      <WriteUpHeader
+        title={post.data.title}
+        filePath={post.filePath}
+        meta={meta}
+        hero={post.data.hero}
+      />
       {
         post.data.epigraph && (
           <figure
@@ -92,7 +74,10 @@ const tags = post.data.tags || [];
       }
     </Animation>
     <Animation delay={0.2}>
-      <article {...editBody(post.filePath)}>
+      <article
+        class="project-body [&_h2]:scroll-mt-24"
+        {...editBody(post.filePath)}
+      >
         <Content />
       </article>
     </Animation>

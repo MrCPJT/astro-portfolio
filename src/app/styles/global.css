@@ -773,7 +773,7 @@ article .katex-display {
   overflow-y: hidden;
 }
 
-/* Project pages */
+/* Project pages and posts */
 .project-body .project-section {
   margin-top: 2.5rem;
 }
@@ -835,7 +835,7 @@ article .katex-display {
   content: none;
 }
 
-/* Figures in a project's text */
+/* Figures in the text of a project or a post */
 .project-body .project-figure {
   margin: 2rem 0;
 }
@@ -1065,14 +1065,14 @@ html.theme-switching *::after {
   margin-top: 0.4rem;
 }
 
-/* Separators in the line under a project's title. */
+/* Separators in the line under a title. */
 
 .project-meta span[aria-hidden] {
   margin-inline: 0.35rem;
   opacity: 0.6;
 }
 
-/* Animated pixel scene under a project's title. */
+/* Animated pixel scene under a title. */
 
 .project-hero {
   margin: 2.5rem 0;
@@ -1091,8 +1091,14 @@ html.theme-switching *::after {
 
 .project-body
   .project-figure:not(.pixel-scene)
-  img:not(.figure-light, .figure-dark) {
+  img:not(.figure-light, .figure-dark, .figure-photo) {
   background-color: #fff;
+}
+
+/* A photo or a screenshot fills its frame. */
+
+.project-body .project-figure:not(.pixel-scene) img.figure-photo {
+  padding: 0;
 }
 
 .project-body .project-figure:not(.pixel-scene) figcaption {
