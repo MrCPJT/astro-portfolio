@@ -12,25 +12,6 @@
 }
 
 /*
- * Project pages: the text keeps the full column and the sidebar hangs in
- * the right margin, where its sticky block still follows the scroll.
- */
-
-@media (min-width: 1280px) {
-  [data-project-columns] {
-    position: relative;
-    display: block;
-  }
-
-  [data-project-aside] {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: calc(100% + 2rem);
-  }
-}
-
-/*
  * About page: the headshot floats at the top left of the bio. The first two
  * paragraphs each keep to the column beside it and never run under it. The
  * rest start below the photo at full width. Below 640px the photo sits above

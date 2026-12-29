@@ -1,4 +1,4 @@
-import { defineCollection, type SchemaContext } from "astro:content";
+import { defineCollection } from "astro:content";
 import { file, glob } from "astro/loaders";
 import { z } from "astro/zod";
 
@@ -19,52 +19,38 @@ const blog = defineCollection({
   }),
 });
 
-const projectSchema = ({ image }: SchemaContext) =>
-  z.object({
-    title: z.string(),
-    company: z.string(),
-    startDate: z.coerce.date(),
-    endDate: z.coerce.date().optional(),
-    domain: z.string().optional(),
-    summary: z.string().optional(),
-    outcome: z.string().optional(),
-    image: z.string().optional(),
-    /** Pixel-art thumbnail, 32×24, under public/sprites/projects/. */
-    thumbnail: z.string().optional(),
-    highlights: z
-      .array(
-        z.object({
-          src: image(),
-          /** Dark-theme version of src. Without it, src sits on white in both themes. */
-          srcDark: image().optional(),
-          alt: z.string(),
-          title: z.string(),
-          caption: z.string(),
-        }),
-      )
-      .max(4)
-      .optional(),
-    technologies: z.array(z.string()),
-    link: z.string().optional(),
-    /** Notebook layout: open sections, figures and equations in the text. */
-    notebook: z.boolean().optional(),
-    /**
-     * Narrative layout: date, company and reading time under the title in
-     * place of the summary, and each chart on a panel.
-     */
-    narrative: z.boolean().optional(),
-    /** Pixel-art scene under the title, a path under public/. */
-    hero: z
-      .object({
-        src: z.string(),
-        alt: z.string(),
-        width: z.number(),
-        height: z.number(),
-      })
-      .optional(),
-    /** Lists the project ahead of unpinned ones on the projects page. */
-    pinned: z.boolean().optional(),
-  });
+const projectSchema = z.object({
+  title: z.string(),
+  company: z.string(),
+  startDate: z.coerce.date(),
+  endDate: z.coerce.date().optional(),
+  domain: z.string().optional(),
+  /** The page description and the project card's text. */
+  summary: z.string().optional(),
+  /** The headline result, shown on the large project card. */
+  outcome: z.string().optional(),
+  image: z.string().optional(),
+  /** Pixel-art thumbnail, 32×24, under public/sprites/projects/. */
+  thumbnail: z.string().optional(),
+  /**
+   * Animated pixel-art scene under the title. src is the animation and
+   * still the frame shown to readers who ask for reduced motion, both
+   * paths under public/.
+   */
+  hero: z
+    .object({
+      src: z.string(),
+      still: z.string(),
+      alt: z.string(),
+      width: z.number(),
+      height: z.number(),
+    })
+    .optional(),
+  technologies: z.array(z.string()),
+  link: z.string().optional(),
+  /** Lists the project ahead of unpinned ones on the projects page. */
+  pinned: z.boolean().optional(),
+});
 
 const projects = defineCollection({
   loader: glob({

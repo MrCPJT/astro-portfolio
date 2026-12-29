@@ -15,17 +15,16 @@ Keep project pages outcome-oriented: problem, data, method, result, limitations,
 - Each has a `period` (the dates as shown), a `date` (the last day, used for sorting) and `draft`. The body is a bullet list with no heading.
 - A draft entry shows in development only. The footer's Changelog link appears once one entry is published.
 
-## Notebook project pages
+## Project pages
 
-Set `notebook: true` in a project's frontmatter to drop the boxed Results and Technical Notes cards, so text, equations and figures run on under the usual headings.
+Every project page uses one layout:
 
-Set `narrative: true` as well for the write-up layout the Mina page uses:
-
-- The line under the title gives the dates, the company and the reading time, in place of the summary. The summary still feeds the page description and the project card.
-- Each figure sits on a panel with its caption below. Draw charts with `render(..., surface="card")` so they match the panel colour.
-- `hero` adds a pixel-art scene under the title, with `src` (a path under `public/`), `alt`, `width` and `height`.
-
-On any project page, an `## Appendix` section folds shut behind its heading, and a link into it opens it.
+- The line under the title gives the dates, the company and the reading time. The summary feeds the page description and the project card, and the outcome feeds the large card.
+- `hero` adds an animated pixel-art scene under the title. `src` is the animation and `still` the frame for readers who ask for reduced motion, both under `public/figures/projects/<slug>/`, with `alt`, `width` and `height`.
+- The body opens with `## Project Summary`, then a `---` line, which prints as three centred dots before the rest of the write-up.
+- Sections run on, with text, equations and figures in the flow.
+- Each figure sits on a panel with its caption below. Draw themed charts with `render(..., surface="card")` so they match the panel colour. A figure with one version only sits on white.
+- An `## Appendix` section folds shut behind its heading, and a link into it opens it.
 
 ### Equations
 
@@ -64,7 +63,7 @@ Under Results, give each finding a `###` subhead phrased as the question it answ
 > A batch of 30 saves $0.04 per 1,000 abstracts and loses 15 expert includes a pass, so the cap stays at 15.
 ```
 
-On notebook pages a blockquote renders as a callout with an orange rule.
+On project pages a blockquote renders as a callout with an orange rule.
 
 ### Appendix
 
@@ -83,7 +82,7 @@ Put code the page relies on in a closing `## Appendix`, one folded panel each. L
 
 ### Drafts
 
-A page in `src/content/drafts/<slug>/index.md` takes the project schema and renders at `/drafts/<slug>` in `astro dev` only, so a layout can be tried without touching the live page. Point its highlight paths at the project's folder, for example `../../projects/<slug>/highlights/x.svg`.
+A page in `src/content/drafts/<slug>/index.md` takes the project schema and renders at `/drafts/<slug>` in `astro dev` only, so a layout can be tried without touching the live page.
 
 ### Drawing figures
 
