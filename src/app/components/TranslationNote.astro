@@ -1,0 +1,39 @@
+---
+import { englishPath, toLocale } from "@/app/i18n/locale";
+import { UI } from "@/app/i18n/ui";
+
+// Closes each Japanese page by saying how it was translated, with a link to
+// the English one. The crane is the first frame of its walk strip.
+
+const t = UI[toLocale(Astro.currentLocale)].translation;
+---
+
+<aside
+  class="surface-card mt-16 flex items-center gap-4 rounded-lg border p-4 text-sm"
+  data-pagefind-ignore
+>
+  <span class="crane" aria-hidden="true"></span>
+  <p class="text-[var(--color-text-muted)]">
+    {t.note}
+    <a
+      href={englishPath(Astro.url.pathname)}
+      hreflang="en"
+      class="link-accent inline-block underline underline-offset-2"
+    >
+      {t.link}
+    </a>
+  </p>
+</aside>
+
+<style>
+  /* One 25×30 frame at 2x, turned to face the text. */
+
+  .crane {
+    flex: none;
+    width: 50px;
+    height: 60px;
+    background: url("/sprites/pets/crane.png") 0 0 / 400px 60px no-repeat;
+    image-rendering: pixelated;
+    transform: scaleX(-1);
+  }
+</style>

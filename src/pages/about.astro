@@ -2,6 +2,7 @@
 import fs from "node:fs";
 import Layout from "@/app/layouts/Layout.astro";
 import Animation from "@/app/components/Animation.astro";
+import AiUsage from "@/components/about/AiUsage.astro";
 import CareerTimeline from "@/components/about/CareerTimeline.astro";
 import { editBody } from "@/app/inline-edit/editable";
 import { getHome, getTimeline } from "@/app/api/site";
@@ -27,14 +28,13 @@ const timeline = await getTimeline(locale);
       <h1 class="sr-only">{t.heading}</h1>
 
       <div data-about-intro>
-        {
-          /* Placeholder until a photo is added. It never ships. */
-          import.meta.env.DEV && (
-            <div data-about-photo aria-hidden="true">
-              Headshot
-            </div>
-          )
-        }
+        <img
+          data-about-photo
+          src="/about/connor-tynan.webp"
+          alt={t.photo}
+          width="672"
+          height="672"
+        />
 
         <div
           class="reading-text min-w-0 flex-1 space-y-4 text-[var(--color-text)]"
@@ -82,5 +82,7 @@ const timeline = await getTimeline(locale);
         </div>
       </Animation>
     </section>
+
+    <AiUsage />
   </Animation>
 </Layout>

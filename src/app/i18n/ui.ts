@@ -28,7 +28,24 @@ const en = {
     more: "Show more results",
   },
   scrollToTop: "Scroll to top",
+
+  // Shown on the Japanese pages only.
+
+  translation: {
+    note: "Japanese content was translated from English using Opus 5.6.",
+    link: "Read the English version of this page here",
+  },
   footer: { changelog: "Changelog", elsewhere: "Elsewhere" },
+
+  // The card at the end of the About page. The link goes to the launch post.
+
+  aiUsage: {
+    heading: "AI usage",
+    before: "For this site, all front end was written using agents (see ",
+    link: "launch post",
+    after:
+      " for details). Content in English is written by myself, except for some pieces drafted using LLMs and later refined.",
+  },
   ogImageAlt:
     "Connor Tynan, Data Scientist working on uncertainty quantification",
   home: {
@@ -63,6 +80,7 @@ const en = {
     heading: "About",
     title: "About | Connor Tynan",
     description: "Background, experience and resume of Connor Tynan.",
+    photo: "Connor Tynan",
     experience: "Experience",
     logo: (organisation: string) => `${organisation} logo`,
     resume: "Resume",
@@ -75,6 +93,11 @@ const en = {
     outcome: "Outcome",
     read: "Read case study",
     otherTags: (count: number) => `+${count} more`,
+    progress: {
+      label: "Work in progress:",
+      note: (date: string) =>
+        `This page covers work up to and including ${date}. All content should be assumed preliminary and is expected to evolve as work continues.`,
+    },
   },
   projects: {
     heading: "Projects",
@@ -141,7 +164,19 @@ const ja: typeof en = {
     more: "さらに表示",
   },
   scrollToTop: "ページの先頭へ戻る",
+  translation: {
+    note: "日本語のコンテンツは、Opus 5.6を使って英語から翻訳したものです。",
+    link: "このページの英語版はこちら",
+  },
   footer: { changelog: "更新履歴", elsewhere: "外部リンク" },
+  aiUsage: {
+    heading: "AIの利用について",
+    before:
+      "このサイトのフロントエンドは、すべてAIエージェントを使って書きました（詳しくは",
+    link: "最初の記事",
+    after:
+      "をご覧ください）。英語のコンテンツは、LLMで下書きしてから手直しした一部のものを除き、私自身が書いたものです。",
+  },
   ogImageAlt:
     "コナー・タイナン、不確かさの定量化に取り組むデータサイエンティスト",
   home: {
@@ -176,6 +211,7 @@ const ja: typeof en = {
     heading: "プロフィール",
     title: "プロフィール | Connor Tynan",
     description: "コナー・タイナンのプロフィール、経歴、レジュメ。",
+    photo: "コナー・タイナン",
     experience: "経歴",
     logo: (organisation: string) => `${organisation}のロゴ`,
     resume: "レジュメ",
@@ -188,6 +224,11 @@ const ja: typeof en = {
     outcome: "成果",
     read: "詳しく読む",
     otherTags: (count) => `ほか${count}件`,
+    progress: {
+      label: "進行中：",
+      note: (date: string) =>
+        `このページは${date}までの作業を対象としています。内容はすべて暫定的なものとお考えください。作業が進むにつれて変わる見込みです。`,
+    },
   },
   projects: {
     heading: "プロジェクト",

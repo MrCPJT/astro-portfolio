@@ -8,7 +8,7 @@ import { UI } from "@/app/i18n/ui";
 import EnglishNote from "../components/EnglishNote.astro";
 
 const locale = toLocale(Astro.currentLocale);
-const t = UI[locale].footer;
+const { footer: t, aiUsage } = UI[locale];
 const changelog = await linkTo("/changelog/", locale);
 
 const today = new Date();
@@ -47,7 +47,7 @@ const LINKS = [
               <span aria-hidden="true"> · </span>
               <a
                 href={changelog.href}
-                class="link-accent underline underline-offset-2"
+                class="link-accent inline-block underline underline-offset-2"
               >
                 {t.changelog}
               </a>
@@ -55,6 +55,13 @@ const LINKS = [
             </>
           )
         }
+        <span aria-hidden="true"> · </span>
+        <a
+          href={localePath(locale, "/about/#ai-usage")}
+          class="link-accent inline-block underline underline-offset-2"
+        >
+          {aiUsage.heading}
+        </a>
       </p>
       <nav class="flex gap-5 text-sm" aria-label={t.elsewhere}>
         {

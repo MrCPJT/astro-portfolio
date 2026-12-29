@@ -9,9 +9,11 @@ Use Markdown or MDX for most site content.
 
 Keep project pages outcome-oriented: problem, data, method, result, limitations, and next steps.
 
+The AI usage card at the end of the About page says that Connor writes the English content, except for some pieces drafted using LLMs and later refined. The card covers every English page, so none of them carries its own notice of how it was written. The card's wording is `aiUsage` in `src/app/i18n/ui.ts`.
+
 ## Changelog
 
-- Entries live in `src/content/changelog/<name>.md`, one per era of the site, and show on `/changelog` newest first.
+- Entries live in `src/content/changelog/<name>.md`, one per era of the site, and show on `/changelog` newest first. Each folds behind its dates, and the newest starts open.
 - Each has a `period` (the dates as shown), a `date` (the last day, used for sorting) and `draft`. The body is a bullet list with no heading.
 - A draft entry shows in development only. The footer's Changelog link appears once one entry is published.
 
@@ -25,6 +27,7 @@ English pages sit at the root and Japanese ones under `/ja/`. The header's langu
 - A Japanese post or changelog entry uses the English one's images, through a path such as `../../blog/<slug>/photo.jpg`.
 - End each heading with its English ID, as in `## 方法 {#method}`. Links, section styles and the folding appendix depend on it.
 - Put a full-width space after a bold run-in heading. Markdown does not close `**…。**` when Japanese text follows straight after it.
+- Every Japanese page ends with a card saying which model translated it, with a link to the English page. Its wording is `translation` in `src/app/i18n/ui.ts`, so change the model's name there if a later one redoes the text.
 - Interface labels are in `src/app/i18n/ui.ts`, and text that browser scripts write is in `src/app/i18n/scriptText.ts`.
 - `uv run scripts/figures/<name>.py ja` draws a project's Japanese charts into `ja/` beside the English ones. The labels are in the script's `JAPANESE` table, and a label missing from it stays in English.
 
@@ -35,6 +38,7 @@ A change to an English page does not reach its translation, so edit both.
 Every project page uses one layout:
 
 - The line under the title gives the dates, the company and the reading time. The summary feeds the page description and the project card, and the outcome feeds the large card.
+- A project with no `endDate` and an `updated` date gets a note with a warning triangle under its picture. It says the page covers work up to and including that day, and that its content is preliminary. Set `updated` to the current day whenever you revise the page or check that it is still up to date.
 - `hero` adds an animated pixel-art scene under the title. `src` is the animation and `still` the frame for readers who ask for reduced motion, both under `public/figures/projects/<slug>/`, with `alt`, `width` and `height`.
 - The body opens with `## Project Summary`, then a `---` line, which prints as three centred dots before the rest of the write-up.
 - Sections run on, with text, equations and figures in the flow.

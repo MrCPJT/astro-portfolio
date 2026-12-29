@@ -15,6 +15,17 @@ const format = (
 export const formatDate = (date: Date, locale: Locale) =>
   format(date, locale, { day: "numeric", month: "short", year: "numeric" });
 
+/**
+ * Formats a day in full, such as "26 December 2026", for use in a sentence.
+ * Its spaces do not break, so the date stays on one line.
+ */
+export const formatFullDate = (date: Date, locale: Locale) =>
+  format(date, locale, {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  }).replaceAll(" ", "\u00a0");
+
 const month = (date: Date, locale: Locale) =>
   format(date, locale, { month: "short" });
 

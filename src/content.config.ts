@@ -40,6 +40,8 @@ const projectSchema = z.object({
   company: z.string(),
   startDate: z.coerce.date(),
   endDate: z.coerce.date().optional(),
+  /** The day the page covers the project up to, shown while ongoing. */
+  updated: z.coerce.date().optional(),
   domain: z.string().optional(),
   /** The page description and the project card's text. */
   summary: z.string().optional(),

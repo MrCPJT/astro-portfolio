@@ -3,6 +3,7 @@ import { render, type CollectionEntry } from "astro:content";
 import Layout from "@/app/layouts/Layout.astro";
 import Animation from "@/app/components/Animation.astro";
 import WriteUpHeader from "@/components/common/WriteUpHeader.astro";
+import ProgressNote from "@/components/project/ProgressNote.astro";
 import readingTime from "@/app/utils/readingTime";
 import { formatPeriod } from "@/app/utils/formatPeriod";
 import { editBody } from "@/app/inline-edit/editable";
@@ -63,6 +64,7 @@ const meta = [
           )
         }
       </WriteUpHeader>
+      {!data.endDate && data.updated && <ProgressNote updated={data.updated} />}
     </Animation>
     <Animation delay={0.2}>
       <article

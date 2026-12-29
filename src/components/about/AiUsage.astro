@@ -1,0 +1,52 @@
+---
+import { toLocale } from "@/app/i18n/locale";
+import { linkTo } from "@/app/i18n/pages";
+import { UI } from "@/app/i18n/ui";
+
+// Says how AI was used on the site. Every footer links to it.
+
+const locale = toLocale(Astro.currentLocale);
+const t = UI[locale].aiUsage;
+const launchPost = await linkTo("/blog/portfolio-launch/", locale);
+---
+
+<aside
+  id="ai-usage"
+  class="surface-card mt-12 flex scroll-mt-24 items-center gap-5 rounded-lg border p-5"
+  aria-labelledby="ai-usage-heading"
+>
+  <span class="fox" aria-hidden="true"></span>
+  <div>
+    <h2 id="ai-usage-heading" class="font-semibold">{t.heading}</h2>
+    <p class="mt-1 text-sm text-[var(--color-text-muted)]">
+      {t.before}<a
+        href={launchPost.href}
+        class="link-accent underline underline-offset-2">{t.link}</a
+      >{t.after}
+    </p>
+  </div>
+</aside>
+
+<style>
+  /* The homepage fox, 16 frames of 42×29 at 110 ms each, drawn at 2x. */
+
+  .fox {
+    flex: none;
+    width: 84px;
+    height: 58px;
+    background: url("/sprites/fox-laptop.png") 0 0 / 1344px 58px no-repeat;
+    image-rendering: pixelated;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .fox {
+      animation: fox-type 1760ms steps(16) infinite;
+    }
+  }
+
+  @keyframes fox-type {
+    to {
+      background-position: -1344px 0;
+    }
+  }
+</style>

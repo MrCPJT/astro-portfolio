@@ -2,6 +2,7 @@
 title: "Sandbagging Under an Unlearning Incentive"
 company: "Independent research"
 startDate: "2026-10-17"
+updated: "2026-12-28"
 domain: "LLM evaluation and AI safety"
 summary: "An Inspect eval of whether a threat of unlearning makes a model score lower, and whether any drop beats the variation from harmlessly rewording the prompt."
 outcome: "Neither Haiku 5.5 nor Sonnet 5.5 showed an average incentive effect, but on Haiku rewording appeared to move accuracy more than the incentive did, and one ordinary wording produced a drop that replicated on 150 fresh items."
