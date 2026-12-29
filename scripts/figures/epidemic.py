@@ -5,6 +5,10 @@
 """Figures for the epidemic network modelling project page.
 
     uv run scripts/figures/epidemic.py
+    uv run scripts/figures/epidemic.py ja
+
+The second form draws the Japanese versions into a ja/ folder. It needs macOS
+for the Japanese font.
 
 The numbers come from the Modelling-Epidemic-Spread-in-a-Dynamical-Network
 repository. Its Data folder holds the EpiModel simulation summaries, copied
@@ -21,7 +25,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 import matplotlib.pyplot as plt
 import numpy as np
-from house import INKS, REPO, render
+from house import INKS, REPO, percent, render, translator
 from matplotlib.colors import LinearSegmentedColormap, to_rgb
 
 BODY = (
@@ -96,6 +100,26 @@ TITLES = {
     "sirs-waves": "SIRS compartments over 1,000 days, mean of 10 runs",
 }
 
+# Japanese for the labels above and in the figures below.
+
+JAPANESE = {
+    "Long-term epidemics by mean degree and partnership duration": "長期の流行（平均次数と継続期間別）",
+    "Short-term epidemics by mean degree and partnership duration": "短期の流行（平均次数と継続期間別）",
+    "Long-term epidemics by mean degree and network size": "長期の流行（平均次数とネットワークの大きさ別）",
+    "SIRS compartments over 1,000 days, mean of 10 runs": "SIRSの各区分の1,000日間の推移（10回の平均）",
+    "Mean partnership duration (days)": "接触関係の平均継続期間（日）",
+    "Mean degree": "平均次数",
+    "Number of nodes": "ノード数",
+    "Share of runs": "実行の割合",
+    "Susceptible": "感受性者",
+    "Infected": "感染者",
+    "Recovered": "回復者",
+    "Day": "日数",
+    "People, of 1,000": "人数（1,000人中）",
+}
+
+tr = translator(JAPANESE)
+
 
 def _finish(fig, ax, t, name, grid=True):
     """Title the plot, keep gridlines on the value axis only, and fit
@@ -104,7 +128,7 @@ def _finish(fig, ax, t, name, grid=True):
     if not grid:
         ax.grid(visible=False)
     ax.set_title(
-        TITLES[name],
+        tr(TITLES[name]),
         fontsize=12.5,
         fontweight="semibold",
         color=t["ink"],
@@ -137,16 +161,16 @@ def _heatmap(t, rows, x, y, z, name, xlabel, ylabel):
     ax.set_yticks(ys[::2] if len(ys) > 10 else ys)
     ax.xaxis.set_major_formatter(lambda v, _: f"{v:g}")
     ax.yaxis.set_major_formatter(lambda v, _: f"{v:g}")
-    ax.set_xlabel(xlabel)
-    ax.set_ylabel(ylabel)
+    ax.set_xlabel(tr(xlabel))
+    ax.set_ylabel(tr(ylabel))
     for side in ("left", "bottom"):
         ax.spines[side].set_visible(False)
     bar = fig.colorbar(mesh, ax=ax, fraction=0.05, pad=0.03, aspect=22)
     bar.outline.set_visible(False)
     bar.set_ticks([0, 0.25, 0.5, 0.75, 1])
-    bar.ax.yaxis.set_major_formatter(lambda v, _: f"{v * 100:.0f} %")
+    bar.ax.yaxis.set_major_formatter(lambda v, _: percent(v * 100))
     bar.ax.tick_params(length=0)
-    bar.set_label("Share of runs", color=t["muted"])
+    bar.set_label(tr("Share of runs"), color=t["muted"])
     return _finish(fig, ax, t, name, grid=False)
 
 
@@ -207,7 +231,7 @@ def sirs_waves(t):
         ax.text(
             SIRS_DAYS[-1] + 12,
             mean[-1],
-            names[k],
+            tr(names[k]),
             va="center",
             fontsize=9.5,
             color=c,
@@ -219,8 +243,8 @@ def sirs_waves(t):
     ax.set_yticks(range(0, 1001, 250))
     ax.xaxis.set_major_formatter(lambda v, _: f"{v:,.0f}")
     ax.yaxis.set_major_formatter(lambda v, _: f"{v:,.0f}")
-    ax.set_xlabel("Day")
-    ax.set_ylabel("People, of 1,000")
+    ax.set_xlabel(tr("Day"))
+    ax.set_ylabel(tr("People, of 1,000"))
     return _finish(fig, ax, t, "sirs-waves")
 
 

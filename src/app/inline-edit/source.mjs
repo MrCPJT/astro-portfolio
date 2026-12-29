@@ -98,6 +98,12 @@ const key = (text) =>
     .toLowerCase()
     .replace(/[^\p{L}\p{N}]/gu, "");
 
+/** A block's text as the page shows it, without a heading's {#id}. */
+const shownText = (node) => {
+  const text = toString(node, { includeImageAlt: false });
+  return node.type === "heading" ? text.replace(/\s*\{#[\w-]+\}$/, "") : text;
+};
+
 /**
  * Finds the top-level markdown block whose text matches a rendered element.
  * Candidates run from the clicked element outwards; the first unique match wins.
@@ -113,7 +119,7 @@ export function findBlock(source, file, candidates) {
   const blocks = tree.children.map((node) => ({
     start: offset + node.position.start.offset,
     end: offset + node.position.end.offset,
-    key: key(toString(node, { includeImageAlt: false })),
+    key: key(shownText(node)),
   }));
 
   for (const [index, text] of candidates.entries()) {

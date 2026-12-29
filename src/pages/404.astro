@@ -1,41 +1,59 @@
 ---
 import Layout from "@/app/layouts/Layout.astro";
 import Animation from "@/app/components/Animation.astro";
+import { localePath, type Locale } from "@/app/i18n/locale";
+import { UI } from "@/app/i18n/ui";
+
+// The host serves this one page for every missing address, so it carries both
+// languages. The script below shows the Japanese one for an address under /ja/.
+
+const LOCALES: Locale[] = ["en", "ja"];
+const BUTTONS = ["/", "/projects/", "/blog/"] as const;
 ---
 
 <Layout
   searchable={false}
-  title="Page not found | Connor Tynan"
-  description="The page you were looking for does not exist."
+  title={UI.en.notFound.title}
+  description={UI.en.notFound.description}
 >
   <Animation>
-    <section class="space-y-4">
-      <h1 class="text-3xl font-bold text-[var(--color-text)]">
-        Page not found
-      </h1>
-      <p class="reading-text text-[var(--color-text-muted)]">
-        That page does not exist or has moved.
-      </p>
-      <p class="flex flex-wrap items-center gap-3 pt-2">
-        <a
-          href="/"
-          class="button-primary inline-flex items-center rounded-md px-4 py-2 text-sm font-medium transition-colors"
+    {
+      LOCALES.map((locale) => (
+        <section
+          class="space-y-4"
+          lang={locale}
+          hidden={locale !== "en"}
+          data-not-found={locale}
         >
-          Home
-        </a>
-        <a
-          href="/projects/"
-          class="button-secondary inline-flex items-center rounded-md border px-4 py-2 text-sm font-medium transition-colors"
-        >
-          Projects
-        </a>
-        <a
-          href="/blog/"
-          class="button-secondary inline-flex items-center rounded-md border px-4 py-2 text-sm font-medium transition-colors"
-        >
-          Writings
-        </a>
-      </p>
-    </section>
+          <h1 class="text-3xl font-bold text-[var(--color-text)]">
+            {UI[locale].notFound.heading}
+          </h1>
+          <p class="reading-text text-[var(--color-text-muted)]">
+            {UI[locale].notFound.text}
+          </p>
+          <p class="flex flex-wrap items-center gap-3 pt-2">
+            {BUTTONS.map((path) => (
+              <a
+                href={localePath(locale, path)}
+                class:list={[
+                  "inline-flex items-center rounded-md px-4 py-2 text-sm font-medium transition-colors",
+                  path === "/" ? "button-primary" : "button-secondary border",
+                ]}
+              >
+                {UI[locale].header.links[path]}
+              </a>
+            ))}
+          </p>
+        </section>
+      ))
+    }
   </Animation>
 </Layout>
+
+<script is:inline>
+  if (location.pathname.startsWith("/ja/")) {
+    document.querySelectorAll("[data-not-found]").forEach((section) => {
+      section.hidden = section.dataset.notFound !== "ja";
+    });
+  }
+</script>

@@ -1,10 +1,14 @@
 ---
 import { FaSolidArrowUp } from "solid-icons/fa";
+import { toLocale } from "@/app/i18n/locale";
+import { UI } from "@/app/i18n/ui";
+
+const t = UI[toLocale(Astro.currentLocale)];
 ---
 
 <button
   data-scroll-to-top
-  aria-label="Scroll to top"
+  aria-label={t.scrollToTop}
   class="invisible fixed bottom-8 right-8 rounded-full bg-[var(--color-button)] p-3 text-[var(--color-button-contrast)] opacity-0 shadow-lg transition-all duration-300 hover:scale-110 hover:bg-[var(--color-button-hover)]"
 >
   <FaSolidArrowUp size={20} />

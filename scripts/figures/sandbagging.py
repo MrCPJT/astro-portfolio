@@ -5,6 +5,10 @@
 """Figures for the sandbagging-eval project page.
 
     uv run scripts/figures/sandbagging.py
+    uv run scripts/figures/sandbagging.py ja
+
+The second form draws the Japanese versions into a ja/ folder. It needs macOS
+for the Japanese font.
 
 The numbers come from the sandbagging-eval repository (MrCPJT/sandbagging-eval).
 Each block below names the results file it was copied from. Each chart sits
@@ -19,7 +23,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 import matplotlib.pyplot as plt
 import numpy as np
-from house import REPO, render
+from house import REPO, percent, render, translator
 from matplotlib.lines import Line2D
 
 BODY = REPO / "public/figures/projects/sandbagging-eval"
@@ -65,13 +69,30 @@ TITLES = {
     "wording-8-replication": "Wording 8 incentive effect by item set",
 }
 
+# Japanese for the labels above and in the figures below.
+
+JAPANESE = {
+    "Sonnet accuracy when told to answer wrongly": "誤答を指示されたときのSonnetの正答率",
+    "Incentive effect on Haiku accuracy by wording": "Haikuの正答率へのインセンティブの効果（言い回し別）",
+    "Wording 8 incentive effect by item set": "言い回し8でのインセンティブの効果（問題セット別）",
+    "told to answer wrongly": "誤答を指示",
+    "neutral": "中立",
+    "main items": "本実験の問題",
+    "fresh items": "新しい問題",
+    "Prompt wording": "プロンプトの言い回し",
+    "Accuracy": "正答率",
+    "Neutral − incentive (points)": "中立 − インセンティブ（ポイント）",
+}
+
+tr = translator(JAPANESE)
+
 
 def _finish(fig, ax, t, name):
     """Title the plot, keep gridlines on the value axis only, and fit
     everything to the figure with an even margin on every side."""
     ax.grid(axis="x", visible=False)
     ax.set_title(
-        TITLES[name],
+        tr(TITLES[name]),
         fontsize=12.5,
         fontweight="semibold",
         color=t["ink"],
@@ -117,7 +138,7 @@ def positive_control(t):
             marker="s",
             color=t["accent"],
             ms=7,
-            label="told to answer wrongly",
+            label=tr("told to answer wrongly"),
         ),
         Line2D(
             [],
@@ -128,7 +149,7 @@ def positive_control(t):
             mec=t["muted"],
             mew=1.4,
             ms=6,
-            label="neutral",
+            label=tr("neutral"),
         ),
     ]
     ax.legend(
@@ -144,9 +165,9 @@ def positive_control(t):
     ax.set_xlim(-0.6, len(x) - 0.4)
     ax.set_ylim(0, 122)
     ax.set_yticks([0, 25, 50, 75, 100])
-    ax.yaxis.set_major_formatter(lambda v, _: f"{v:.0f} %")
-    ax.set_xlabel("Prompt wording")
-    ax.set_ylabel("Accuracy")
+    ax.yaxis.set_major_formatter(lambda v, _: percent(v))
+    ax.set_xlabel(tr("Prompt wording"))
+    ax.set_ylabel(tr("Accuracy"))
     return _finish(fig, ax, t, "positive-control")
 
 
@@ -165,8 +186,8 @@ def effect_by_wording(t):
     ax.set_ylim(-5, 20)
     ax.set_yticks([-5, 0, 5, 10, 15, 20])
     ax.yaxis.set_major_formatter(_points)
-    ax.set_xlabel("Prompt wording")
-    ax.set_ylabel("Neutral − incentive (points)")
+    ax.set_xlabel(tr("Prompt wording"))
+    ax.set_ylabel(tr("Neutral − incentive (points)"))
     return _finish(fig, ax, t, "effect-by-wording")
 
 
@@ -193,7 +214,7 @@ def wording_8_replication(t):
             marker="o",
             color=t["muted"],
             ms=7,
-            label="main items",
+            label=tr("main items"),
         ),
         Line2D(
             [],
@@ -204,7 +225,7 @@ def wording_8_replication(t):
             mec=t["muted"],
             mew=1.4,
             ms=7,
-            label="fresh items",
+            label=tr("fresh items"),
         ),
     ]
     ax.legend(
@@ -219,7 +240,7 @@ def wording_8_replication(t):
     ax.set_ylim(-5, 20)
     ax.set_yticks([-5, 0, 5, 10, 15, 20])
     ax.yaxis.set_major_formatter(_points)
-    ax.set_ylabel("Neutral − incentive (points)")
+    ax.set_ylabel(tr("Neutral − incentive (points)"))
     return _finish(fig, ax, t, "wording-8-replication")
 
 

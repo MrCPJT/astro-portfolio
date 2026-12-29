@@ -3,26 +3,28 @@ import Layout from "@/app/layouts/Layout.astro";
 import Animation from "@/app/components/Animation.astro";
 import ProjectCard from "@/components/project/ProjectCard.astro";
 import { getProjectGroups } from "@/app/api/projects";
+import { toLocale } from "@/app/i18n/locale";
+import { UI } from "@/app/i18n/ui";
 
-const groups = await getProjectGroups();
+const locale = toLocale(Astro.currentLocale);
+const t = UI[locale].projects;
+
+const groups = await getProjectGroups(locale);
 const chipClass =
   "rounded-full border border-[var(--color-border)] px-3 py-1 text-sm text-[var(--color-text-muted)] transition-colors hover:border-[var(--color-primary)] hover:text-[var(--color-text)] focus-visible:outline-2 focus-visible:outline-[var(--color-focus)] aria-pressed:border-[var(--color-primary)] aria-pressed:bg-[var(--color-primary)] aria-pressed:text-[var(--color-primary-contrast)]";
 ---
 
-<Layout
-  title="Projects | Connor Tynan"
-  description="Data science case studies, notebook-backed analysis, and modelling projects."
->
+<Layout title={t.title} description={t.description}>
   <Animation>
     <section class="space-y-6">
-      <h1 class="text-3xl font-bold text-[var(--color-text)]">Projects</h1>
+      <h1 class="text-3xl font-bold text-[var(--color-text)]">{t.heading}</h1>
 
       <hr class="border-[var(--color-border)]" />
 
       <div
         class="flex flex-wrap gap-2"
         role="group"
-        aria-label="Filter projects by year"
+        aria-label={t.filter}
         data-year-filter
       >
         <button
@@ -31,7 +33,7 @@ const chipClass =
           data-year="all"
           aria-pressed="true"
         >
-          All
+          {t.all}
         </button>
         {
           groups.map(({ key, label }) => (

@@ -5,6 +5,10 @@
 """Figures for the student success predictor project page.
 
     uv run scripts/figures/student.py
+    uv run scripts/figures/student.py ja
+
+The second form draws the Japanese versions into a ja/ folder. It needs macOS
+for the Japanese font.
 
 The numbers come from the Student-Success-Predictor repository. Class and
 application-mode counts are taken from Data/dataset.csv (4,424 students).
@@ -20,7 +24,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 import matplotlib.pyplot as plt
 import numpy as np
-from house import REPO, render
+from house import REPO, percent, render, translator
 from matplotlib.patches import Patch
 
 BODY = REPO / "public/figures/projects/student-success-predictor"
@@ -73,13 +77,46 @@ TITLES = {
     "model-comparison": "Macro F1 by model",
 }
 
+# Japanese for the labels above and in the figures below.
+
+JAPANESE = {
+    "Students by outcome class": "修学状況別の学生数",
+    "Outcome by application mode": "出願区分別の修学状況",
+    "Macro F1 by model": "モデル別のマクロF1",
+    "Graduate": "卒業",
+    "Dropout": "中退",
+    "Enrolled": "在学中",
+    "graduate": "卒業",
+    "dropout": "中退",
+    "enrolled": "在学中",
+    "Students": "学生数",
+    "Share of students": "学生の割合",
+    "1st phase": "第1期",
+    "2nd phase": "第2期",
+    "3rd phase": "第3期",
+    "Technical\ndiploma": "技術系\nディプロマ",
+    "Change of\ncourse": "課程の\n変更",
+    "Other\ndegree": "他の\n学位",
+    "Over 23": "23歳超",
+    "Random\nforest": "ランダム\nフォレスト",
+    "Logistic\nregression": "ロジス\nティック\n回帰",
+    "Linear\nSVC": "線形\nSVC",
+    "Gaussian\nNB": "ガウス\nNB",
+    "Decision\ntree": "決定木",
+    "Bernoulli\nNB": "ベルヌーイ\nNB",
+    "Multi-\nnomial\nNB": "多項\nNB",
+    "Macro F1": "マクロF1",
+}
+
+tr = translator(JAPANESE)
+
 
 def _finish(fig, ax, t, name, pad=14):
     """Title the plot, keep gridlines on the value axis only, and fit
     everything to the figure with an even margin on every side."""
     ax.grid(axis="x", visible=False)
     ax.set_title(
-        TITLES[name],
+        tr(TITLES[name]),
         fontsize=12.5,
         fontweight="semibold",
         color=t["ink"],
@@ -106,12 +143,12 @@ def outcome_classes(t):
             color=t["ink"] if top else t["muted"],
             fontweight="semibold" if top else "normal",
         )
-    ax.set_xticks(x, [o[0] for o in OUTCOMES])
+    ax.set_xticks(x, [tr(o[0]) for o in OUTCOMES])
     ax.set_xlim(-0.6, len(OUTCOMES) - 0.4)
     ax.set_ylim(0, 2500)
     ax.set_yticks([0, 500, 1000, 1500, 2000, 2500])
     ax.yaxis.set_major_formatter(lambda v, _: f"{v:,.0f}")
-    ax.set_ylabel("Students")
+    ax.set_ylabel(tr("Students"))
     return _finish(fig, ax, t, "outcome-classes")
 
 
@@ -144,7 +181,7 @@ def application_mode(t):
         ax.text(
             xi,
             g - 2.5,
-            f"{g:.0f} %",
+            percent(g),
             ha="center",
             va="top",
             fontsize=9,
@@ -152,7 +189,7 @@ def application_mode(t):
             color=t["bg"],
         )
     handles = [
-        Patch(color=c, label=lab)
+        Patch(color=c, label=tr(lab))
         for c, lab in zip(colours, ["graduate", "dropout", "enrolled"])
     ]
     ax.legend(
@@ -166,13 +203,13 @@ def application_mode(t):
         columnspacing=1.6,
         labelcolor=t["muted"],
     )
-    labels = [f"{m[0]}\n{int(n):,}" for m, n in zip(rows, total)]
+    labels = [f"{tr(m[0])}\n{int(n):,}" for m, n in zip(rows, total)]
     ax.set_xticks(x, labels, fontsize=9)
     ax.set_xlim(-0.55, len(rows) - 0.45)
     ax.set_ylim(0, 100)
     ax.set_yticks([0, 25, 50, 75, 100])
-    ax.yaxis.set_major_formatter(lambda v, _: f"{v:.0f} %")
-    ax.set_ylabel("Share of students")
+    ax.yaxis.set_major_formatter(lambda v, _: percent(v))
+    ax.set_ylabel(tr("Share of students"))
 
     # The legend sits between title and plot, so the title stands higher.
 
@@ -196,12 +233,12 @@ def model_comparison(t):
             color=t["ink"] if win else t["muted"],
             fontweight="semibold" if win else "normal",
         )
-    ax.set_xticks(x, [m[0] for m in MODELS], fontsize=8.5)
+    ax.set_xticks(x, [tr(m[0]) for m in MODELS], fontsize=8.5)
     ax.set_xlim(-0.6, len(MODELS) - 0.4)
     ax.set_ylim(0, 1.0)
     ax.set_yticks([0, 0.25, 0.5, 0.75, 1.0])
     ax.yaxis.set_major_formatter(lambda v, _: f"{v:.2f}")
-    ax.set_ylabel("Macro F1")
+    ax.set_ylabel(tr("Macro F1"))
     return _finish(fig, ax, t, "model-comparison")
 
 

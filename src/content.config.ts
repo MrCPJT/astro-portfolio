@@ -2,21 +2,23 @@ import { defineCollection } from "astro:content";
 import { file, glob } from "astro/loaders";
 import { z } from "astro/zod";
 
+const blogSchema = z.object({
+  title: z.string(),
+  summary: z.string(),
+  tags: z.array(z.string()),
+  categories: z.string(),
+  image: z.string().optional(),
+  draft: z.boolean().optional(),
+  date: z.coerce.date(),
+  /** A quote shown under the title, before the post begins. */
+  epigraph: z
+    .object({ text: z.string(), source: z.string().optional() })
+    .optional(),
+});
+
 const blog = defineCollection({
   loader: glob({ pattern: "**/[^_]*.{md,mdx}", base: "./src/content/blog" }),
-  schema: z.object({
-    title: z.string(),
-    summary: z.string(),
-    tags: z.array(z.string()),
-    categories: z.string(),
-    image: z.string().optional(),
-    draft: z.boolean().optional(),
-    date: z.coerce.date(),
-    /** A quote shown under the title, before the post begins. */
-    epigraph: z
-      .object({ text: z.string(), source: z.string().optional() })
-      .optional(),
-  }),
+  schema: blogSchema,
 });
 
 const projectSchema = z.object({
@@ -110,6 +112,45 @@ const timeline = defineCollection({
   }),
 });
 
+/*
+ * Japanese text, under src/content/ja. Each entry shares its ID with an
+ * English one and holds only the fields that are translated.
+ */
+
+const siteJa = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./src/content/ja/site" }),
+  schema: z.object({
+    name: z.string(),
+    tagline: z.string(),
+    intro: z.string(),
+    bio: z.string().optional(),
+  }),
+});
+
+const timelineJa = defineCollection({
+  loader: file("./src/content/ja/timeline.yaml"),
+  schema: z.object({
+    title: z.string(),
+    organisation: z.string(),
+    award: z.string().optional(),
+  }),
+});
+
+const blogJa = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./src/content/ja/blog" }),
+  schema: blogSchema.partial().required({ title: true, summary: true }),
+});
+
+const changelogJa = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./src/content/ja/changelog" }),
+  schema: z.object({ period: z.string() }),
+});
+
+const projectsJa = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./src/content/ja/projects" }),
+  schema: projectSchema.partial().required({ title: true }),
+});
+
 /** Papers listed on the homepage. */
 const papers = defineCollection({
   loader: file("./src/content/papers.yaml"),
@@ -140,4 +181,9 @@ export const collections = {
   drafts,
   site,
   timeline,
+  siteJa,
+  timelineJa,
+  projectsJa,
+  blogJa,
+  changelogJa,
 };

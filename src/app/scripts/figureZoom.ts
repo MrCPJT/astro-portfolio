@@ -2,6 +2,8 @@
 // Space on a focused image, opens it in a full-window dialog scaled to fit.
 // Any click, or Escape, closes it. Images inside a link are left alone.
 
+import { scriptText } from "@/app/i18n/scriptText";
+
 const IMAGE_SELECTOR = "article img";
 const DIALOG_CLASS = "figure-zoom";
 
@@ -22,7 +24,7 @@ function getDialog() {
 
   dialog = document.createElement("dialog");
   dialog.className = DIALOG_CLASS;
-  dialog.setAttribute("aria-label", "Enlarged image");
+  dialog.setAttribute("aria-label", scriptText().enlargedImage);
   dialog.append(document.createElement("img"));
   dialog.addEventListener("click", () => dialog?.close());
   document.body.append(dialog);
@@ -48,10 +50,7 @@ function label() {
 
     image.tabIndex = 0;
     image.setAttribute("role", "button");
-    image.setAttribute(
-      "aria-label",
-      image.alt ? `Enlarge image: ${image.alt}` : "Enlarge image",
-    );
+    image.setAttribute("aria-label", scriptText().enlarge(image.alt));
   }
 }
 

@@ -4,33 +4,39 @@ import Layout from "@/app/layouts/Layout.astro";
 import Animation from "@/app/components/Animation.astro";
 import { getChangelog } from "@/app/api/changelog";
 import { editBody, editField } from "@/app/inline-edit/editable";
+import { toLocale } from "@/app/i18n/locale";
+import { UI } from "@/app/i18n/ui";
+
+const locale = toLocale(Astro.currentLocale);
+const t = UI[locale].changelog;
 
 const entries = await Promise.all(
-  (await getChangelog()).map(async (entry) => ({
+  (await getChangelog(locale)).map(async (entry) => ({
     entry,
     Content: (await render(entry)).Content,
   })),
 );
 ---
 
-<Layout
-  title="Changelog | Connor Tynan"
-  description="How this site has changed since it launched, newest first."
->
+<Layout title={t.title} description={t.description}>
   <Animation>
-    <h1 class="text-3xl font-bold text-[var(--color-text)]">Changelog</h1>
+    <h1 class="text-3xl font-bold text-[var(--color-text)]">{t.heading}</h1>
 
     <hr class="mt-6 border-[var(--color-border)]" />
 
     {
       entries.length === 0 && (
-        <p class="mt-8 text-[var(--color-text-muted)]">No entries yet.</p>
+        <p class="mt-8 text-[var(--color-text-muted)]">{t.empty}</p>
       )
     }
 
     {
       entries.map(({ entry, Content }) => (
-        <section class="mt-10" aria-labelledby={`entry-${entry.id}`}>
+        <section
+          class="mt-10"
+          lang={entry.locale}
+          aria-labelledby={`entry-${entry.id}`}
+        >
           <p
             id={`entry-${entry.id}`}
             class="text-sm text-[var(--color-text-muted)]"

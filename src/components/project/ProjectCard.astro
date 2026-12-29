@@ -1,10 +1,13 @@
 ---
-import type { CollectionEntry } from "astro:content";
 import { Tag } from "@/components/common/Tag";
 import { formatPeriod } from "@/app/utils/formatPeriod";
+import type { Project } from "@/app/api/projects";
+import EnglishNote from "@/app/components/EnglishNote.astro";
+import { localePath, toLocale } from "@/app/i18n/locale";
+import { UI } from "@/app/i18n/ui";
 
 interface Props {
-  project: CollectionEntry<"projects">;
+  project: Project;
   /**
    * "tile" shows the thumbnail, title and period only. "compact" adds the
    * summary and tags. "full" adds a large thumbnail and the outcome.
@@ -26,6 +29,8 @@ const {
   thumbnail,
 } = project.data;
 
+const locale = toLocale(Astro.currentLocale);
+const t = UI[locale].project;
 const Heading = `h${level}` as "h2" | "h3";
 const full = variant === "full";
 const tile = variant === "tile";
@@ -37,7 +42,7 @@ const thumbScale = full ? 6 : 4;
 ---
 
 <a
-  href={`/projects/${project.id}/`}
+  href={localePath(project.locale, `/projects/${project.id}/`)}
   class:list={[
     "surface-card group block h-full rounded-lg border shadow-sm transition-transform duration-200 hover:-translate-y-1 hover:border-[var(--color-primary)] dark:shadow-none",
     full ? "p-4 tablet:flex tablet:gap-5" : tile ? "p-4" : "p-5",
@@ -66,10 +71,11 @@ const thumbScale = full ? 6 : 4;
   }
   <div class="min-w-0">
     <Heading class:list={["font-semibold", tile ? "text-base" : "text-lg"]}>
-      {title}
+      <span lang={project.locale}>{title}</span>
+      <EnglishNote target={project.locale} />
     </Heading>
     <span class="mt-1 block text-sm text-[var(--color-text-muted)]">
-      {formatPeriod(startDate, endDate)}
+      {formatPeriod(startDate, endDate, locale)}
       {domain && full && ` · ${domain}`}
     </span>
     {
@@ -83,7 +89,7 @@ const thumbScale = full ? 6 : 4;
       full && outcome && (
         <span class="mt-3 block border-l-[3px] border-[var(--color-primary)] pl-3 text-sm">
           <span class="block text-xs uppercase tracking-wide text-[var(--color-text-muted)]">
-            Outcome
+            {t.outcome}
           </span>
           <span class="reading-text">{outcome}</span>
         </span>
@@ -97,7 +103,7 @@ const thumbScale = full ? 6 : 4;
           ))}
           {technologies.length > 4 && (
             <span class="self-center text-xs text-[var(--color-text-muted)]">
-              +{technologies.length - 4} more
+              {t.otherTags(technologies.length - 4)}
             </span>
           )}
         </span>
@@ -106,7 +112,7 @@ const thumbScale = full ? 6 : 4;
     {
       full && (
         <span class="mt-4 inline-block text-sm font-medium text-[var(--color-primary)] group-hover:underline">
-          Read case study
+          {t.read}
         </span>
       )
     }

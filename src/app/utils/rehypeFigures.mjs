@@ -18,7 +18,11 @@ const isBlank = (node) => node.type === "text" && !node.value.trim();
 
 export function rehypeFigures() {
   return (tree, file) => {
-    if (!/\/src\/content\/(projects|drafts)\//.test(file.path ?? "")) return;
+    const path = file.path ?? "";
+    if (!/\/src\/content\/(ja\/)?(projects|drafts)\//.test(path)) return;
+
+    const japanese = path.includes("/src/content/ja/");
+    const label = (n) => (japanese ? `図${n}` : `Figure ${n}.`);
 
     let count = 0;
 
@@ -85,7 +89,7 @@ export function rehypeFigures() {
                   type: "element",
                   tagName: "span",
                   properties: { className: ["figure-label"] },
-                  children: [{ type: "text", value: `Figure ${count}.` }],
+                  children: [{ type: "text", value: label(count) }],
                 },
                 ...(title ? [{ type: "text", value: ` ${title}` }] : []),
               ],

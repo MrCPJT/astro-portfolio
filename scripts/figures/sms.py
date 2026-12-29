@@ -5,6 +5,10 @@
 """Figures for the SMS spam detection project page.
 
     uv run scripts/figures/sms.py
+    uv run scripts/figures/sms.py ja
+
+The second form draws the Japanese versions into a ja/ folder. It needs macOS
+for the Japanese font.
 
 The numbers come from the SMS-Spam-Detection repository. Message lengths
 are counted from data/spam.csv (5,572 messages, 747 spam) and stored in
@@ -23,7 +27,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 import matplotlib.pyplot as plt
 import numpy as np
-from house import REPO, render
+from house import REPO, percent, render, translator
 from matplotlib.lines import Line2D
 from matplotlib.patches import FancyBboxPatch
 
@@ -75,13 +79,38 @@ TITLES = {
     "model-comparison": "Spam-class F1 by model",
 }
 
+# Japanese for the labels above and in the figures below.
+
+JAPANESE = {
+    "Message length by class": "クラス別のメッセージの長さ",
+    "Spam-class F1 by model": "モデル別のスパムのF1",
+    "mean {:.0f}": "平均{:.0f}",
+    "spam": "スパム",
+    "not spam": "非スパム",
+    "Characters": "文字数",
+    "Share per 10 characters": "10文字の幅ごとの割合",
+    "Random\nforest": "ランダム\nフォレスト",
+    "Naive\nBayes": "ナイーブ\nベイズ",
+    "Logistic\nregression": "ロジス\nティック回帰",
+    "Spam-class F1": "スパムのF1",
+    "Training script": "訓練スクリプト",
+    "clean text,\ntrain SGD": "文面を整え、\nSGDを訓練",
+    "Docker image": "Dockerイメージ",
+    "model and\nhandler": "モデルと\nハンドラー",
+    "image\nregistry": "イメージの\n保管場所",
+    "runs the\ncontainer": "コンテナを\n実行",
+    "HTTPS\nendpoint": "HTTPSの\nエンドポイント",
+}
+
+tr = translator(JAPANESE)
+
 
 def _finish(fig, ax, t, name):
     """Title the plot, keep gridlines on the value axis only, and fit
     everything to the figure with an even margin on every side."""
     ax.grid(axis="x", visible=False)
     ax.set_title(
-        TITLES[name],
+        tr(TITLES[name]),
         fontsize=12.5,
         fontweight="semibold",
         color=t["ink"],
@@ -147,15 +176,15 @@ def message_length(t):
         ax.text(
             mean + 5 * s["side"],
             top + 0.4,
-            f"mean {mean:.0f}",
+            tr("mean {:.0f}").format(mean),
             ha="left" if s["side"] > 0 else "right",
             va="bottom",
             fontsize=9,
             color=s["color"],
         )
     handles = [
-        Line2D([], [], color=t["accent"], lw=1.6, label="spam"),
-        Line2D([], [], color=t["muted"], lw=1.6, label="not spam"),
+        Line2D([], [], color=t["accent"], lw=1.6, label=tr("spam")),
+        Line2D([], [], color=t["muted"], lw=1.6, label=tr("not spam")),
     ]
     ax.legend(
         handles=handles,
@@ -166,9 +195,9 @@ def message_length(t):
     )
     ax.set_xlim(0, LENGTH_MAX)
     ax.set_ylim(0, np.ceil(peak / 2) * 2 + 1)
-    ax.yaxis.set_major_formatter(lambda v, _: f"{v:.0f} %")
-    ax.set_xlabel("Characters")
-    ax.set_ylabel("Share per 10 characters")
+    ax.yaxis.set_major_formatter(lambda v, _: percent(v))
+    ax.set_xlabel(tr("Characters"))
+    ax.set_ylabel(tr("Share per 10 characters"))
     return _finish(fig, ax, t, "message-length")
 
 
@@ -189,12 +218,12 @@ def model_comparison(t):
             color=t["ink"] if win else t["muted"],
             fontweight="semibold" if win else "normal",
         )
-    ax.set_xticks(x, [m[0] for m in MODELS])
+    ax.set_xticks(x, [tr(m[0]) for m in MODELS])
     ax.set_xlim(-0.6, len(MODELS) - 0.4)
     ax.set_ylim(0, 1.05)
     ax.set_yticks([0, 0.25, 0.5, 0.75, 1.0])
     ax.yaxis.set_major_formatter(lambda v, _: f"{v:.2f}")
-    ax.set_ylabel("Spam-class F1")
+    ax.set_ylabel(tr("Spam-class F1"))
     return _finish(fig, ax, t, "model-comparison")
 
 
@@ -240,7 +269,7 @@ def deployment_pipeline(t):
         ax.text(
             x,
             y + 0.3,
-            stage,
+            tr(stage),
             ha="center",
             va="bottom",
             fontsize=11,
@@ -250,7 +279,7 @@ def deployment_pipeline(t):
         ax.text(
             x,
             y - 0.3,
-            role,
+            tr(role),
             ha="center",
             va="top",
             fontsize=9,

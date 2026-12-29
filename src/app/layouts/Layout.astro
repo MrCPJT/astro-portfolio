@@ -3,6 +3,7 @@ import BaseHead from "./BaseHead.astro";
 import Header from "./Header.astro";
 import Footer from "./Footer.astro";
 import ScrollToTop from "../components/ScrollToTop.astro";
+import { toLocale } from "@/app/i18n/locale";
 
 interface Props {
   title: string;
@@ -18,7 +19,7 @@ const { title, description, type, searchable = true } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={toLocale(Astro.currentLocale)}>
   <head>
     <script is:inline>
       const storedTheme = localStorage.getItem("theme");
