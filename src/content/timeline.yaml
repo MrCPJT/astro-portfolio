@@ -28,3 +28,45 @@ exeter-mmath:
   end: 2023-06-30
   description: "Completed an integrated master's degree in mathematics, graduating with First Class Honours."
   award: "First Class Honours"
+  modules:
+    - area: "First-year foundations"
+      names:
+        - "Mathematical Structures"
+        - "Mathematical Methods"
+        - "Mathematical Modelling"
+        - "Probability, Statistics and Data"
+    - area: "Pure maths"
+      names:
+        - "Real Analysis"
+        - "Linear Algebra"
+        - "Groups, Rings and Fields"
+        - "Graphs, Networks and Algorithms"
+        - "Applications of Geometry and Topology"
+    - area: "Applied methods"
+      names:
+        - "Differential Equations"
+        - "Vector Calculus and Applications"
+        - "Modelling: Theory and Practice"
+        - "Dynamical Systems and Chaos"
+    - area: "Fluid dynamics"
+      names:
+        - "Fluid Dynamics"
+        - "Fluid Dynamics of Atmospheres and Oceans"
+        - "Waves, Instabilities and Turbulence"
+    - area: "Weather and climate"
+      names:
+        - "Theory of Weather and Climate"
+        - "Mathematics of Climate Change"
+        - "Modelling the Weather and Climate"
+    - area: "Mathematical biology"
+      names:
+        - "Mathematical Biology and Ecology"
+        - "Advanced Topics in Mathematical and Computational Biology"
+        - "Mathematical Modelling in Biology and Medicine"
+    - area: "Research"
+      names:
+        - "Research in Mathematical Sciences"
+        - "Mathematical Sciences Project"
+    - area: "Language"
+      names:
+        - "Japanese Beginners"

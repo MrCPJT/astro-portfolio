@@ -83,6 +83,10 @@ const en = {
     photo: "Connor Tynan",
     experience: "Experience",
     logo: (organisation: string) => `${organisation} logo`,
+    modules: {
+      show: "View modules",
+      hide: "Hide modules",
+    },
     resume: "Resume",
     resumeName: "Connor Tynan, resume",
     download: "Download resume",
@@ -216,6 +220,10 @@ const ja: typeof en = {
     photo: "コナー・タイナン",
     experience: "経歴",
     logo: (organisation: string) => `${organisation}のロゴ`,
+    modules: {
+      show: "履修科目を見る",
+      hide: "履修科目を閉じる",
+    },
     resume: "レジュメ",
     resumeName: "コナー・タイナンのレジュメ（英語）",
     download: "レジュメをダウンロード",
