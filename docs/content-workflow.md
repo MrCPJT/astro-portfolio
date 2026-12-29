@@ -9,23 +9,41 @@ Use Markdown or MDX for most site content.
 
 Keep project pages outcome-oriented: problem, data, method, result, limitations, and next steps.
 
+The AI usage card at the end of the About page says that Connor writes the English content, except for some pieces drafted using LLMs and later refined. The card covers every English page, so none of them carries its own notice of how it was written. The card's wording is `aiUsage` in `src/app/i18n/ui.ts`.
+
 ## Changelog
 
-- Entries live in `src/content/changelog/<name>.md`, one per era of the site, and show on `/changelog` newest first.
+- Entries live in `src/content/changelog/<name>.md`, one per era of the site, and show on `/changelog` newest first. Each folds behind its dates, and the newest starts open.
 - Each has a `period` (the dates as shown), a `date` (the last day, used for sorting) and `draft`. The body is a bullet list with no heading.
 - A draft entry shows in development only. The footer's Changelog link appears once one entry is published.
 
-## Notebook project pages
+## Japanese pages
 
-Set `notebook: true` in a project's frontmatter to drop the boxed Results and Technical Notes cards, so text, equations and figures run on under the usual headings.
+English pages sit at the root and Japanese ones under `/ja/`. The header's language key shows on a page only when it exists in both. Everything else on a Japanese page links to the English version and carries an 英語 tag.
 
-Set `narrative: true` as well for the write-up layout the Mina page uses:
+- Homepage and About copy is in `src/content/ja/site/home.md`, and the timeline in `src/content/ja/timeline.yaml`.
+- To translate a project, post or changelog entry, add a file with the same name as the English one under `src/content/ja/projects/`, `blog/` or `changelog/`. Its page, language key and search entry follow from the file.
+- Its frontmatter holds only what is translated, and the rest comes from the English file. A project needs a `title`, a post a `title` and `summary`, and a changelog entry its `period`. A field such as `hero` or `tags` is replaced whole.
+- A Japanese post or changelog entry uses the English one's images, through a path such as `../../blog/<slug>/photo.jpg`.
+- End each heading with its English ID, as in `## 方法 {#method}`. Links, section styles and the folding appendix depend on it.
+- Put a full-width space after a bold run-in heading. Markdown does not close `**…。**` when Japanese text follows straight after it.
+- Every Japanese page ends with a card saying which model translated it, with a link to the English page. Its wording is `translation` in `src/app/i18n/ui.ts`, so change the model's name there if a later one redoes the text.
+- Interface labels are in `src/app/i18n/ui.ts`, and text that browser scripts write is in `src/app/i18n/scriptText.ts`.
+- `uv run scripts/figures/<name>.py ja` draws a project's Japanese charts into `ja/` beside the English ones. The labels are in the script's `JAPANESE` table, and a label missing from it stays in English.
 
-- The line under the title gives the dates, the company and the reading time, in place of the summary. The summary still feeds the page description and the project card.
-- Each figure sits on a panel with its caption below. Draw charts with `render(..., surface="card")` so they match the panel colour.
-- `hero` adds a pixel-art scene under the title, with `src` (a path under `public/`), `alt`, `width` and `height`.
+A change to an English page does not reach its translation, so edit both.
 
-On any project page, an `## Appendix` section folds shut behind its heading, and a link into it opens it.
+## Project pages
+
+Every project page uses one layout:
+
+- The line under the title gives the dates, the company and the reading time. The summary feeds the page description and the project card, and the outcome feeds the large card.
+- A project with no `endDate` and an `updated` date gets a note with a warning triangle under its picture. It says the page covers work up to and including that day, and that its content is preliminary. Set `updated` to the current day whenever you revise the page or check that it is still up to date.
+- `hero` adds an animated pixel-art scene under the title. `src` is the animation and `still` the frame for readers who ask for reduced motion, both under `public/figures/projects/<slug>/`, with `alt`, `width` and `height`.
+- The body opens with `## Project Summary`, then a `---` line, which prints as three centred dots before the rest of the write-up.
+- Sections run on, with text, equations and figures in the flow.
+- Each figure sits on a panel with its caption below. Draw themed charts with `render(..., surface="card")` so they match the panel colour. A figure with one version only sits on white.
+- An `## Appendix` section folds shut behind its heading, and a link into it opens it.
 
 ### Equations
 
@@ -64,7 +82,7 @@ Under Results, give each finding a `###` subhead phrased as the question it answ
 > A batch of 30 saves $0.04 per 1,000 abstracts and loses 15 expert includes a pass, so the cap stays at 15.
 ```
 
-On notebook pages a blockquote renders as a callout with an orange rule.
+On project pages a blockquote renders as a callout with an orange rule.
 
 ### Appendix
 
@@ -83,7 +101,7 @@ Put code the page relies on in a closing `## Appendix`, one folded panel each. L
 
 ### Drafts
 
-A page in `src/content/drafts/<slug>/index.md` takes the project schema and renders at `/drafts/<slug>` in `astro dev` only, so a layout can be tried without touching the live page. Point its highlight paths at the project's folder, for example `../../projects/<slug>/highlights/x.svg`.
+A page in `src/content/drafts/<slug>/index.md` takes the project schema and renders at `/drafts/<slug>` in `astro dev` only, so a layout can be tried without touching the live page.
 
 ### Drawing figures
 

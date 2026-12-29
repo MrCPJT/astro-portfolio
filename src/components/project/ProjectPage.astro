@@ -2,12 +2,13 @@
 import { render, type CollectionEntry } from "astro:content";
 import Layout from "@/app/layouts/Layout.astro";
 import Animation from "@/app/components/Animation.astro";
-import ProjectHero from "@/components/project/ProjectHero.astro";
-import ProjectHighlights from "@/components/project/ProjectHighlights.astro";
-import ProjectSidebar from "@/components/project/ProjectSidebar.astro";
+import WriteUpHeader from "@/components/common/WriteUpHeader.astro";
+import ProgressNote from "@/components/project/ProgressNote.astro";
 import readingTime from "@/app/utils/readingTime";
 import { formatPeriod } from "@/app/utils/formatPeriod";
-import { editBody, editField } from "@/app/inline-edit/editable";
+import { editBody } from "@/app/inline-edit/editable";
+import { toLocale } from "@/app/i18n/locale";
+import { UI } from "@/app/i18n/ui";
 import "katex/dist/katex.min.css";
 
 // One project page, shared by the live projects and the dev-only drafts.
@@ -20,114 +21,58 @@ interface Props {
 const { project, title } = Astro.props;
 const { data } = project;
 const { Content } = await render(project);
+const locale = toLocale(Astro.currentLocale);
+const t = UI[locale].project;
 
 // Reading time counts the prose up to the appendix, without markup, maths
 // or link targets, since readers skip the appendix and references.
 
 const prose = (project.body ?? "")
-  .split(/^## Appendix/m)[0]
+  .split(/^## (?:Appendix|.*\{#appendix\})/m)[0]
+  .replace(/\{#[\w-]+\}/g, " ")
   .replace(/<[^>]+>/g, " ")
   .replace(/\$\$[\s\S]*?\$\$/g, " ")
   .replace(/\]\([^)]*\)/g, "]")
   .replace(/^\|?[\s|:-]+\|?$/gm, " ");
 
-// A narrative page puts when, for whom and how long to read in one line
-// under the title, in place of the summary and the sidebar's dates.
+// When, for whom and how long to read, in one line under the title.
 
 const meta = [
-  formatPeriod(data.startDate, data.endDate),
+  formatPeriod(data.startDate, data.endDate, locale),
   data.company,
-  readingTime(prose),
+  readingTime(prose, locale),
 ];
 ---
 
 <Layout title={title} description={data.summary}>
   <div>
     <Animation>
-      <header class="mb-8">
-        <h1
-          class="text-3xl font-bold text-[var(--color-text)]"
-          {...editField(project.filePath, "title")}
-        >
-          {data.title}
-        </h1>
+      <WriteUpHeader
+        title={data.title}
+        filePath={project.filePath}
+        meta={meta}
+        hero={data.hero}
+      >
         {
-          data.narrative ? (
-            <p class="project-meta mt-3 text-[var(--color-text-muted)]">
-              {meta.map((item, i) => (
-                <>
-                  {i > 0 && <span aria-hidden="true">•</span>}
-                  {item}
-                </>
-              ))}
-              {data.link && (
-                <>
-                  <span aria-hidden="true">•</span>
-                  <a href={data.link} class="underline">
-                    Code
-                  </a>
-                </>
-              )}
-            </p>
-          ) : (
-            data.summary && (
-              <p
-                class="reading-text mt-3 text-lg text-[var(--color-text-muted)]"
-                {...editField(project.filePath, "summary")}
-              >
-                {data.summary}
-              </p>
-            )
+          data.link && (
+            <>
+              <span aria-hidden="true">•</span>
+              <a href={data.link} class="underline">
+                {t.code}
+              </a>
+            </>
           )
         }
-        {data.hero && <ProjectHero {...data.hero} />}
-        {
-          data.outcome && (
-            <div class="mt-6 rounded-r-lg border-y border-r border-l-[3px] border-[var(--color-border)] border-l-[var(--color-primary)] bg-[var(--color-surface)] px-4 py-3">
-              <p class="text-xs uppercase tracking-wide text-[var(--color-text-muted)]">
-                Outcome
-              </p>
-              <p
-                class="reading-text mt-1"
-                {...editField(project.filePath, "outcome")}
-              >
-                {data.outcome}
-              </p>
-            </div>
-          )
-        }
-      </header>
+      </WriteUpHeader>
+      {!data.endDate && data.updated && <ProgressNote updated={data.updated} />}
     </Animation>
     <Animation delay={0.2}>
-      <div class="desktop:flex desktop:gap-8" data-project-columns>
-        {
-          !data.narrative && (
-            <ProjectSidebar
-              startDate={data.startDate}
-              endDate={data.endDate}
-              technologies={data.technologies}
-              link={data.link}
-            />
-          )
-        }
-        <div class="min-w-0 flex-1">
-          {
-            data.highlights && (
-              <ProjectHighlights highlights={data.highlights} />
-            )
-          }
-          <article
-            class:list={[
-              "project-body [&_h2]:scroll-mt-24",
-              data.notebook && "project-notebook",
-              data.narrative && "project-boxed-figures",
-            ]}
-            {...editBody(project.filePath)}
-          >
-            <Content />
-          </article>
-        </div>
-      </div>
+      <article
+        class="project-body [&_h2]:scroll-mt-24"
+        {...editBody(project.filePath)}
+      >
+        <Content />
+      </article>
     </Animation>
   </div>
   <slot />

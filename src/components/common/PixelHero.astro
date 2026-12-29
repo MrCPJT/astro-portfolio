@@ -1,0 +1,27 @@
+---
+// Animated pixel-art scene under a project's or a post's title, drawn with
+// square pixels. Readers who ask for reduced motion get the still frame.
+
+interface Props {
+  src: string;
+  still: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
+const { src, still, alt, width, height } = Astro.props;
+---
+
+<figure class="project-hero">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset={still} />
+    <img
+      class="block h-auto w-full rounded-lg [image-rendering:pixelated]"
+      src={src}
+      width={width}
+      height={height}
+      alt={alt}
+    />
+  </picture>
+</figure>

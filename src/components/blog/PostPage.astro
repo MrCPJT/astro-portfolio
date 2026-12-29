@@ -1,0 +1,97 @@
+---
+import { render } from "astro:content";
+import type { Post } from "@/app/api/blog";
+import Layout from "@/app/layouts/Layout.astro";
+import Animation from "@/app/components/Animation.astro";
+import MoreEntries from "@/components/common/MoreEntries.astro";
+import WriteUpHeader from "@/components/common/WriteUpHeader.astro";
+import readingTime from "@/app/utils/readingTime";
+import { formatDate } from "@/app/utils/formatPeriod";
+import PostComments from "@/app/components/PostComments.astro";
+import { editBody, editField } from "@/app/inline-edit/editable";
+import { localePath, toLocale } from "@/app/i18n/locale";
+import { UI } from "@/app/i18n/ui";
+import "katex/dist/katex.min.css";
+
+// One post page, shared by the English and Japanese routes.
+
+interface Props {
+  post: Post;
+  morePosts: Post[];
+}
+
+const { post, morePosts } = Astro.props;
+const { Content } = await render(post);
+
+const locale = toLocale(Astro.currentLocale);
+const t = UI[locale].writings;
+
+// When it was written, when it last changed and how long it takes to read.
+
+const { date, updated } = post.data;
+const meta = [
+  formatDate(date, locale),
+  ...(updated ? [t.updated(formatDate(updated, locale))] : []),
+  readingTime(post.body ?? "", locale),
+];
+---
+
+<Layout
+  type="article"
+  title={`${post.data.title} | Connor Tynan`}
+  description={post.data.summary || `${post.data.title} | Connor Tynan`}
+>
+  <div>
+    <Animation>
+      <WriteUpHeader
+        title={post.data.title}
+        filePath={post.filePath}
+        meta={meta}
+        hero={post.data.hero}
+      />
+      {
+        post.data.epigraph && (
+          <figure
+            data-epigraph
+            class="mb-10 mt-8 border-l-[3px] border-[var(--color-primary)] pl-5"
+          >
+            <blockquote
+              class="text-xl italic leading-relaxed text-[var(--color-text)]"
+              {...editField(post.filePath, "epigraph", "text")}
+            >
+              {post.data.epigraph.text}
+            </blockquote>
+            {post.data.epigraph.source && (
+              <figcaption
+                class="mt-2 text-sm text-[var(--color-text-muted)]"
+                {...editField(post.filePath, "epigraph", "source")}
+              >
+                {post.data.epigraph.source}
+              </figcaption>
+            )}
+          </figure>
+        )
+      }
+    </Animation>
+    <Animation delay={0.2}>
+      <article
+        class="project-body [&_h2]:scroll-mt-24"
+        {...editBody(post.filePath)}
+      >
+        <Content />
+      </article>
+    </Animation>
+    <Animation delay={0.3}>
+      <MoreEntries
+        heading={t.more}
+        entries={morePosts.map((entry) => ({
+          href: localePath(entry.locale, `/blog/${entry.id}/`),
+          title: entry.data.title,
+          locale: entry.locale,
+        }))}
+      />
+    </Animation>
+
+    <PostComments />
+  </div>
+</Layout>

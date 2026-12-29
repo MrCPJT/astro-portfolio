@@ -1,0 +1,40 @@
+---
+import PixelHero from "@/components/common/PixelHero.astro";
+import { editField } from "@/app/inline-edit/editable";
+import type { ComponentProps } from "astro/types";
+
+// The title, one line of details and the optional pixel scene that open a
+// project or a post. The line breaks between its details, never inside one.
+// The slot adds to the end of it.
+
+interface Props {
+  title: string;
+  /** The source file, so the inline editor can change the title. */
+  filePath?: string;
+  meta: string[];
+  hero?: ComponentProps<typeof PixelHero>;
+}
+
+const { title, filePath, meta, hero } = Astro.props;
+---
+
+<header class="mb-8">
+  <h1
+    class="text-3xl font-bold text-[var(--color-text)]"
+    {...editField(filePath, "title")}
+  >
+    {title}
+  </h1>
+  <p class="project-meta mt-3 text-[var(--color-text-muted)]">
+    {
+      meta.map((item, i) => (
+        <>
+          {i > 0 && <span aria-hidden="true">•</span>}
+          <span class="inline-block">{item}</span>
+        </>
+      ))
+    }
+    <slot />
+  </p>
+  {hero && <PixelHero {...hero} />}
+</header>

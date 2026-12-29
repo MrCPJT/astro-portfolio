@@ -1,5 +1,7 @@
 ---
 import { describeLink, isExternal, type MiscEntry } from "@/app/api/misc";
+import { toLocale } from "@/app/i18n/locale";
+import { UI } from "@/app/i18n/ui";
 import { editField } from "@/app/inline-edit/editable";
 
 interface Props {
@@ -7,6 +9,7 @@ interface Props {
 }
 
 const { entries } = Astro.props;
+const t = UI[toLocale(Astro.currentLocale)].about;
 ---
 
 <ul class="border-b border-[var(--color-border)]">
@@ -18,6 +21,7 @@ const { entries } = Astro.props;
             href={data.link}
             class="link-accent font-medium hover:underline"
             rel={isExternal(data.link) ? "noopener" : undefined}
+            lang="en"
             {...editField(filePath, id, "title")}
           >
             {data.title}
@@ -28,12 +32,16 @@ const { entries } = Astro.props;
         </div>
         {data.by && (
           <p class="mt-1 text-sm text-[var(--color-text-muted)]">
-            By <span {...editField(filePath, id, "by")}>{data.by}</span>
+            {t.by}
+            <span lang="en" {...editField(filePath, id, "by")}>
+              {data.by}
+            </span>
           </p>
         )}
         {data.note && (
           <p
             class="mt-1 text-sm text-[var(--color-text-muted)]"
+            lang="en"
             {...editField(filePath, id, "note")}
           >
             {data.note}

@@ -1,5 +1,7 @@
 // Site search dialog, backed by the Pagefind index that the build writes.
 
+import { scriptText } from "@/app/i18n/scriptText";
+
 const PAGEFIND_URL = "/pagefind/pagefind.js";
 const PAGE_SIZE = 10;
 const DEBOUNCE_MS = 150;
@@ -54,11 +56,6 @@ function buildItem(data: PagefindResultData): HTMLLIElement {
   link.append(title, excerpt);
   item.append(link);
   return item;
-}
-
-function countText(count: number, term: string): string {
-  if (count === 0) return `No results for "${term}"`;
-  return `${count} ${count === 1 ? "result" : "results"} for "${term}"`;
 }
 
 class SiteSearch extends HTMLElement {
@@ -124,14 +121,13 @@ class SiteSearch extends HTMLElement {
         shown = page.length;
         list.replaceChildren(...page.map(buildItem));
         list.scrollTop = 0;
-        status.textContent = countText(search.results.length, term);
+        status.textContent = scriptText().results(search.results.length, term);
         moreBtn.hidden = shown >= search.results.length;
       } catch (error) {
         if (id !== latest) return;
         console.warn("Search failed", error);
         list.replaceChildren();
-        status.textContent =
-          "Search is unavailable. It needs a built site, so run a build first.";
+        status.textContent = scriptText().searchUnavailable;
         moreBtn.hidden = true;
       } finally {
         if (id === latest) list.removeAttribute("aria-busy");

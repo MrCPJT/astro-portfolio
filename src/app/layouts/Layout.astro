@@ -3,6 +3,8 @@ import BaseHead from "./BaseHead.astro";
 import Header from "./Header.astro";
 import Footer from "./Footer.astro";
 import ScrollToTop from "../components/ScrollToTop.astro";
+import TranslationNote from "../components/TranslationNote.astro";
+import { toLocale } from "@/app/i18n/locale";
 
 interface Props {
   title: string;
@@ -15,10 +17,11 @@ interface Props {
 }
 
 const { title, description, type, searchable = true } = Astro.props;
+const locale = toLocale(Astro.currentLocale);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={locale}>
   <head>
     <script is:inline>
       const storedTheme = localStorage.getItem("theme");
@@ -45,6 +48,7 @@ const { title, description, type, searchable = true } = Astro.props;
       data-pagefind-body={searchable ? true : undefined}
     >
       <slot />
+      {locale === "ja" && <TranslationNote />}
     </main>
     <Footer />
     <ScrollToTop />

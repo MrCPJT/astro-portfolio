@@ -1,70 +1,61 @@
-import { defineCollection, type SchemaContext } from "astro:content";
+import { defineCollection } from "astro:content";
 import { file, glob } from "astro/loaders";
 import { z } from "astro/zod";
 
-const blog = defineCollection({
-  loader: glob({ pattern: "**/[^_]*.{md,mdx}", base: "./src/content/blog" }),
-  schema: z.object({
-    title: z.string(),
-    summary: z.string(),
-    tags: z.array(z.string()),
-    categories: z.string(),
-    image: z.string().optional(),
-    draft: z.boolean().optional(),
-    date: z.coerce.date(),
-    /** A quote shown under the title, before the post begins. */
-    epigraph: z
-      .object({ text: z.string(), source: z.string().optional() })
-      .optional(),
-  }),
+/**
+ * Animated pixel-art scene under a title. src is the animation and still the
+ * frame shown to readers who ask for reduced motion, both paths under public/.
+ */
+const heroSchema = z.object({
+  src: z.string(),
+  still: z.string(),
+  alt: z.string(),
+  width: z.number(),
+  height: z.number(),
 });
 
-const projectSchema = ({ image }: SchemaContext) =>
-  z.object({
-    title: z.string(),
-    company: z.string(),
-    startDate: z.coerce.date(),
-    endDate: z.coerce.date().optional(),
-    domain: z.string().optional(),
-    summary: z.string().optional(),
-    outcome: z.string().optional(),
-    image: z.string().optional(),
-    /** Pixel-art thumbnail, 32×24, under public/sprites/projects/. */
-    thumbnail: z.string().optional(),
-    highlights: z
-      .array(
-        z.object({
-          src: image(),
-          /** Dark-theme version of src. Without it, src sits on white in both themes. */
-          srcDark: image().optional(),
-          alt: z.string(),
-          title: z.string(),
-          caption: z.string(),
-        }),
-      )
-      .max(4)
-      .optional(),
-    technologies: z.array(z.string()),
-    link: z.string().optional(),
-    /** Notebook layout: open sections, figures and equations in the text. */
-    notebook: z.boolean().optional(),
-    /**
-     * Narrative layout: date, company and reading time under the title in
-     * place of the summary, and each chart on a panel.
-     */
-    narrative: z.boolean().optional(),
-    /** Pixel-art scene under the title, a path under public/. */
-    hero: z
-      .object({
-        src: z.string(),
-        alt: z.string(),
-        width: z.number(),
-        height: z.number(),
-      })
-      .optional(),
-    /** Lists the project ahead of unpinned ones on the projects page. */
-    pinned: z.boolean().optional(),
-  });
+const blogSchema = z.object({
+  title: z.string(),
+  summary: z.string(),
+  tags: z.array(z.string()),
+  categories: z.string(),
+  draft: z.boolean().optional(),
+  date: z.coerce.date(),
+  /** The day of the last real change to the text. */
+  updated: z.coerce.date().optional(),
+  hero: heroSchema.optional(),
+  /** A quote shown under the title, before the post begins. */
+  epigraph: z
+    .object({ text: z.string(), source: z.string().optional() })
+    .optional(),
+});
+
+const blog = defineCollection({
+  loader: glob({ pattern: "**/[^_]*.{md,mdx}", base: "./src/content/blog" }),
+  schema: blogSchema,
+});
+
+const projectSchema = z.object({
+  title: z.string(),
+  company: z.string(),
+  startDate: z.coerce.date(),
+  endDate: z.coerce.date().optional(),
+  /** The day the page covers the project up to, shown while ongoing. */
+  updated: z.coerce.date().optional(),
+  domain: z.string().optional(),
+  /** The page description and the project card's text. */
+  summary: z.string().optional(),
+  /** The headline result, shown on the large project card. */
+  outcome: z.string().optional(),
+  image: z.string().optional(),
+  /** Pixel-art thumbnail, 32×24, under public/sprites/projects/. */
+  thumbnail: z.string().optional(),
+  hero: heroSchema.optional(),
+  technologies: z.array(z.string()),
+  link: z.string().optional(),
+  /** Lists the project ahead of unpinned ones on the projects page. */
+  pinned: z.boolean().optional(),
+});
 
 const projects = defineCollection({
   loader: glob({
@@ -124,6 +115,45 @@ const timeline = defineCollection({
   }),
 });
 
+/*
+ * Japanese text, under src/content/ja. Each entry shares its ID with an
+ * English one and holds only the fields that are translated.
+ */
+
+const siteJa = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./src/content/ja/site" }),
+  schema: z.object({
+    name: z.string(),
+    tagline: z.string(),
+    intro: z.string(),
+    bio: z.string().optional(),
+  }),
+});
+
+const timelineJa = defineCollection({
+  loader: file("./src/content/ja/timeline.yaml"),
+  schema: z.object({
+    title: z.string(),
+    organisation: z.string(),
+    award: z.string().optional(),
+  }),
+});
+
+const blogJa = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./src/content/ja/blog" }),
+  schema: blogSchema.partial().required({ title: true, summary: true }),
+});
+
+const changelogJa = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./src/content/ja/changelog" }),
+  schema: z.object({ period: z.string() }),
+});
+
+const projectsJa = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./src/content/ja/projects" }),
+  schema: projectSchema.partial().required({ title: true }),
+});
+
 /** Papers listed on the homepage. */
 const papers = defineCollection({
   loader: file("./src/content/papers.yaml"),
@@ -171,4 +201,9 @@ export const collections = {
   drafts,
   site,
   timeline,
+  siteJa,
+  timelineJa,
+  projectsJa,
+  blogJa,
+  changelogJa,
 };

@@ -1,12 +1,13 @@
 import { createMemo, createSignal } from "solid-js";
 import BlogList from "@/components/blog/BlogList";
 import { FilterTagList } from "@/components/blog/FilterTagList";
-import type { BlogPostSummary } from "@/components/blog/types";
+import type { BlogPostSummary, FilterLabels } from "@/components/blog/types";
 
 interface BlogPageProps {
   /** Newest first. */
   posts: BlogPostSummary[];
   allTags: string[];
+  labels: FilterLabels;
 }
 
 export default function BlogPage(props: BlogPageProps) {
@@ -46,6 +47,7 @@ export default function BlogPage(props: BlogPageProps) {
     <div class="space-y-6">
       <FilterTagList
         tags={props.allTags}
+        labels={props.labels}
         counts={tagCounts()}
         selectedTagsSignal={selectedTags}
         onTagToggle={handleTagToggle}

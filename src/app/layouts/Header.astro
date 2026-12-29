@@ -2,19 +2,52 @@
 import Search from "../components/Search.astro";
 import FoxLogo from "../components/FoxLogo.astro";
 import PixelIcon from "../components/PixelIcon.astro";
-import { LINKS } from "@/app/config/route";
+import { NAV_PATHS } from "@/app/config/route";
+import { englishPath, localePath, toLocale } from "@/app/i18n/locale";
+import { isTranslated, linkTo } from "@/app/i18n/pages";
+import { UI } from "@/app/i18n/ui";
 
-const pathname = Astro.url.pathname;
+const locale = toLocale(Astro.currentLocale);
+const t = UI[locale].header;
+
+// Paths are compared in English, so a page and its translation light the
+// same key.
+
+const path = englishPath(Astro.url.pathname);
 
 const isCurrent = (href: string) =>
-  href === "/" ? pathname === href : pathname.startsWith(href);
+  href === "/" ? path === href : path.startsWith(href);
+
+const links = await Promise.all(
+  NAV_PATHS.map(async (href) => ({
+    ...(await linkTo(href, locale)),
+    title: t.links[href],
+    current: isCurrent(href),
+  })),
+);
+
+// The language key shows only where the page exists in the other language. Its
+// label is in that language, for the reader who needs it.
+
+const other =
+  locale === "ja"
+    ? { locale: "en" as const, code: "EN", label: "Read in English" }
+    : { locale: "ja" as const, code: "JA", label: "日本語で読む" };
+
+const otherHref = (await isTranslated(path))
+  ? localePath(other.locale, path)
+  : undefined;
 ---
 
 <div class="scroll-sentinel" data-scroll-sentinel aria-hidden="true"></div>
 
 <header class="site-header" data-site-header>
   <div class="site-header-row">
-    <a href="/" class="keycap fox-key" aria-label="Go to homepage">
+    <a
+      href={localePath(locale, "/")}
+      class="keycap fox-key"
+      aria-label={t.home}
+    >
       <FoxLogo />
       <span class="keycap-face keycap-face-icon">
         <span class="fox-head"></span>
@@ -22,55 +55,78 @@ const isCurrent = (href: string) =>
     </a>
 
     <div class="header-keys">
-      <nav id="nav-menu" class="key-nav" aria-label="Main">
-        {
-          LINKS.map(({ href, title }) => (
-            <a
-              href={href}
-              class="keycap"
-              aria-current={isCurrent(href) ? "page" : undefined}
-            >
-              <span class="keycap-face">{title}</span>
-            </a>
-          ))
-        }
-      </nav>
+      <div id="nav-menu" class="key-menu">
+        <nav class="key-nav" aria-label={t.main}>
+          {
+            links.map(({ href, title, current, locale: target }) => (
+              <a
+                href={href}
+                hreflang={target === locale ? undefined : target}
+                class="keycap"
+                aria-current={current ? "page" : undefined}
+              >
+                <span class="keycap-face">{title}</span>
+              </a>
+            ))
+          }
+        </nav>
+
+        <div class="key-display">
+          <button
+            type="button"
+            class="keycap"
+            aria-label={t.serif}
+            aria-pressed="false"
+            title={t.fontTitle}
+            data-font-toggle
+          >
+            <span class="keycap-face keycap-face-icon" aria-hidden="true">
+              <span class="font-glyph font-glyph-sans">Aa</span>
+              <span class="font-glyph font-glyph-serif">Aa</span>
+            </span>
+          </button>
+          <button
+            type="button"
+            class="keycap theme-toggle"
+            aria-label={t.theme}
+            aria-pressed="false"
+            data-theme-toggle
+          >
+            <span class="keycap-face keycap-face-icon">
+              <span
+                class="theme-icon theme-icon-sun hidden dark:inline-block"
+                data-theme-icon="sun"></span>
+              <span
+                class="theme-icon theme-icon-moon inline-block dark:hidden"
+                data-theme-icon="moon"></span>
+            </span>
+          </button>
+        </div>
+      </div>
 
       <div class="key-tools">
         <Search />
-        <button
-          type="button"
-          class="keycap"
-          aria-label="Serif text"
-          aria-pressed="false"
-          title="Switch between sans and serif text"
-          data-font-toggle
-        >
-          <span class="keycap-face keycap-face-icon" aria-hidden="true">
-            <span class="font-glyph font-glyph-sans">Aa</span>
-            <span class="font-glyph font-glyph-serif">Aa</span>
-          </span>
-        </button>
-        <button
-          type="button"
-          class="keycap theme-toggle"
-          aria-label="Toggle colour theme"
-          aria-pressed="false"
-          data-theme-toggle
-        >
-          <span class="keycap-face keycap-face-icon">
-            <span
-              class="theme-icon theme-icon-sun hidden dark:inline-block"
-              data-theme-icon="sun"></span>
-            <span
-              class="theme-icon theme-icon-moon inline-block dark:hidden"
-              data-theme-icon="moon"></span>
-          </span>
-        </button>
+        {
+          otherHref && (
+            <a
+              href={otherHref}
+              hreflang={other.locale}
+              lang={other.locale}
+              class="keycap"
+              aria-label={other.label}
+              title={other.label}
+              data-language-toggle
+            >
+              <span class="keycap-face keycap-face-icon" aria-hidden="true">
+                {other.code}
+              </span>
+            </a>
+          )
+        }
         <button
           type="button"
           class="keycap menu-key"
-          aria-label="Menu"
+          aria-label={t.menu}
           aria-expanded="false"
           aria-controls="nav-menu"
           data-toggle-nav
@@ -172,14 +228,12 @@ const isCurrent = (href: string) =>
     gap: 10px;
   }
 
+  .key-menu,
   .key-nav,
+  .key-display,
   .key-tools {
     display: flex;
     gap: 10px;
-  }
-
-  .key-tools {
-    margin-left: 8px;
   }
 
   .menu-key,
@@ -193,29 +247,26 @@ const isCurrent = (href: string) =>
   }
 
   /*
-   * From 768px the row spans the page column. The fox sits at its left
-   * edge, the tools at its right, and the page keys on the middle axis. The
-   * equal outer tracks keep the keys centred whatever the fox and tools
-   * measure.
+   * From 768px the page keys follow the fox and the tools sit at the right
+   * edge, so the spare width falls between the two groups. The fox has a
+   * column of its own, which keeps the page keys still when it swaps to the
+   * narrower key.
    */
 
   @media (min-width: 768px) {
     .site-header-row {
       display: grid;
-      grid-template-columns: 1fr auto 1fr;
-    }
-
-    .header-keys {
-      display: contents;
+      grid-template-columns: 56px 1fr;
+      column-gap: 20px;
     }
 
     .fox-key {
       justify-self: start;
     }
 
-    .key-tools {
-      justify-self: end;
-      margin-left: 0;
+    .key-menu {
+      flex: 1;
+      justify-content: space-between;
     }
 
     /* Search is an icon key, the same size as the theme key. */
@@ -231,7 +282,10 @@ const isCurrent = (href: string) =>
     }
   }
 
-  /* Below 768px the page keys drop in a column under the menu key. */
+  /*
+   * Below 768px the page keys drop in a column under the menu key, with the
+   * font and theme keys in a row beneath them.
+   */
 
   @media (max-width: 767px) {
     .header-keys {
@@ -239,25 +293,32 @@ const isCurrent = (href: string) =>
     }
 
     .key-tools {
-      gap: 6px;
-      margin-left: 0;
+      gap: 8px;
     }
 
     .menu-key {
       display: inline-block;
     }
 
-    .key-nav {
+    .key-menu {
       position: absolute;
       top: 54px;
       right: 0;
       display: none;
+    }
+
+    .key-menu,
+    .key-nav {
       flex-direction: column;
       align-items: flex-end;
       gap: 8px;
     }
 
-    .site-header[data-nav-open] .key-nav {
+    .key-display {
+      gap: 8px;
+    }
+
+    .site-header[data-nav-open] .key-menu {
       display: flex;
     }
 
@@ -269,7 +330,8 @@ const isCurrent = (href: string) =>
   }
 
   @media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
-    .site-header[data-nav-open] .key-nav .keycap {
+    .site-header[data-nav-open] .key-nav .keycap,
+    .site-header[data-nav-open] .key-display {
       animation: key-drop 180ms steps(3) backwards;
     }
 
@@ -283,6 +345,10 @@ const isCurrent = (href: string) =>
 
     .site-header[data-nav-open] .key-nav .keycap:nth-child(4) {
       animation-delay: 180ms;
+    }
+
+    .site-header[data-nav-open] .key-display {
+      animation-delay: 240ms;
     }
   }
 

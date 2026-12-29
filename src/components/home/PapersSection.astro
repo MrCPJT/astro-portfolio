@@ -1,21 +1,19 @@
 ---
-import {
-  PAPER_LINKS,
-  PAPER_STATUS,
-  SCHOLAR_URL,
-  type Paper,
-} from "@/app/api/papers";
+import { PAPER_LINKS, SCHOLAR_URL, type Paper } from "@/app/api/papers";
+import { toLocale } from "@/app/i18n/locale";
+import { UI } from "@/app/i18n/ui";
 
 interface Props {
   papers: Paper[];
 }
 
 const { papers } = Astro.props;
+const t = UI[toLocale(Astro.currentLocale)].papers;
 
 const linksOf = (paper: Paper) =>
-  PAPER_LINKS.flatMap(([key, label]) => {
+  PAPER_LINKS.flatMap((key) => {
     const href = paper.data.links?.[key];
-    return href ? [{ href, label }] : [];
+    return href ? [{ href, label: t.links[key] }] : [];
   });
 
 const isExternal = (href: string) => href.startsWith("http");
@@ -23,13 +21,13 @@ const isExternal = (href: string) => href.startsWith("http");
 
 <section class="mt-12">
   <div class="mb-4 flex items-baseline justify-between">
-    <h2 class="text-2xl text-[var(--color-text-muted)]">Recent papers</h2>
+    <h2 class="text-2xl text-[var(--color-text-muted)]">{t.heading}</h2>
     <a
       href={SCHOLAR_URL}
       class="link-accent text-sm hover:underline"
       rel="noopener"
     >
-      All on Google Scholar
+      {t.all}
     </a>
   </div>
 
@@ -38,15 +36,15 @@ const isExternal = (href: string) => href.startsWith("http");
       papers.map(({ data }, i) => (
         <li class="border-t border-[var(--color-border)] py-3">
           <div class="flex flex-col gap-1 tablet:flex-row tablet:items-baseline tablet:justify-between tablet:gap-4">
-            <span class="font-medium">{data.title}</span>
+            <span class="font-medium" lang="en">
+              {data.title}
+            </span>
             <span class="shrink-0 text-sm text-[var(--color-text-muted)]">
-              {data.status === "published"
-                ? data.year
-                : PAPER_STATUS[data.status]}
+              {data.status === "published" ? data.year : t.status[data.status]}
             </span>
           </div>
           <div class="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm text-[var(--color-text-muted)]">
-            <span>{data.venue}</span>
+            <span lang="en">{data.venue}</span>
             {linksOf(papers[i]).map(({ href, label }) => (
               <a
                 href={href}

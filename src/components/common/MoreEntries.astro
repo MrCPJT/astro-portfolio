@@ -1,7 +1,12 @@
 ---
+import EnglishNote from "@/app/components/EnglishNote.astro";
+import type { Locale } from "@/app/i18n/locale";
+
 interface Props {
   heading: string;
-  entries: { href: string; title: string }[];
+
+  /** `locale` is the language of the linked page, English by default. */
+  entries: { href: string; title: string; locale?: Locale }[];
 }
 
 const { heading, entries } = Astro.props;
@@ -18,7 +23,8 @@ const { heading, entries } = Astro.props;
           <li class="border-b border-[var(--color-border)]">
             <a href={entry.href} class="group block py-3">
               <span class="font-medium transition-colors group-hover:text-[var(--color-primary)]">
-                {entry.title}
+                <span lang={entry.locale ?? "en"}>{entry.title}</span>
+                <EnglishNote target={entry.locale ?? "en"} />
               </span>
             </a>
           </li>

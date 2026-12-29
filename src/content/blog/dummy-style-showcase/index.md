@@ -10,7 +10,7 @@ epigraph:
   source: "The epigraph field, with an optional source"
 ---
 
-Dummy post. It exists to show each piece of formatting a post can use, and it stays a draft so it never ships. The title, the reading time, the tags and the epigraph above all come from the frontmatter.
+Dummy post. It exists to show each piece of formatting a post can use, and it stays a draft so it never ships. The title, the date and the epigraph above all come from the frontmatter.
 
 ## Text
 
@@ -166,9 +166,9 @@ Columns can align left, centre or right.
 
 An image takes alt text and a path. A file beside the post uses a relative path, and a file under `public/` uses a path from the site root.
 
-![The site's social card, showing the name Connor Tynan and the pixel-art fox](/og-card.png)
+![The site's social card, showing the name Connor Tynan and the pixel-art fox](/og-card.png "A caption is the image's title, in quotes after the path.")
 
-_A caption is a line of italic text straight after the image._
+An image on its own line becomes a numbered figure.
 
 ## Footnotes
 

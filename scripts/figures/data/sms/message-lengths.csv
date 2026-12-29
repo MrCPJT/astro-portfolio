@@ -1,0 +1,395 @@
+label,chars,count
+not spam,2,4
+not spam,3,9
+not spam,4,6
+not spam,5,11
+not spam,6,3
+not spam,7,10
+not spam,8,5
+not spam,9,10
+not spam,10,4
+not spam,11,7
+not spam,12,4
+not spam,13,11
+not spam,14,11
+not spam,15,13
+not spam,16,5
+not spam,17,14
+not spam,18,10
+not spam,19,17
+not spam,20,10
+not spam,21,19
+not spam,22,123
+not spam,23,94
+not spam,24,100
+not spam,25,81
+not spam,26,87
+not spam,27,77
+not spam,28,84
+not spam,29,82
+not spam,30,78
+not spam,31,78
+not spam,32,96
+not spam,33,72
+not spam,34,78
+not spam,35,71
+not spam,36,76
+not spam,37,77
+not spam,38,84
+not spam,39,61
+not spam,40,71
+not spam,41,62
+not spam,42,64
+not spam,43,54
+not spam,44,52
+not spam,45,67
+not spam,46,68
+not spam,47,58
+not spam,48,52
+not spam,49,49
+not spam,50,46
+not spam,51,66
+not spam,52,40
+not spam,53,47
+not spam,54,54
+not spam,55,46
+not spam,56,32
+not spam,57,28
+not spam,58,39
+not spam,59,38
+not spam,60,29
+not spam,61,31
+not spam,62,36
+not spam,63,40
+not spam,64,25
+not spam,65,37
+not spam,66,41
+not spam,67,36
+not spam,68,20
+not spam,69,30
+not spam,70,36
+not spam,71,27
+not spam,72,29
+not spam,73,43
+not spam,74,28
+not spam,75,27
+not spam,76,27
+not spam,77,34
+not spam,78,20
+not spam,79,19
+not spam,80,28
+not spam,81,19
+not spam,82,30
+not spam,83,19
+not spam,84,34
+not spam,85,30
+not spam,86,22
+not spam,87,26
+not spam,88,23
+not spam,89,21
+not spam,90,15
+not spam,91,15
+not spam,92,22
+not spam,93,13
+not spam,94,17
+not spam,95,20
+not spam,96,20
+not spam,97,15
+not spam,98,11
+not spam,99,15
+not spam,100,7
+not spam,101,15
+not spam,102,11
+not spam,103,14
+not spam,104,20
+not spam,105,12
+not spam,106,14
+not spam,107,18
+not spam,108,11
+not spam,109,11
+not spam,110,14
+not spam,111,14
+not spam,112,15
+not spam,113,12
+not spam,114,16
+not spam,115,16
+not spam,116,12
+not spam,117,10
+not spam,118,9
+not spam,119,16
+not spam,120,12
+not spam,121,19
+not spam,122,10
+not spam,123,8
+not spam,124,15
+not spam,125,14
+not spam,126,23
+not spam,127,13
+not spam,128,6
+not spam,129,15
+not spam,130,9
+not spam,131,14
+not spam,132,11
+not spam,133,17
+not spam,134,11
+not spam,135,12
+not spam,136,14
+not spam,137,8
+not spam,138,10
+not spam,139,13
+not spam,140,9
+not spam,141,14
+not spam,142,19
+not spam,143,13
+not spam,144,10
+not spam,145,11
+not spam,146,11
+not spam,147,13
+not spam,148,16
+not spam,149,16
+not spam,150,12
+not spam,151,11
+not spam,152,17
+not spam,153,20
+not spam,154,23
+not spam,155,20
+not spam,156,21
+not spam,157,16
+not spam,158,25
+not spam,159,19
+not spam,160,25
+not spam,161,3
+not spam,162,9
+not spam,163,7
+not spam,164,3
+not spam,165,4
+not spam,166,10
+not spam,167,2
+not spam,168,4
+not spam,169,8
+not spam,171,2
+not spam,172,3
+not spam,173,1
+not spam,174,3
+not spam,175,4
+not spam,176,2
+not spam,177,1
+not spam,179,7
+not spam,180,4
+not spam,181,1
+not spam,183,5
+not spam,184,3
+not spam,185,2
+not spam,188,1
+not spam,189,3
+not spam,190,1
+not spam,191,3
+not spam,192,1
+not spam,193,2
+not spam,194,1
+not spam,195,2
+not spam,196,1
+not spam,198,2
+not spam,200,2
+not spam,201,2
+not spam,202,3
+not spam,203,1
+not spam,204,2
+not spam,205,3
+not spam,207,1
+not spam,208,1
+not spam,210,1
+not spam,212,2
+not spam,215,1
+not spam,220,2
+not spam,221,2
+not spam,224,1
+not spam,226,1
+not spam,228,1
+not spam,229,1
+not spam,230,1
+not spam,231,1
+not spam,232,1
+not spam,234,1
+not spam,235,1
+not spam,236,1
+not spam,237,3
+not spam,240,1
+not spam,242,1
+not spam,243,1
+not spam,244,2
+not spam,245,2
+not spam,247,1
+not spam,248,1
+not spam,251,1
+not spam,255,1
+not spam,256,1
+not spam,257,1
+not spam,263,2
+not spam,269,2
+not spam,273,1
+not spam,274,1
+not spam,276,5
+not spam,278,3
+not spam,281,4
+not spam,283,1
+not spam,287,1
+not spam,289,1
+not spam,290,1
+not spam,291,1
+not spam,293,1
+not spam,295,1
+not spam,297,1
+not spam,298,1
+not spam,299,1
+not spam,300,1
+not spam,302,1
+not spam,306,1
+not spam,320,1
+not spam,322,1
+not spam,327,2
+not spam,329,3
+not spam,332,1
+not spam,338,1
+not spam,363,1
+not spam,368,1
+not spam,372,1
+not spam,375,1
+not spam,381,1
+not spam,382,1
+not spam,384,1
+not spam,408,1
+not spam,415,1
+not spam,431,1
+not spam,444,3
+not spam,450,2
+not spam,458,1
+not spam,461,1
+not spam,482,1
+not spam,588,2
+not spam,611,1
+not spam,632,1
+not spam,790,1
+not spam,910,1
+spam,13,1
+spam,18,1
+spam,25,1
+spam,30,1
+spam,33,3
+spam,37,1
+spam,40,1
+spam,41,1
+spam,42,2
+spam,44,1
+spam,47,3
+spam,48,2
+spam,49,2
+spam,50,2
+spam,51,1
+spam,52,1
+spam,59,1
+spam,63,1
+spam,64,1
+spam,65,2
+spam,66,1
+spam,68,1
+spam,69,2
+spam,70,3
+spam,71,2
+spam,72,3
+spam,73,3
+spam,74,3
+spam,78,1
+spam,80,1
+spam,81,4
+spam,82,1
+spam,83,1
+spam,84,1
+spam,85,1
+spam,86,3
+spam,89,2
+spam,90,3
+spam,91,1
+spam,95,2
+spam,96,3
+spam,97,1
+spam,99,1
+spam,100,3
+spam,101,7
+spam,102,2
+spam,104,2
+spam,105,3
+spam,106,5
+spam,107,3
+spam,108,1
+spam,109,5
+spam,110,1
+spam,111,5
+spam,112,4
+spam,114,6
+spam,115,3
+spam,116,1
+spam,117,1
+spam,118,1
+spam,119,1
+spam,120,8
+spam,121,4
+spam,122,5
+spam,123,2
+spam,124,4
+spam,125,3
+spam,126,5
+spam,127,5
+spam,128,3
+spam,129,3
+spam,130,4
+spam,131,2
+spam,132,12
+spam,133,6
+spam,134,10
+spam,135,10
+spam,136,11
+spam,137,15
+spam,138,5
+spam,139,9
+spam,140,9
+spam,141,6
+spam,142,6
+spam,143,18
+spam,144,11
+spam,145,12
+spam,146,14
+spam,147,17
+spam,148,14
+spam,149,20
+spam,150,12
+spam,151,9
+spam,152,20
+spam,153,27
+spam,154,19
+spam,155,29
+spam,156,34
+spam,157,31
+spam,158,35
+spam,159,39
+spam,160,34
+spam,161,25
+spam,162,15
+spam,163,10
+spam,164,5
+spam,165,2
+spam,166,3
+spam,167,2
+spam,168,1
+spam,169,1
+spam,170,2
+spam,172,1
+spam,173,2
+spam,174,1
+spam,175,1
+spam,177,1
+spam,179,1
+spam,181,2
+spam,183,1
+spam,197,1
+spam,224,1

@@ -1,0 +1,26 @@
+---
+import WarningTriangle from "./WarningTriangle.astro";
+import { formatFullDate } from "@/app/utils/formatPeriod";
+import { toLocale } from "@/app/i18n/locale";
+import { UI } from "@/app/i18n/ui";
+
+// Tells readers of an unfinished project how far the page goes.
+
+interface Props {
+  updated: Date;
+}
+
+const locale = toLocale(Astro.currentLocale);
+const t = UI[locale].project.progress;
+---
+
+<p
+  class="-mt-4 mb-10 flex items-center gap-3 text-sm text-[var(--color-text-muted)]"
+  data-pagefind-ignore
+>
+  <WarningTriangle />
+  <span>
+    <strong class="font-semibold text-[var(--color-text)]">{t.label}</strong>
+    {t.note(formatFullDate(Astro.props.updated, locale))}
+  </span>
+</p>

@@ -1,0 +1,23 @@
+---
+import { toLocale, type Locale } from "@/app/i18n/locale";
+import { UI } from "@/app/i18n/ui";
+
+// Marks a link from a Japanese page to one that exists in English only.
+
+interface Props {
+  target: Locale;
+}
+
+const locale = toLocale(Astro.currentLocale);
+---
+
+{
+  locale !== Astro.props.target && (
+    <span
+      class="ml-1.5 inline-block whitespace-nowrap rounded border border-[var(--color-border)] px-1 align-middle text-[0.6875rem] font-normal leading-normal text-[var(--color-text-muted)]"
+      lang={locale}
+    >
+      {UI[locale].inEnglish}
+    </span>
+  )
+}

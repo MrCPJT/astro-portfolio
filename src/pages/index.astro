@@ -7,31 +7,32 @@ import PapersSection from "@/components/home/PapersSection.astro";
 import HomeHero from "@/components/home/HomeHero.astro";
 import { getAllPapers } from "@/app/api/papers";
 import { getAllProjects } from "@/app/api/projects";
+import EnglishNote from "@/app/components/EnglishNote.astro";
+import { localePath, toLocale } from "@/app/i18n/locale";
+import { linkTo } from "@/app/i18n/pages";
+import { UI } from "@/app/i18n/ui";
+import { formatDate } from "@/app/utils/formatPeriod";
+
+const locale = toLocale(Astro.currentLocale);
+const t = UI[locale];
 
 // getAllProjects puts pinned projects first, then sorts by newest start date.
 
-const featuredProjects = (await getAllProjects()).slice(0, 3);
+const featuredProjects = (await getAllProjects(locale)).slice(0, 3);
 
 // getAllBlogPosts drops drafts in production builds, so drafts show in dev only.
 
-const recentPosts = (await getAllBlogPosts()).slice(0, 5);
+const recentPosts = (await getAllBlogPosts(locale)).slice(0, 5);
+
+const allProjects = await linkTo("/projects/", locale);
+const allPosts = await linkTo("/blog/", locale);
 
 // The section is left out while there are no papers to list.
 
 const papers = await getAllPapers();
-
-const formatDate = (date: Date) =>
-  new Intl.DateTimeFormat("en-GB", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-  }).format(date);
 ---
 
-<Layout
-  title="Connor Tynan | Portfolio"
-  description="Data Scientist working on uncertainty quantification in the Data Science and AI department at the National Physical Laboratory."
->
+<Layout title={t.home.title} description={t.home.description}>
   <Animation>
     <HomeHero />
 
@@ -46,10 +47,14 @@ const formatDate = (date: Date) =>
       <Animation delay={0.3}>
         <div class="mb-4 flex items-baseline justify-between">
           <h2 class="text-2xl text-[var(--color-text-muted)]">
-            Selected projects
+            {t.home.projects}
           </h2>
-          <a href="/projects/" class="link-accent text-sm hover:underline">
-            All projects
+          <a
+            href={allProjects.href}
+            class="link-accent text-sm hover:underline"
+          >
+            {t.home.allProjects}
+            <EnglishNote target={allProjects.locale} />
           </a>
         </div>
         <div
@@ -67,10 +72,11 @@ const formatDate = (date: Date) =>
       <Animation delay={0.4}>
         <div class="mb-4 flex items-baseline justify-between">
           <h2 class="text-2xl text-[var(--color-text-muted)]">
-            Latest writing
+            {t.home.writing}
           </h2>
-          <a href="/blog/" class="link-accent text-sm hover:underline">
-            All posts
+          <a href={allPosts.href} class="link-accent text-sm hover:underline">
+            {t.home.allPosts}
+            <EnglishNote target={allPosts.locale} />
           </a>
         </div>
         <ul class="border-b border-[var(--color-border)]">
@@ -78,17 +84,18 @@ const formatDate = (date: Date) =>
             recentPosts.map((post) => (
               <li class="border-t border-[var(--color-border)]">
                 <a
-                  href={`/blog/${post.id}/`}
+                  href={localePath(post.locale, `/blog/${post.id}/`)}
                   class="group flex flex-col gap-1 py-3 tablet:flex-row tablet:items-baseline tablet:justify-between tablet:gap-4"
                 >
                   <span class="font-medium transition-colors group-hover:text-[var(--color-primary)]">
-                    {post.data.title}
+                    <span lang={post.locale}>{post.data.title}</span>
+                    <EnglishNote target={post.locale} />
                   </span>
                   <time
                     datetime={post.data.date.toISOString()}
                     class="shrink-0 text-sm text-[var(--color-text-muted)]"
                   >
-                    {formatDate(post.data.date)}
+                    {formatDate(post.data.date, locale)}
                   </time>
                 </a>
               </li>
