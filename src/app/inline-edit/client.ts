@@ -145,6 +145,12 @@ async function editField(el: HTMLElement) {
       finish(false);
     }
   });
+
+  // Releasing the space key inside a <summary> would also fold its entry.
+
+  el.addEventListener("keyup", (event) => {
+    if (event.key === " ") event.preventDefault();
+  });
   el.addEventListener("blur", () => finish(true), { once: true });
 }
 

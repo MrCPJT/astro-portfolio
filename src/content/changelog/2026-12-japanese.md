@@ -1,6 +1,6 @@
 ---
-period: "26–28 December 2026"
-date: 2026-12-28
+period: "26–29 December 2026"
+date: 2026-12-29
 draft: false
 ---
 
@@ -10,3 +10,5 @@ draft: false
 - Gave blog posts the same layout as the project pages, and opened the launch post with an animated sketchbook.
 - Marked Mina, Kintel and the sandbagging eval as work in progress, with a pixel warning triangle and the date each page goes up to.
 - Added a card on AI usage to the About page, and a link to it in every footer.
+- Added a photo to the About page.
+- Folded each changelog entry behind its dates, with the newest one open.

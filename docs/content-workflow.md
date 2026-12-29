@@ -13,7 +13,7 @@ The AI usage card at the end of the About page says that Connor writes the Engli
 
 ## Changelog
 
-- Entries live in `src/content/changelog/<name>.md`, one per era of the site, and show on `/changelog` newest first.
+- Entries live in `src/content/changelog/<name>.md`, one per era of the site, and show on `/changelog` newest first. Each folds behind its dates, and the newest starts open.
 - Each has a `period` (the dates as shown), a `date` (the last day, used for sorting) and `draft`. The body is a bullet list with no heading.
 - A draft entry shows in development only. The footer's Changelog link appears once one entry is published.
 

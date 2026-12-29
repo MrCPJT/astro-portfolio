@@ -31,24 +31,62 @@ const entries = await Promise.all(
     }
 
     {
-      entries.map(({ entry, Content }) => (
-        <section
-          class="mt-10"
+      /* Each entry folds behind its dates. The newest starts open. */
+      entries.map(({ entry, Content }, index) => (
+        <details
+          class="border-b border-[var(--color-border)]"
           lang={entry.locale}
-          aria-labelledby={`entry-${entry.id}`}
+          open={index === 0}
         >
-          <p
-            id={`entry-${entry.id}`}
-            class="text-sm text-[var(--color-text-muted)]"
-            {...editField(entry.filePath, "period")}
-          >
-            {entry.data.period}
-          </p>
-          <article class="mt-2" {...editBody(entry.filePath)}>
+          <summary class="cursor-pointer py-4 font-medium text-[var(--color-text)]">
+            <span {...editField(entry.filePath, "period")}>
+              {entry.data.period}
+            </span>
+          </summary>
+          <article class="pb-4" {...editBody(entry.filePath)}>
             <Content />
           </article>
-        </section>
+        </details>
       ))
     }
   </Animation>
 </Layout>
+
+<style>
+  /* The arrow matches the folded appendix on project pages. */
+
+  summary {
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary::before {
+    content: "▸";
+    display: inline-block;
+    margin-right: 0.5rem;
+    font-size: 1.25em;
+    line-height: 1;
+    color: var(--color-text-muted);
+    transition: transform 0.15s;
+  }
+
+  details[open] > summary::before {
+    transform: rotate(90deg);
+  }
+
+  details[open] > summary {
+    padding-bottom: 0;
+  }
+
+  summary:hover {
+    color: var(--color-accent);
+  }
+
+  summary:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+</style>
