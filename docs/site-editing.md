@@ -10,6 +10,8 @@ Use this when you want to make small manual updates without hunting through the 
 - Organisation logos on the timeline: add a square PNG to `public/logos/` and set `logo` on the entry in `timeline.yaml`.
 - About page layout and resume card: edit `src/pages/about.astro`. The card links to the PDF below, and `/resume` redirects to `/about`.
 - Uploaded resume PDF: replace `public/resume/connor-tynan-resume.pdf`.
+- Miscellaneous on the About page: add an entry to `src/content/misc.yaml`. Put PDFs in `public/misc/` and link to them as `/misc/<name>.pdf`, or link to a full URL. The section is hidden while nothing is published.
+- Unpublished PDFs for that section: keep them in `public/misc/drafts/`, which git ignores, and set `draft: true` on the entry. To publish, move the PDF up to `public/misc/`, update `link` and remove `draft`.
 - Header logo: edit `src/app/components/FoxLogo.astro` and its sprite strip `public/sprites/fox-logo.png`.
 - Header keys: edit `src/app/layouts/Header.astro`. The keycap look is `.keycap` in `src/app/styles/global.css`, and the search and menu icons are grids in `src/app/components/PixelIcon.astro`.
 - Footer pets: edit `src/app/components/FooterPets.astro` and the walk strips in `public/sprites/pets/`.

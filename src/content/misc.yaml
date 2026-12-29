@@ -1,0 +1,19 @@
+# Miscellaneous on the About page, newest first. Entries with `draft: true`
+# show in dev only, and the section stays hidden while nothing is published.
+#
+# Published PDFs go in public/misc/. Draft PDFs go in public/misc/drafts/,
+# which git ignores, because any file in public/ is live once deployed.
+#
+# example-entry:
+#   title: "Title of the thing"
+#   link: "/misc/example.pdf" # a file under public/, or a full URL
+#   date: 2027-01-31 # when it was written or added, used for sorting
+#   by: "Author" # optional, for things by someone else
+#   note: "One line on what it is." # optional
+#   draft: true # optional
+
+skill-based-matchmaking:
+  title: "Skill-based matchmaking in Call of Duty as a utilitarian system"
+  link: "/misc/drafts/skill-based-matchmaking.pdf"
+  date: 2026-12-07
+  draft: true

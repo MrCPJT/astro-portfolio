@@ -4,6 +4,8 @@ import Layout from "@/app/layouts/Layout.astro";
 import Animation from "@/app/components/Animation.astro";
 import AiUsage from "@/components/about/AiUsage.astro";
 import CareerTimeline from "@/components/about/CareerTimeline.astro";
+import MiscList from "@/components/about/MiscList.astro";
+import { getAllMisc } from "@/app/api/misc";
 import { editBody } from "@/app/inline-edit/editable";
 import { getHome, getTimeline } from "@/app/api/site";
 import { toLocale } from "@/app/i18n/locale";
@@ -20,6 +22,7 @@ const home = await getHome(locale);
 const { Content: Bio } = await render(home);
 
 const timeline = await getTimeline(locale);
+const misc = await getAllMisc();
 ---
 
 <Layout title={t.title} description={t.description}>
@@ -82,6 +85,23 @@ const timeline = await getTimeline(locale);
         </div>
       </Animation>
     </section>
+
+    {
+      misc.length > 0 && (
+        <>
+          <hr class="mt-12 border-[var(--color-border)]" />
+
+          <section id="miscellaneous" class="mt-12">
+            <Animation delay={0.3}>
+              <h2 class="mb-4 text-2xl text-[var(--color-text-muted)]">
+                {t.misc}
+              </h2>
+              <MiscList entries={misc} />
+            </Animation>
+          </section>
+        </>
+      )
+    }
 
     <AiUsage />
   </Animation>

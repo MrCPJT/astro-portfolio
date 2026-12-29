@@ -1,0 +1,53 @@
+---
+import { describeLink, isExternal, type MiscEntry } from "@/app/api/misc";
+import { toLocale } from "@/app/i18n/locale";
+import { UI } from "@/app/i18n/ui";
+import { editField } from "@/app/inline-edit/editable";
+
+interface Props {
+  entries: MiscEntry[];
+}
+
+const { entries } = Astro.props;
+const t = UI[toLocale(Astro.currentLocale)].about;
+---
+
+<ul class="border-b border-[var(--color-border)]">
+  {
+    entries.map(({ id, filePath, data }) => (
+      <li class="border-t border-[var(--color-border)] py-3">
+        <div class="flex flex-col gap-1 tablet:flex-row tablet:items-baseline tablet:justify-between tablet:gap-4">
+          <a
+            href={data.link}
+            class="link-accent font-medium hover:underline"
+            rel={isExternal(data.link) ? "noopener" : undefined}
+            lang="en"
+            {...editField(filePath, id, "title")}
+          >
+            {data.title}
+          </a>
+          <span class="shrink-0 text-sm text-[var(--color-text-muted)]">
+            {describeLink(data.link)}
+          </span>
+        </div>
+        {data.by && (
+          <p class="mt-1 text-sm text-[var(--color-text-muted)]">
+            {t.by}
+            <span lang="en" {...editField(filePath, id, "by")}>
+              {data.by}
+            </span>
+          </p>
+        )}
+        {data.note && (
+          <p
+            class="mt-1 text-sm text-[var(--color-text-muted)]"
+            lang="en"
+            {...editField(filePath, id, "note")}
+          >
+            {data.note}
+          </p>
+        )}
+      </li>
+    ))
+  }
+</ul>

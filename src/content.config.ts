@@ -176,8 +176,25 @@ const papers = defineCollection({
   }),
 });
 
+/** Miscellaneous on the About page: PDFs, links and other writing. */
+const misc = defineCollection({
+  loader: file("./src/content/misc.yaml"),
+  schema: z.object({
+    title: z.string(),
+    /** A file under public/, e.g. "/misc/paper.pdf", or a full URL. */
+    link: z.string().regex(/^(\/|https?:\/\/)/),
+    /** When it was written or added. Entries sort by it, newest first. */
+    date: z.coerce.date(),
+    /** Set for things by someone else. */
+    by: z.string().optional(),
+    note: z.string().optional(),
+    draft: z.boolean().optional(),
+  }),
+});
+
 export const collections = {
   papers,
+  misc,
   changelog,
   blog,
   projects,

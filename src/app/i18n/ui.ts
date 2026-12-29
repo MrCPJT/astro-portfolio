@@ -86,6 +86,8 @@ const en = {
     resume: "Resume",
     resumeName: "Connor Tynan, resume",
     download: "Download resume",
+    misc: "Miscellaneous",
+    by: "By ",
   },
   project: {
     code: "Code",
@@ -217,6 +219,8 @@ const ja: typeof en = {
     resume: "レジュメ",
     resumeName: "コナー・タイナンのレジュメ（英語）",
     download: "レジュメをダウンロード",
+    misc: "その他",
+    by: "著者：",
   },
   project: {
     code: "コード",

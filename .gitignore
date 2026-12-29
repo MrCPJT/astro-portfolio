@@ -47,3 +47,6 @@ notebooks/source/.ipynb_checkpoints/
 
 # Python bytecode from scripts/figures
 __pycache__/
+
+# Unpublished PDFs for the Miscellaneous section
+/public/misc/drafts/
