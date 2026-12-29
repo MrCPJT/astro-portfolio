@@ -30,20 +30,11 @@
   clear: left;
 }
 
-/* Placeholder for the photo, shown in development only. */
-
 [data-about-photo] {
-  display: grid;
   float: left;
   margin: 0.25rem 2rem 1rem 0;
-  place-items: center;
   width: 14rem;
-  aspect-ratio: 1;
-  border: 2px dashed var(--color-border);
-  border-radius: 0.5rem;
-  background-color: var(--color-surface-muted);
-  font-size: 0.875rem;
-  color: var(--color-text-muted);
+  height: auto;
 }
 
 @media (max-width: 639px) {
