@@ -33,8 +33,7 @@ WIDTH, HEIGHT = 6.4, 4.05
 # Box centres, widths and heights in inches. Model boxes take the accent.
 
 BOXES = {
-    "api": (0.7, 2.55, 1.05, 0.32, "Kaggle API"),
-    "pages": (0.7, 2.1, 1.05, 0.32, "Notebook pages"),
+    "api": (0.7, 2.1, 1.0, 0.32, "Kaggle API"),
     "meta": (2.3, 3.3, 1.0, 0.32, "Meta Kaggle"),
     "store": (2.3, 2.1, 1.0, 0.62, "SQLite store"),
     "bundles": (3.95, 2.1, 1.0, 0.32, "Bundles"),
@@ -50,8 +49,7 @@ MODELS = {"haiku", "claude"}
 # offset moves an end along its side so arrows into one box stay apart.
 
 ARROWS = [
-    ("api", "e", 0, "store", "w", 0.2),
-    ("pages", "e", 0, "store", "w", 0),
+    ("api", "e", 0, "store", "w", 0),
     ("meta", "s", 0, "store", "n", 0),
     ("store", "e", 0, "bundles", "w", 0),
     ("bundles", "e", 0, "report", "w", 0),
@@ -76,7 +74,6 @@ DIVIDERS = (1.2, 3.02)
 # Japanese for the labels above and in the figures below.
 
 JAPANESE = {
-    "Notebook pages": "ノートブック",
     "SQLite store": "SQLiteの\nストア",
     "Bundles": "バンドル",
     "Report\n(fixed rules)": "レポート\n（固定ルール）",
