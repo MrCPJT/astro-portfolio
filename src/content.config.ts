@@ -146,6 +146,11 @@ const timelineJa = defineCollection({
   }),
 });
 
+const newsJa = defineCollection({
+  loader: file("./src/content/ja/news.yaml"),
+  schema: z.object({ text: z.string() }),
+});
+
 const blogJa = defineCollection({
   loader: glob({ pattern: "*.md", base: "./src/content/ja/blog" }),
   schema: blogSchema.partial().required({ title: true, summary: true }),
@@ -159,6 +164,18 @@ const changelogJa = defineCollection({
 const projectsJa = defineCollection({
   loader: glob({ pattern: "*.md", base: "./src/content/ja/projects" }),
   schema: projectSchema.partial().required({ title: true }),
+});
+
+/** News on the homepage. */
+const news = defineCollection({
+  loader: file("./src/content/news.yaml"),
+  schema: z.object({
+    text: z.string(),
+    date: z.coerce.date(),
+    /** A path on this site, e.g. "/projects/", or a full URL. */
+    link: z.string().optional(),
+    draft: z.boolean().optional(),
+  }),
 });
 
 /** Papers listed on the homepage. */
@@ -200,6 +217,7 @@ const misc = defineCollection({
 });
 
 export const collections = {
+  news,
   papers,
   misc,
   changelog,
@@ -210,6 +228,7 @@ export const collections = {
   timeline,
   siteJa,
   timelineJa,
+  newsJa,
   projectsJa,
   blogJa,
   changelogJa,

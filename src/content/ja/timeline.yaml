@@ -1,6 +1,10 @@
 # Japanese text for src/content/timeline.yaml, under the same keys. Dates,
 # logos and any field left out come from there.
 
+bluedot-technical-ai-safety:
+  title: "Technical AI Safety（AI安全性の技術コース）"
+  organisation: "BlueDot Impact"
+
 npl-higher-scientist:
   title: "Higher Scientist（データサイエンス）"
   organisation: "英国国立物理学研究所（NPL）"

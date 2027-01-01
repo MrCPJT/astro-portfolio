@@ -21,7 +21,7 @@ The AI usage card at the end of the About page says that Connor writes the Engli
 
 English pages sit at the root and Japanese ones under `/ja/`. The header's language key shows on a page only when it exists in both. Everything else on a Japanese page links to the English version and carries an 英語 tag.
 
-- Homepage and About copy is in `src/content/ja/site/home.md`, and the timeline in `src/content/ja/timeline.yaml`.
+- Homepage and About copy is in `src/content/ja/site/home.md`, the news in `src/content/ja/news.yaml`, and the timeline in `src/content/ja/timeline.yaml`.
 - To translate a project, post or changelog entry, add a file with the same name as the English one under `src/content/ja/projects/`, `blog/` or `changelog/`. Its page, language key and search entry follow from the file.
 - Its frontmatter holds only what is translated, and the rest comes from the English file. A project needs a `title`, a post a `title` and `summary`, and a changelog entry its `period`. A field such as `hero` or `tags` is replaced whole.
 - A Japanese post or changelog entry uses the English one's images, through a path such as `../../blog/<slug>/photo.jpg`.
