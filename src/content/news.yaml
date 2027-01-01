@@ -1,0 +1,9 @@
+# News on the homepage, newest first. Items of one day keep the order below.
+# The section shows the latest five and stays hidden while this list is empty.
+# `link` is a path on this site or a full URL, and can be left out. Entries
+# with `draft: true` show in dev only.
+
+bluedot-course:
+  text: "Accepted onto BlueDot Impact's Technical AI Safety course"
+  date: 2027-01-01
+  link: "https://bluedot.org/courses/technical-ai-safety"

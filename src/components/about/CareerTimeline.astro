@@ -3,7 +3,7 @@ import type { CollectionEntry } from "astro:content";
 import { editField } from "@/app/inline-edit/editable";
 import { toLocale } from "@/app/i18n/locale";
 import { UI } from "@/app/i18n/ui";
-import { joinPeriod } from "@/app/utils/formatPeriod";
+import { formatPeriod } from "@/app/utils/formatPeriod";
 import ModuleList from "./ModuleList.astro";
 import TimelineDot from "./TimelineDot.astro";
 
@@ -16,15 +16,6 @@ interface Props {
 const { entries } = Astro.props;
 const locale = toLocale(Astro.currentLocale);
 const t = UI[locale];
-
-const formatDate = (date: Date) =>
-  new Intl.DateTimeFormat(t.dateLocale, {
-    month: "short",
-    year: "numeric",
-  }).format(date);
-
-const formatSpan = (start: Date, end?: Date) =>
-  joinPeriod(formatDate(start), end ? formatDate(end) : t.present, locale);
 
 // Consecutive entries at the same organisation share one timeline item:
 // the organisation in bold, then each role beneath it.
@@ -42,7 +33,7 @@ const groupSpan = (roles: Entry[]) => {
   const end = roles.some((r) => !r.data.end)
     ? undefined
     : new Date(Math.max(...roles.map((r) => r.data.end!.getTime())));
-  return formatSpan(start, end);
+  return formatPeriod(start, end, locale);
 };
 ---
 
@@ -95,7 +86,7 @@ const groupSpan = (roles: Entry[]) => {
                     </h4>
                     {roles.length > 1 && (
                       <p class="text-sm text-[var(--color-text-muted)]">
-                        {formatSpan(role.data.start, role.data.end)}
+                        {formatPeriod(role.data.start, role.data.end, locale)}
                       </p>
                     )}
                     {role.data.award && (

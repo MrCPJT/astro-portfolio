@@ -1,0 +1,72 @@
+---
+import type { NewsItem } from "@/app/api/news";
+import EnglishNote from "@/app/components/EnglishNote.astro";
+import { toLocale } from "@/app/i18n/locale";
+import { linkTo } from "@/app/i18n/pages";
+import { UI } from "@/app/i18n/ui";
+import { editField } from "@/app/inline-edit/editable";
+import { formatDate } from "@/app/utils/formatPeriod";
+
+interface Props {
+  items: NewsItem[];
+}
+
+const locale = toLocale(Astro.currentLocale);
+const t = UI[locale];
+
+// A path on this site leads to the page in the reader's language.
+
+const rows = await Promise.all(
+  Astro.props.items.map(async (item) => {
+    const { link } = item.data;
+    return {
+      item,
+      target: link?.startsWith("/")
+        ? await linkTo(link, locale)
+        : { href: link, locale },
+    };
+  }),
+);
+---
+
+<section class="mt-12">
+  <h2 class="mb-4 text-2xl text-[var(--color-text-muted)]">{t.home.news}</h2>
+  <ul class="border-b border-[var(--color-border)]">
+    {
+      rows.map(({ item, target }) => {
+        const Row = target.href ? "a" : "div";
+        return (
+          <li class="border-t border-[var(--color-border)]">
+            <Row
+              href={target.href}
+              rel={target.href?.startsWith("http") ? "noopener" : undefined}
+              class="group flex flex-col gap-1 py-3 tablet:flex-row tablet:items-baseline tablet:justify-between tablet:gap-4"
+            >
+              <span
+                class:list={[
+                  "font-medium",
+                  target.href &&
+                    "transition-colors group-hover:text-[var(--color-primary)]",
+                ]}
+              >
+                <span
+                  lang={item.locale}
+                  {...editField(item.filePath, item.id, "text")}
+                >
+                  {item.data.text}
+                </span>
+                <EnglishNote target={target.locale} />
+              </span>
+              <time
+                datetime={item.data.date.toISOString()}
+                class="shrink-0 text-sm text-[var(--color-text-muted)]"
+              >
+                {formatDate(item.data.date, locale)}
+              </time>
+            </Row>
+          </li>
+        );
+      })
+    }
+  </ul>
+</section>

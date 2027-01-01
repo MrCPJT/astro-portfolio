@@ -1,6 +1,15 @@
 # Roles and education on the homepage timeline, newest first.
 # Logos are paths under public/. Omit `end` for a current role.
 
+bluedot-technical-ai-safety:
+  title: "Technical AI Safety Course"
+  organisation: "BlueDot Impact"
+  logo: "/logos/bluedot-impact.png"
+  location: "Online"
+  start: 2027-01-04
+  end: 2027-01-10
+  description: "A 30-hour course over six days on alignment, interpretability, evaluations, AI control, and scalable oversight, taught in small discussion groups."
+
 npl-higher-scientist:
   title: "Higher Scientist (Data Science)"
   organisation: "National Physical Laboratory (NPL)"

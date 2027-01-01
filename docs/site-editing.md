@@ -5,6 +5,7 @@ Use this when you want to make small manual updates without hunting through the 
 ## Common Details
 
 - Home page name, tagline and intro: edit the frontmatter of `src/content/site/home.md`.
+- News on the home page: add an entry to `src/content/news.yaml`, and its text to `src/content/ja/news.yaml` for the Japanese page.
 - About page bio: edit the body of `src/content/site/home.md`.
 - Roles and education on the About page: edit `src/content/timeline.yaml`.
 - Degree modules: edit `modules` on the degree's entry in `timeline.yaml`, and in `src/content/ja/timeline.yaml` for the Japanese page. They fold under the degree, and `/about/#modules` links to them open.

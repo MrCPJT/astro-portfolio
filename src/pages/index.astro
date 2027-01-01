@@ -5,6 +5,8 @@ import ProjectCard from "@/components/project/ProjectCard.astro";
 import { getAllBlogPosts } from "@/app/api/blog";
 import PapersSection from "@/components/home/PapersSection.astro";
 import HomeHero from "@/components/home/HomeHero.astro";
+import NewsSection from "@/components/home/NewsSection.astro";
+import { getAllNews } from "@/app/api/news";
 import { getAllPapers } from "@/app/api/papers";
 import { getAllProjects } from "@/app/api/projects";
 import EnglishNote from "@/app/components/EnglishNote.astro";
@@ -27,8 +29,9 @@ const recentPosts = (await getAllBlogPosts(locale)).slice(0, 5);
 const allProjects = await linkTo("/projects/", locale);
 const allPosts = await linkTo("/blog/", locale);
 
-// The section is left out while there are no papers to list.
+// News and papers are each left out while there is nothing to list.
 
+const news = (await getAllNews(locale)).slice(0, 5);
 const papers = await getAllPapers();
 ---
 
@@ -36,6 +39,13 @@ const papers = await getAllPapers();
   <Animation>
     <HomeHero />
 
+    {
+      news.length > 0 && (
+        <Animation delay={0.1}>
+          <NewsSection items={news} />
+        </Animation>
+      )
+    }
     {
       papers.length > 0 && (
         <Animation delay={0.2}>

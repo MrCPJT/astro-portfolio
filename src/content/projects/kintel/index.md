@@ -58,7 +58,7 @@ A session has the four steps shown below, and the user runs one whenever they si
 
 ### Collection
 
-Kintel reads the pinned forum threads and those active since the last session, the leaderboard, the top 100 notebooks by score, and the 200 run most recently. The first session covers the last three days, and each later one starts where the last finished one ended. Kintel uses Kaggle's official Python package and makes about one request every two seconds, so a first session on a busy competition takes about ten minutes. It slows down whenever it is refused, and if Kaggle asks for a long pause, it stops and says when to come back.
+Kintel reads the pinned forum threads and those active since the last session, the leaderboard, the top 100 notebooks by score, and the 200 run most recently. The first session covers the last three days, and each later one starts where the last finished one ended. Kintel uses Kaggle's official Python package and makes about one request every two seconds, so a first session on a busy competition takes about 12 minutes. It slows down whenever it is refused, and if Kaggle asks for a long pause, it stops and says when to come back.
 
 To tell an original notebook from its near copies, Kintel takes the code of at most 50 notebooks at a time and splits it into blocks at the blank lines. It keeps only the length of each block and a hash, a short fingerprint of its text, and ignores short blocks and those found in many notebooks, because imports and boilerplate say nothing about where a notebook came from. A notebook's parent is then the earlier notebook that shares the most of what remains, as long as that is at least half, which lets the reader skip the copies and open the original.
 
