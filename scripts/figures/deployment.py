@@ -1,13 +1,8 @@
 """The diagram of a deployed model, shared by the student and spam pages.
 
-It follows a model from a table of data to an answer over HTTP. The computer
-beside each step is written as rows of letters, with one letter to a pixel and
-a dot where nothing is drawn.
+It follows a model from a table of data to an answer over HTTP.
 """
 
-from collections import defaultdict
-
-import matplotlib.pyplot as plt
 from matplotlib.patches import (
     Circle,
     Ellipse,
@@ -17,185 +12,18 @@ from matplotlib.patches import (
     Rectangle,
 )
 from matplotlib.path import Path
-
-PALETTE = {
-    "e": "#fff4dd",
-    "f": "#ffbf58",
-    "j": "#92a6b3",
-    "k": "#e2edf0",
-    "l": "#516786",
-    "m": "#8ef1cc",
-    "v": "#101727",
-}
-
-# The computer's edge, dark on the light panel and lighter on the dark one.
-
-EDGE = {"light": "#1f2d3a", "dark": "#7d8899"}
-
-COMPUTER = """
-.kkkkkkkkkkkkkkkkkk.
-kkeeeeeeeeeeeeeeeekk
-kkvvvvvvvvvvvvvvvvkk
-kvvvvvvvvvvvvvvvvvvk
-kvvmmvvvvvvvvvvvvvvk
-kvvvmmvvvvvvvvvvvvvk
-kvvvvmmvvvvvvvvvvvvk
-kvvvvmmvvvvvvvvvvvvk
-kvvvmmvvvvvvvvvvvvvk
-kvvmmvvvmmmmmvvvvvvk
-kvvvvvvvvvvvvvvvvvvk
-kkvvvvvvvvvvvvvvvvkk
-kkkkkkkkkkkkkkkfkkkk
-jjjjjjjjjjjjjjjjjjjj
-.......llllll.......
-.......jjjjjj.......
-....jjjjjjjjjjjj....
-....llllllllllll....
-"""
-
-# Every object fills the same slot, and a pixel has the size below, all in
-# inches.
-
-WIDTH, HEIGHT = 0.5, 0.44
-PIXEL = 0.0192
-
-
-def _outline(cells, place):
-    """One path round the cells, with equal runs in touching rows merged."""
-    rows = defaultdict(list)
-    for x, y in cells:
-        rows[y].append(x)
-    vertices, codes, open_runs = [], [], {}
-    for y in range(min(rows), max(rows) + 2):
-        runs = {}
-        for x in sorted(rows.get(y, [])):
-            start = next((s for s, end in runs.items() if end == x - 1), x)
-            runs[start] = x
-        for run in [r for r in open_runs if r not in set(runs.items())]:
-            (x0, x1), y0 = run, open_runs.pop(run)
-            corners = [(x0, y0), (x1 + 1, y0), (x1 + 1, y), (x0, y), (x0, y0)]
-            vertices += [place(*corner) for corner in corners]
-            codes += [Path.MOVETO, *[Path.LINETO] * 3, Path.CLOSEPOLY]
-        for run in runs.items():
-            open_runs.setdefault(run, y)
-    return Path(vertices, codes)
-
-
-def computer(ax, x, y, t):
-    """Stand the computer on (x, y), centred."""
-    rows = COMPUTER.split()
-    width, height = len(rows[0]), len(rows)
-    cells = {
-        (column, height - 1 - row): letter
-        for row, line in enumerate(rows)
-        for column, letter in enumerate(line)
-        if letter != "."
-    }
-
-    def place(column, row):
-        return x + (column - width / 2) * PIXEL, y + row * PIXEL
-
-    # The edge goes down first, then the commonest colour under all the
-    # others, so no gap shows between two colours.
-
-    letters = list(cells.values())
-    order = sorted(set(letters), key=letters.count, reverse=True)
-    body = _outline(cells, place)
-    edge = EDGE[t["mode"]]
-    ax.add_patch(
-        PathPatch(body, fc=edge, ec=edge, lw=1.7, joinstyle="miter", zorder=5)
-    )
-    ax.add_patch(PathPatch(body, fc=PALETTE[order[0]], ec="none", zorder=5))
-    for letter in order[1:]:
-        part = {cell for cell, other in cells.items() if other == letter}
-        path = _outline(part, place)
-        ax.add_patch(PathPatch(path, fc=PALETTE[letter], ec="none", zorder=5))
-
-
-def canvas(width, height):
-    """An empty figure measured in inches from its bottom left corner."""
-    fig = plt.figure(figsize=(width, height))
-    ax = fig.add_axes((0, 0, 1, 1))
-    ax.set_xlim(0, width)
-    ax.set_ylim(0, height)
-    ax.axis("off")
-    return fig, ax
-
-
-def frame(ax, x, y, t):
-    """The rounded box an object sits in."""
-    ax.add_patch(
-        FancyBboxPatch(
-            (x - WIDTH / 2, y - HEIGHT / 2),
-            WIDTH,
-            HEIGHT,
-            boxstyle="round,pad=0,rounding_size=0.04",
-            fc=t["bg"],
-            ec=t["ink"],
-            lw=1,
-            zorder=2,
-        )
-    )
-
-
-def flow(ax, start, end, t):
-    """A straight arrow."""
-    (x0, y0), (x1, y1) = start, end
-    length = ((x1 - x0) ** 2 + (y1 - y0) ** 2) ** 0.5
-    back = 0.06 / length
-    neck = (x1 + (x0 - x1) * back, y1 + (y0 - y1) * back)
-    ax.plot(
-        [x0, neck[0]],
-        [y0, neck[1]],
-        color=t["ink"],
-        lw=1.2,
-        solid_joinstyle="miter",
-        zorder=1,
-    )
-    ax.annotate(
-        "",
-        xy=(x1, y1),
-        xytext=(x0, y0),
-        arrowprops={
-            "arrowstyle": "-|>",
-            "color": t["ink"],
-            "lw": 0,
-            "mutation_scale": 9,
-            "shrinkA": 0,
-            "shrinkB": 0,
-        },
-        zorder=1,
-    )
-
-
-# Half the height of a capital, as a share of the font size. Text set by it
-# keeps one baseline along a row, whatever letters it holds.
-
-HALF_CAPITAL = 0.349
-
-
-def write(ax, x, y, text, size, **style):
-    """Text with its capitals centred on y."""
-    level = y - HALF_CAPITAL * size / 72
-    return ax.text(x, level, text, va="baseline", fontsize=size, **style)
-
-
-def step(ax, x, y, t, number, name):
-    """A step's number in a ring and its name, centred together on x."""
-    strong = {"fontweight": "semibold", "color": t["ink"], "zorder": 5}
-    label = write(ax, x + 0.09, y, name, 9.5, ha="center", **strong)
-    box = label.get_window_extent(ax.figure._get_renderer())
-    ring = ax.transData.inverted().transform((box.x0, box.y0))[0] - 0.12
-    ax.add_patch(
-        Circle((ring, y), 0.078, fc=t["bg"], ec=t["ink"], lw=0.9, zorder=4)
-    )
-    write(ax, ring, y, str(number), 7.5, ha="center", **strong)
-
-
-def note(ax, x, y, t, text, color=None):
-    """A quiet label, such as the script that a step runs."""
-    write(ax, x, y, text, 8.5, ha="center", color=color or t["muted"], zorder=4)
-
+from robots import (
+    HEIGHT,
+    PIXEL,
+    WIDTH,
+    canvas,
+    flow,
+    frame,
+    note,
+    stand,
+    step,
+    write,
+)
 
 # What fills the slots. The accent tile is the trained model, so it can be
 # followed from the training script to the cloud.
@@ -326,15 +154,15 @@ def deployment(t, tr, script, command, services, reply, meaning):
         (trained, built, 2, "Build", "Dockerfile"),
     ):
         middle = (start + end) / 2
-        flow(ax, (start + side, top), (end - side, top), t)
-        computer(ax, middle, top + 0.03, t)
+        flow(ax, [(start + side, top), (end - side, top)], t)
+        stand(ax, "computer", middle, top + 0.03, t, PIXEL)
         step(ax, middle, top + 0.54, t, number, tr(name))
         note(ax, middle, top - 0.13, t, below)
 
     # Sent to AWS.
 
-    flow(ax, (built, top - 0.45), (built, foot + half), t)
-    computer(ax, built - 0.3, 1.34, t)
+    flow(ax, [(built, top - 0.45), (built, foot + half)], t)
+    stand(ax, "computer", built - 0.3, 1.34, t, PIXEL)
     step(ax, built - 0.94, 1.61, t, 3, tr("Deploy"))
     note(ax, built - 0.94, 1.43, t, command)
 
@@ -378,9 +206,9 @@ def deployment(t, tr, script, command, services, reply, meaning):
         (container, address),
         (address, answer),
     ):
-        flow(ax, (start - side, foot), (end + side, foot), t)
+        flow(ax, [(start - side, foot), (end + side, foot)], t)
     middle = (address - reach + answer + side) / 2
-    computer(ax, middle, foot + 0.03, t)
+    stand(ax, "computer", middle, foot + 0.03, t, PIXEL)
     step(ax, middle, foot + 0.54, t, 4, tr("Answer"))
     note(ax, middle, foot - 0.13, t, "POST /predict")
     return fig
