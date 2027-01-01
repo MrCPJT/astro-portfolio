@@ -4,8 +4,8 @@ company: "Portfolio project"
 startDate: "2023-11-01"
 endDate: "2023-12-31"
 domain: "Natural language processing and cloud deployment"
-summary: "A machine learning project that classifies SMS messages as spam or legitimate text, then packages the trained model for serverless inference on AWS."
-outcome: "An SGD classifier reached 97.9 % accuracy and a spam F1 of 0.919 on 1,115 held-out messages, and a version of it, scored differently, shipped as a Docker image behind AWS Lambda and API Gateway."
+summary: "A machine learning project that classified SMS messages as spam or legitimate text, then ran the trained model on AWS as a serverless web service."
+outcome: "An SGD classifier reached 97.9 % accuracy and a spam F1 of 0.919 on 1,115 held-out messages, and a separately trained version of it ran on AWS Lambda behind API Gateway, in a service that is now offline."
 thumbnail: "/sprites/projects/sms-spam-detection.png"
 hero:
   src: "/figures/projects/sms-spam-detection/hero.webp"
@@ -30,7 +30,7 @@ link: "https://github.com/MrCPJT/SMS-Spam-Detection"
 
 A spam filter has to stop unwanted texts without losing the messages that people want, and a model that scores well in a notebook still protects no one until other software can call it.
 
-This project trained an SMS spam filter and took it through to a working service. The best of six models reached 97.9 % accuracy on 1,115 held-out messages and an F1 of 0.919 for spam, where 1 is perfect, although some of those messages also appeared in training. A version of it then shipped as a Docker image behind AWS Lambda and API Gateway.
+This project trained an SMS spam filter and took it through to a working service. The best of six models reached 97.9 % accuracy on 1,115 held-out messages and an F1 of 0.919 for spam, where 1 is perfect, although some of those messages also appeared in training. A version of it then ran on AWS, Amazon's cloud, as a web service that is no longer online.
 
 ---
 
@@ -44,11 +44,7 @@ The SMS Spam Collection, published in 2011, is a public set of English text mess
 
 Messages were explored with `pandas` and `matplotlib` and then prepared for modelling. Each message was split into words, reduced to dictionary forms, cleared of common words that carry no signal, and turned into a vector of word counts, which ignores word order and gives less weight to words found in many messages.
 
-The messages were split at random into 60 % for training, 20 % for validation, and 20 % held out, leaving 1,115 messages in each of the last two sets. Six `scikit-learn` models were trained with default settings and compared on the validation set, after which a grid search, which tries every combination of listed settings, ran for the best one on the training and validation messages together. The final model kept the loss function that the search picked but not its other settings, and was trained on those same messages and scored on the held-out set.
-
-A separate script retrained the model for deployment, and that copy was saved with `pickle` and packaged with its inference code into a Docker image, which holds everything needed to run it. The image was pushed to Elastic Container Registry (ECR), the image store of Amazon Web Services (AWS), and run on AWS Lambda, a service that runs code on request without a server to manage. API Gateway gave the function an HTTPS address that other programs can call.
-
-![Diagram of the deployment pipeline from training script to Docker image, Amazon ECR, AWS Lambda and API Gateway](/figures/projects/sms-spam-detection/deployment-pipeline-light.svg "A Docker image on ECR, run by Lambda behind API Gateway.")
+The messages were split at random into 60 % for training, 20 % for validation, and 20 % held out, leaving 1,115 messages in each of the last two sets. Six `scikit-learn` models were trained with default settings and compared on the validation set, after which a grid search, which tries every combination of listed settings, ran for the best one on the training and validation messages together. The final model took only some of the settings that the search picked, its loss function among them, and was trained on those same messages and scored on the held-out set.
 
 ## Results
 
@@ -68,21 +64,35 @@ The final SGD model reached 97.9 % accuracy and an F1 of 0.919 on the held-out m
 
 The data holds 403 duplicate rows, which were not removed before the split. As a result, 130 of the 1,115 held-out messages, including 32 of the 150 spam ones, have the same text as a message used for training, so the scores are likely to be higher than they would be on wholly unseen messages.
 
-### The service
+## Deployment
 
-A test call to the deployed Lambda function took about 109 ms after an 8.5 s cold start, the delay while AWS starts a fresh copy of the container. The service runs a version of the model trained by a separate script, and it receives each message without the cleaning described in [Method](#method), so the held-out scores do not apply to it exactly.
+Deploying the model took the four steps shown below, beginning with a separate script that cleaned the messages, trained the classifier again, and saved it to a file with `pickle`. Docker then packed that copy and the code that answers requests into an image, which holds everything needed to run them. The image builds on one from AWS that can also answer requests on an ordinary computer, so it could be tested before it was uploaded.
+
+![Diagram of the deployment in four steps. The script model.py turns the data into a model, the Dockerfile packs the model into an image, and the command docker push sends the image to ECR. Lambda runs it as a container, and API Gateway gives the container a public address. A POST request to /predict then gets the answer 0, which means not spam](/figures/projects/sms-spam-detection/deployment-pipeline-light.svg#narrow "The blue tile is the model, and each shaded box is an AWS service.")
+
+Three AWS services then shared the work that a single one did for the [student success model](/projects/student-success-predictor/). Elastic Container Registry (ECR) stored the image, because that is where Lambda, the service that runs the code, takes its images from. Lambda starts a container (a running copy of the image) when a request arrives and drops it after a quiet spell, which leaves no server to manage. API Gateway gave the code a public HTTPS address, and this is a request that a test script sent there, with the reply.
+
+```text
+request  POST /predict
+         {"url": "Hello World!"}
+reply    0
+```
+
+The field is named `url` but holds the text of the message, and 0 stands for not spam.
+
+Starting a container on demand has a cost known as the cold start, because the first request waits while Lambda starts the container and the code loads `scikit-learn` and the model. In a recorded test that wait was 8.5 s and the answer itself took 109 ms. Later requests skip the wait for as long as the container is kept.
 
 ## Limitations
 
-The data is one public collection of English texts, so the scores say little about spam sent today or in other languages, and with duplicate messages on both sides of the split they are not a clean test on unseen text either. The model counts words and ignores their order, and since tuning it gained almost nothing, any real improvement probably needs another kind of model. The deployed model was never scored in the form that it runs in, its cold start adds 8.5 s to the first call after a quiet spell, and nothing watches it for a change in what spam looks like.
+The data is one public collection of English texts, so the scores say little about spam sent today or in other languages, and with duplicate messages on both sides of the split they are not a clean test on unseen text either. The model counts words and ignores their order, and since tuning it gained almost nothing, any real improvement probably needs another kind of model. The deployed model read each message without the cleaning that the training messages went through, and it was never scored in that form. The service was set up by hand, through commands and the AWS console, with no automated tests, no check on who was calling it, and nothing that watched for a change in what spam looks like.
 
 ## Next Steps
 
-The project has ended, but a maintained version would remove duplicate messages before the split and score the model again, and would apply the same cleaning in the service as in training, so that the deployed model could be scored directly. Scoring the model on newer messages, in English and in other languages, would show how far its scores fall from the ones here, while models that read word order are the next thing to compare. For the service itself, keeping one copy of the function warm would remove the cold start at a small running cost. A light monitoring loop could also track the share of messages flagged and the number flagged by mistake, triggering retraining when either moves and sending the mistakes for review.
+The project has ended, but a maintained version would remove duplicate messages before the split and score the model again, and would apply the same cleaning in the service as in training, so that the deployed model could be scored directly. Scoring the model on newer messages, in English and in other languages, would show how far its scores fall from the ones here, while models that read word order are the next thing to compare. For the service itself, keeping one container running would avoid most cold starts at a small cost, and leaving the notebook's packages out of the image would make it smaller. A light monitoring loop could also track the share of messages flagged and the number flagged by mistake, triggering retraining when either moves and sending the mistakes for review.
 
 ## Technical Notes
 
-The repository documents the Poetry environment, the NLTK data bundled with it, the Docker build, the ECR push, the Lambda setup, and the API Gateway integration.
+The repository includes the notebook, the training script, the Lambda function, the Dockerfile, and the NLTK data that the cleaning needs. Its README gives the commands for running the image locally and records, with screenshots, how each AWS service was set up.
 
 ## References
 

@@ -12,9 +12,10 @@ for the Japanese font.
 
 The numbers come from the Student-Success-Predictor repository. Class and
 application-mode counts are taken from Data/dataset.csv (4,424 students).
-Model scores are copied from the stored outputs of notebook.ipynb. Each
-chart sits on a panel in the page, so it is drawn on the panel colour and
-saved as name-light.svg and name-dark.svg.
+Model scores are copied from the stored outputs of notebook.ipynb. The
+deployment diagram follows train.py, the Dockerfile, the README and
+predict-test.py. Each figure sits on a panel in the page, so it is drawn on
+the panel colour and saved as name-light.svg and name-dark.svg.
 """
 
 import sys
@@ -24,6 +25,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 import matplotlib.pyplot as plt
 import numpy as np
+from deployment import deployment
 from house import REPO, percent, render, translator
 from matplotlib.patches import Patch
 
@@ -106,6 +108,15 @@ JAPANESE = {
     "Bernoulli\nNB": "ベルヌーイ\nNB",
     "Multi-\nnomial\nNB": "多項\nNB",
     "Macro F1": "マクロF1",
+    "data": "データ",
+    "model": "モデル",
+    "image": "イメージ",
+    "container": "コンテナ",
+    "address": "アドレス",
+    "Train": "訓練",
+    "Build": "ビルド",
+    "Deploy": "デプロイ",
+    "Answer": "応答",
 }
 
 tr = translator(JAPANESE)
@@ -242,12 +253,26 @@ def model_comparison(t):
     return _finish(fig, ax, t, "model-comparison")
 
 
+def deployment_pipeline(t):
+    """The four steps from the training script to a reply."""
+    return deployment(
+        t,
+        tr,
+        script="train.py",
+        command="eb create",
+        services=[("Elastic Beanstalk", 3)],
+        reply="1.0",
+        meaning="graduate",
+    )
+
+
 if __name__ == "__main__":
     render(
         {
             "outcome-classes": outcome_classes,
             "application-mode": application_mode,
             "model-comparison": model_comparison,
+            "deployment-pipeline": deployment_pipeline,
         },
         BODY,
         surface="card",

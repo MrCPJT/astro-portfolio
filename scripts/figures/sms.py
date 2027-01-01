@@ -13,13 +13,13 @@ for the Japanese font.
 The numbers come from the SMS-Spam-Detection repository. Message lengths
 are counted from data/spam.csv (5,572 messages, 747 spam) and stored in
 scripts/figures/data/sms/message-lengths.csv. Model scores are copied from
-the stored outputs of notebook.ipynb. Each chart sits on a panel in the
-page, so it is drawn on the panel colour and saved as name-light.svg and
-name-dark.svg.
+the stored outputs of notebook.ipynb. The deployment diagram follows
+model.py, the Dockerfile, the README and aws-api-test.py. Each figure sits on
+a panel in the page, so it is drawn on the panel colour and saved as
+name-light.svg and name-dark.svg.
 """
 
 import csv
-import itertools
 import sys
 from pathlib import Path
 
@@ -27,9 +27,9 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 import matplotlib.pyplot as plt
 import numpy as np
+from deployment import deployment
 from house import REPO, percent, render, translator
 from matplotlib.lines import Line2D
-from matplotlib.patches import FancyBboxPatch
 
 BODY = REPO / "public/figures/projects/sms-spam-detection"
 DATA = Path(__file__).parent / "data/sms"
@@ -63,17 +63,6 @@ MODELS = [
     ("Logistic\nregression", 0.81),
 ]
 
-# The route from training script to endpoint. model.py, Dockerfile,
-# lambda_function.py and the README's deployment section.
-
-STAGES = [
-    ("Training script", "clean text,\ntrain SGD"),
-    ("Docker image", "model and\nhandler"),
-    ("Amazon ECR", "image\nregistry"),
-    ("AWS Lambda", "runs the\ncontainer"),
-    ("API Gateway", "HTTPS\nendpoint"),
-]
-
 TITLES = {
     "message-length": "Message length by class",
     "model-comparison": "Spam-class F1 by model",
@@ -93,13 +82,15 @@ JAPANESE = {
     "Naive\nBayes": "ナイーブ\nベイズ",
     "Logistic\nregression": "ロジス\nティック回帰",
     "Spam-class F1": "スパムのF1",
-    "Training script": "訓練スクリプト",
-    "clean text,\ntrain SGD": "文面を整え、\nSGDを訓練",
-    "Docker image": "Dockerイメージ",
-    "model and\nhandler": "モデルと\nハンドラー",
-    "image\nregistry": "イメージの\n保管場所",
-    "runs the\ncontainer": "コンテナを\n実行",
-    "HTTPS\nendpoint": "HTTPSの\nエンドポイント",
+    "data": "データ",
+    "model": "モデル",
+    "image": "イメージ",
+    "container": "コンテナ",
+    "address": "アドレス",
+    "Train": "訓練",
+    "Build": "ビルド",
+    "Deploy": "デプロイ",
+    "Answer": "応答",
 }
 
 tr = translator(JAPANESE)
@@ -228,65 +219,16 @@ def model_comparison(t):
 
 
 def deployment_pipeline(t):
-    """The five stages from training script to endpoint on one line."""
-    width = 6.4
-    fig = plt.figure(figsize=(width, 2.0))
-    ax = fig.add_axes((0, 0, 1, 1))
-    ax.set_xlim(0, width)
-    ax.set_ylim(0, 2.0)
-    ax.axis("off")
-    margin = 0.75
-    xs = np.linspace(margin, width - margin, len(STAGES))
-    y = 1.1
-    size = 0.26
-    gap = size / 2 + 0.08
-    for a, b in itertools.pairwise(xs):
-        ax.annotate(
-            "",
-            xy=(b - gap, y),
-            xytext=(a + gap, y),
-            arrowprops={
-                "arrowstyle": "-|>,head_length=0.35,head_width=0.18",
-                "color": t["muted"],
-                "lw": 1.1,
-                "shrinkA": 0,
-                "shrinkB": 0,
-            },
-        )
-    for x, (stage, role) in zip(xs, STAGES):
-        ax.add_patch(
-            FancyBboxPatch(
-                (x - size / 2, y - size / 2),
-                size,
-                size,
-                boxstyle="round,pad=0,rounding_size=0.06",
-                fc=t["bg"],
-                ec=t["accent"],
-                lw=1.4,
-                zorder=3,
-            )
-        )
-        ax.text(
-            x,
-            y + 0.3,
-            tr(stage),
-            ha="center",
-            va="bottom",
-            fontsize=11,
-            fontweight="semibold",
-            color=t["ink"],
-        )
-        ax.text(
-            x,
-            y - 0.3,
-            tr(role),
-            ha="center",
-            va="top",
-            fontsize=9,
-            color=t["muted"],
-            linespacing=1.3,
-        )
-    return fig
+    """The four steps from the training script to a reply."""
+    return deployment(
+        t,
+        tr,
+        script="model.py",
+        command="docker push",
+        services=[("API Gateway", 1), ("Lambda", 1), ("ECR", 1)],
+        reply="0",
+        meaning="not spam",
+    )
 
 
 if __name__ == "__main__":
