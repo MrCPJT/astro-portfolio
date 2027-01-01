@@ -98,7 +98,7 @@ _load_site_font()
 @contextmanager
 def theme(mode: str, surface: str = "page"):
     """Apply the house style for one theme and yield its colours."""
-    t = {**INKS[mode], "bg": SURFACES[surface][mode]}
+    t = {**INKS[mode], "bg": SURFACES[surface][mode], "mode": mode}
     rc = {
         **BASE,
         "font.family": [FONT, FONT_JA] if LOCALE == "ja" else FONT,
