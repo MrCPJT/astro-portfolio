@@ -70,19 +70,16 @@ Add `#narrow` to the end of the source to set a figure at two thirds of the colu
 
 Highlight tiles take a dark version through `srcDark` next to `src`.
 
-### Results as questions
+### Voice
 
-Under Results, give each finding a `###` subhead phrased as the question it answers, and end it with a one-line blockquote that states the takeaway.
+Project pages and posts read like the body of a paper, with each point carried into the next.
 
-```md
-### Can the screener take bigger batches?
-
-…
-
-> A batch of 30 saves $0.04 per 1,000 abstracts and loses 15 expert includes a pass, so the cap stays at 15.
-```
-
-On project pages a blockquote renders as a callout with an orange rule.
+- Join related ideas with a conjunction or a relative clause. Sentences average 25 to 30 words and vary in length, and a short one is kept for a finding.
+- Open a paragraph on a specific subject, and open a Results paragraph with its finding.
+- Write the Introduction, Limitations and Next Steps as paragraphs, with no bold run-in headings and no numbered lists that mirror each other.
+- Phrase a `###` heading as a noun phrase, such as "Key-paper coverage".
+- Explain a term in a short clause where it first appears, not in a sentence of its own.
+- Use Oxford commas, and no contractions on project pages.
 
 ### Appendix
 
@@ -105,7 +102,7 @@ A page in `src/content/drafts/<slug>/index.md` takes the project schema and rend
 
 ### Drawing figures
 
-Figures are drawn in matplotlib with the site's house style (Noto Sans, ink colours, orange for the one series that matters), in light and dark.
+Figures are drawn in matplotlib with the site's house style (IBM Plex Sans, ink colours, blue for the one series that matters), in light and dark.
 
 - `scripts/figures/house.py` holds the style. `theme(mode)` applies it, and `render()` saves each figure in both themes.
 - `scripts/figures/<project>.py` holds one project's data and figure functions, with the source file each number came from.
