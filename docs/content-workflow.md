@@ -107,6 +107,7 @@ Figures are drawn in matplotlib with the site's house style (IBM Plex Sans, ink 
 - `scripts/figures/house.py` holds the style. `theme(mode)` applies it, and `render()` saves each figure in both themes.
 - `scripts/figures/<project>.py` holds one project's data and figure functions, with the source file each number came from.
 - `scripts/figures/deployment.py` draws the diagram of a deployed model that the student and spam pages share.
+- `scripts/figures/robots.py` draws the pixel robot and the parts of a flow diagram, which `deployment.py` and the sandbagging script share.
 
 Rebuild a project's figures with
 

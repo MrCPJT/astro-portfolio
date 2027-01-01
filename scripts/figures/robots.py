@@ -1,0 +1,242 @@
+"""A pixel robot and the parts of a flow diagram, shared by the figures.
+
+The robot is the one in the Mina page's banner, copied pixel for pixel. It
+stands for a language model and the computer for plain code. Each is written
+as rows of letters, with one letter to a pixel and a dot where nothing is
+drawn.
+"""
+
+from collections import defaultdict
+
+import matplotlib.pyplot as plt
+from matplotlib.patches import Circle, FancyBboxPatch, PathPatch
+from matplotlib.path import Path
+
+PALETTE = {
+    "e": "#fff4dd",
+    "f": "#ffbf58",
+    "j": "#92a6b3",
+    "k": "#e2edf0",
+    "l": "#516786",
+    "m": "#8ef1cc",
+    "v": "#101727",
+}
+
+# A sprite's edge, dark on the light panel and lighter on the dark one.
+
+EDGE = {"light": "#1f2d3a", "dark": "#7d8899"}
+
+# Amber, as on the robot's antenna, marks what to look at first.
+
+AMBER = "#ffbf58"
+
+ROBOT = """
+.........ff.........
+........ffff........
+.........ff.........
+.........jj.........
+.........jj.........
+..keeeeeeeeeeeeeek..
+.kkkkkkkkkkkkkkkkkk.
+.kkkkkkkkkkkkkkkkkk.
+.kkkkvvvvvvvvvvvvkk.
+.kkkvvvvvvvvvvvvvvk.
+lkkkvvvmmvvvvmmvvvkl
+lkkkvvvmmvvvvmmvvvkl
+lkkkvvvmmvvvvmmvvvkl
+lkkkvvvmmvvvvmmvvvkl
+.kkkvvvvvvvvvvvvvvk.
+.jkkkvvvvvvvvvvvvkj.
+.jjjjjjjjjjjjjjjjjj.
+..jjjjjjjjjjjjjjjj..
+.kk.jjkkkkkkkkjj.kk.
+kkkkjjkkkkkkkkjjkkkk
+kkkkjjkklmmlkkjjkkkk
+lkkljjkkllllkkjjlkkl
+lllljjkkkkkkkkjjllll
+.llljjkkkkkkkkjjlll.
+...ljjjjjjjjjjjjl...
+...lllll....lllll...
+...kkkkk....kkkkk...
+..jjjjjjj..jjjjjjj..
+...jjjjj....jjjjj...
+"""
+
+COMPUTER = """
+.kkkkkkkkkkkkkkkkkk.
+kkeeeeeeeeeeeeeeeekk
+kkvvvvvvvvvvvvvvvvkk
+kvvvvvvvvvvvvvvvvvvk
+kvvmmvvvvvvvvvvvvvvk
+kvvvmmvvvvvvvvvvvvvk
+kvvvvmmvvvvvvvvvvvvk
+kvvvvmmvvvvvvvvvvvvk
+kvvvmmvvvvvvvvvvvvvk
+kvvmmvvvmmmmmvvvvvvk
+kvvvvvvvvvvvvvvvvvvk
+kkvvvvvvvvvvvvvvvvkk
+kkkkkkkkkkkkkkkfkkkk
+jjjjjjjjjjjjjjjjjjjj
+.......llllll.......
+.......jjjjjj.......
+....jjjjjjjjjjjj....
+....llllllllllll....
+"""
+
+SPRITES = {"robot": ROBOT, "computer": COMPUTER}
+
+
+def _cells(name):
+    """The sprite's cells and letters, with y counted up from its feet."""
+    rows = SPRITES[name].split()
+    width, height = len(rows[0]), len(rows)
+    return {
+        (x, height - 1 - y): letter
+        for y, row in enumerate(rows)
+        for x, letter in enumerate(row)
+        if letter != "."
+    }, width
+
+
+def _outline(cells, place):
+    """One path round the cells, with equal runs in touching rows merged."""
+    rows = defaultdict(list)
+    for x, y in cells:
+        rows[y].append(x)
+    vertices, codes, open_runs = [], [], {}
+    for y in range(min(rows), max(rows) + 2):
+        runs = {}
+        for x in sorted(rows.get(y, [])):
+            start = next((s for s, end in runs.items() if end == x - 1), x)
+            runs[start] = x
+        for run in [r for r in open_runs if r not in set(runs.items())]:
+            (x0, x1), y0 = run, open_runs.pop(run)
+            corners = [(x0, y0), (x1 + 1, y0), (x1 + 1, y), (x0, y), (x0, y0)]
+            vertices += [place(*corner) for corner in corners]
+            codes += [Path.MOVETO, *[Path.LINETO] * 3, Path.CLOSEPOLY]
+        for run in runs.items():
+            open_runs.setdefault(run, y)
+    return Path(vertices, codes)
+
+
+def stand(ax, name, x, y, t, unit):
+    """Stand a sprite on (x, y), centred, with pixels of the given size."""
+    cells, width = _cells(name)
+
+    def place(column, row):
+        return x + (column - width / 2) * unit, y + row * unit
+
+    # The edge goes down first, then the commonest colour under all the
+    # others, so no gap shows between two colours.
+
+    letters = list(cells.values())
+    order = sorted(set(letters), key=letters.count, reverse=True)
+    body = _outline(cells, place)
+    edge = EDGE[t["mode"]]
+    ax.add_patch(
+        PathPatch(body, fc=edge, ec=edge, lw=1.7, joinstyle="miter", zorder=5)
+    )
+    ax.add_patch(PathPatch(body, fc=PALETTE[order[0]], ec="none", zorder=5))
+    for letter in order[1:]:
+        part = {cell for cell, other in cells.items() if other == letter}
+        path = _outline(part, place)
+        ax.add_patch(PathPatch(path, fc=PALETTE[letter], ec="none", zorder=5))
+
+
+# Every object in a diagram fills the same slot, and a pixel has the size
+# below, all in inches.
+
+WIDTH, HEIGHT = 0.5, 0.44
+PIXEL = 0.0192
+
+
+def canvas(width, height):
+    """An empty figure measured in inches from its bottom left corner."""
+    fig = plt.figure(figsize=(width, height))
+    ax = fig.add_axes((0, 0, 1, 1))
+    ax.set_xlim(0, width)
+    ax.set_ylim(0, height)
+    ax.axis("off")
+    return fig, ax
+
+
+def frame(ax, x, y, t):
+    """The rounded box an object sits in."""
+    ax.add_patch(
+        FancyBboxPatch(
+            (x - WIDTH / 2, y - HEIGHT / 2),
+            WIDTH,
+            HEIGHT,
+            boxstyle="round,pad=0,rounding_size=0.04",
+            fc=t["bg"],
+            ec=t["ink"],
+            lw=1,
+            zorder=2,
+        )
+    )
+
+
+def flow(ax, points, t, dashed=False):
+    """An arrow through the points, with its head on the last."""
+    (x0, y0), (x1, y1) = points[-2:]
+    length = ((x1 - x0) ** 2 + (y1 - y0) ** 2) ** 0.5
+    back = 0.06 / length
+    neck = (x1 + (x0 - x1) * back, y1 + (y0 - y1) * back)
+    ax.plot(
+        *zip(*points[:-1], neck),
+        color=t["ink"],
+        lw=1.2,
+        ls=(0, (3, 2)) if dashed else "-",
+        solid_joinstyle="miter",
+        zorder=1,
+    )
+    ax.annotate(
+        "",
+        xy=(x1, y1),
+        xytext=(x0, y0),
+        arrowprops={
+            "arrowstyle": "-|>",
+            "color": t["ink"],
+            "lw": 0,
+            "mutation_scale": 9,
+            "shrinkA": 0,
+            "shrinkB": 0,
+        },
+        zorder=1,
+    )
+
+
+# Half the height of a capital, as a share of the font size. Text set by it
+# keeps one baseline along a row, whatever letters it holds.
+
+HALF_CAPITAL = 0.349
+
+
+def write(ax, x, y, text, size, **style):
+    """Text with its capitals centred on y."""
+    level = y - HALF_CAPITAL * size / 72
+    return ax.text(x, level, text, va="baseline", fontsize=size, **style)
+
+
+def step(ax, x, y, t, number, name):
+    """A step's number in a ring and its name, centred together on x."""
+    strong = {"fontweight": "semibold", "color": t["ink"], "zorder": 5}
+    label = write(ax, x + 0.09, y, name, 9.5, ha="center", **strong)
+    box = label.get_window_extent(ax.figure._get_renderer())
+    ring = ax.transData.inverted().transform((box.x0, box.y0))[0] - 0.12
+    ax.add_patch(
+        Circle((ring, y), 0.078, fc=t["bg"], ec=t["ink"], lw=0.9, zorder=4)
+    )
+    write(ax, ring, y, str(number), 7.5, ha="center", **strong)
+
+
+def note(ax, x, y, t, text, color=None):
+    """A quiet label, such as what a step works from."""
+    write(ax, x, y, text, 8.5, ha="center", color=color or t["muted"], zorder=4)
+
+
+def agent(ax, x, y, t, sprite, number, name, below=""):
+    """A worker on an arrow, with its step above and its input below."""
+    stand(ax, sprite, x, y + 0.03, t, PIXEL)
+    step(ax, x, y + 0.72, t, number, name)
+    note(ax, x, y - 0.13, t, below)
