@@ -98,6 +98,11 @@ const site = defineCollection({
   }),
 });
 
+/** Degree modules, grouped by area. */
+const modules = z
+  .array(z.object({ area: z.string(), names: z.array(z.string()) }))
+  .optional();
+
 /** Roles and education on the About page timeline. */
 const timeline = defineCollection({
   loader: file("./src/content/timeline.yaml"),
@@ -112,6 +117,7 @@ const timeline = defineCollection({
     end: z.coerce.date().optional(),
     description: z.string(),
     award: z.string().optional(),
+    modules,
   }),
 });
 
@@ -136,6 +142,7 @@ const timelineJa = defineCollection({
     title: z.string(),
     organisation: z.string(),
     award: z.string().optional(),
+    modules,
   }),
 });
 

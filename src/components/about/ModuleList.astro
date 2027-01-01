@@ -1,0 +1,119 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { toLocale } from "@/app/i18n/locale";
+import { UI } from "@/app/i18n/ui";
+import { editField } from "@/app/inline-edit/editable";
+
+// Degree modules by area, folded under the degree. /about/#modules opens it.
+
+interface Props {
+  entry: CollectionEntry<"timeline">;
+}
+
+const { entry } = Astro.props;
+const areas = entry.data.modules ?? [];
+const t = UI[toLocale(Astro.currentLocale)].about.modules;
+---
+
+<details id="modules" class="modules scroll-mt-64">
+  <summary class="link-accent">
+    <span class="when-closed">{t.show}</span>
+    <span class="when-open">{t.hide}</span>
+  </summary>
+  <dl>
+    {
+      areas.map(({ area, names }, i) => (
+        <div>
+          <dt {...editField(entry.filePath, entry.id, "modules", i, "area")}>
+            {area}
+          </dt>
+          {names.map((name, j) => (
+            <dd
+              {...editField(entry.filePath, entry.id, "modules", i, "names", j)}
+            >
+              {name}
+            </dd>
+          ))}
+        </div>
+      ))
+    }
+  </dl>
+</details>
+
+<script>
+  // Opening the list moves the page, so the scroll waits for the new layout.
+
+  function openModules() {
+    const modules = document.getElementById("modules");
+    if (location.hash !== "#modules" || !modules) return;
+    (modules as HTMLDetailsElement).open = true;
+    requestAnimationFrame(() =>
+      modules.scrollIntoView({ behavior: "instant" }),
+    );
+  }
+
+  window.addEventListener("hashchange", openModules);
+  document.addEventListener("astro:page-load", openModules);
+</script>
+
+<style>
+  .modules {
+    margin-top: 1rem;
+  }
+
+  summary {
+    width: fit-content;
+    cursor: pointer;
+    list-style: none;
+    font-size: 0.875rem;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+
+  details[open] .when-closed,
+  details:not([open]) .when-open {
+    display: none;
+  }
+
+  dl {
+    display: grid;
+    gap: 1.75rem 2.5rem;
+    margin-top: 1.5rem;
+  }
+
+  dt {
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+  }
+
+  dd {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--color-text-muted);
+  }
+
+  dd + dd {
+    margin-top: 0.375rem;
+  }
+
+  /* On wider screens the list starts under the logo, which gives each of
+     the two columns room for the longest names. The offset is the logo, its
+     gap and the role's indent. */
+
+  @media (min-width: 640px) {
+    dl {
+      grid-template-columns: 1fr 1fr;
+      margin-left: calc(-72px - 1rem - 1.25rem);
+      margin-top: 2rem;
+    }
+  }
+</style>

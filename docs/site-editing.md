@@ -7,6 +7,7 @@ Use this when you want to make small manual updates without hunting through the 
 - Home page name, tagline and intro: edit the frontmatter of `src/content/site/home.md`.
 - About page bio: edit the body of `src/content/site/home.md`.
 - Roles and education on the About page: edit `src/content/timeline.yaml`.
+- Degree modules: edit `modules` on the degree's entry in `timeline.yaml`, and in `src/content/ja/timeline.yaml` for the Japanese page. They fold under the degree, and `/about/#modules` links to them open.
 - Organisation logos on the timeline: add a square PNG to `public/logos/` and set `logo` on the entry in `timeline.yaml`.
 - About page layout and resume card: edit `src/pages/about.astro`. The card links to the PDF below, and `/resume` redirects to `/about`.
 - Uploaded resume PDF: replace `public/resume/connor-tynan-resume.pdf`.
