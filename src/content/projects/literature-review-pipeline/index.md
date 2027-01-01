@@ -124,7 +124,7 @@ No API key is required, although a free one for OpenAlex is worth having, becaus
 
 A review has cost up to about \$2 for each paper read, at API prices, and Mina gives an estimate before it reads any. For a first review the README suggests one round of ten papers, which takes about an hour and costs up to about \$20.
 
-Most changes to Mina are a line of text, since the question and its limits sit in the brief and what each agent does sits in its prompt. The checks are in two of the scripts, and 171 unit tests cover all five scripts along with the commands in the prompts. The code is [on GitHub](https://github.com/MrCPJT/mina) under the MIT licence.
+Most changes to Mina are a line of text, since the question and its limits sit in the brief and what each agent does sits in its prompt. The checks are in two of the scripts, and 172 unit tests cover all five scripts along with the commands in the prompts. The code is [on GitHub](https://github.com/MrCPJT/mina) under the MIT licence.
 
 ## References
 
